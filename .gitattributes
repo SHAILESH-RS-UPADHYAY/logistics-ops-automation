@@ -1,0 +1,2 @@
+# LF everywhere, so files written on Windows still run inside Linux containers.
+* text=auto eol=lf
