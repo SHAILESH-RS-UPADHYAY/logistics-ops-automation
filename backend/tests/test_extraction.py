@@ -205,7 +205,7 @@ def test_a_cpu_run_asks_ollama_to_keep_every_layer_off_the_gpu() -> None:
     with pytest.raises(httpx.HTTPStatusError):
         ask_ollama(client, "qwen3:4b", "tom@x.example", FREE_TEXT, on_cpu=True)
 
-    assert sent == [{"temperature": 0, "num_gpu": 0}]
+    assert sent == [{"temperature": 0, "num_predict": 400, "num_gpu": 0}]
 
 
 def test_an_ollama_answer_that_breaks_the_schema_is_counted_and_dropped() -> None:
@@ -224,3 +224,15 @@ def test_a_server_error_is_raised_to_the_caller() -> None:
 
     with pytest.raises(httpx.HTTPStatusError):
         ask_ollama(failing, "qwen3:4b", "tom@x.example", FREE_TEXT)
+
+
+def test_an_email_that_says_a_detail_is_to_be_confirmed_never_reaches_a_model() -> None:
+    seen, small = reader("small", GOOD)
+
+    outcome = read_booking(
+        "tom@bigsky.example", f"{FREE_TEXT}\nDate TBC, will confirm Monday.", FRIDAY, MASTER, small
+    )
+
+    assert seen == []
+    assert outcome.settled_by is Tier.PERSON
+    assert outcome.failed_checks == ["the email says a detail is still to be confirmed"]

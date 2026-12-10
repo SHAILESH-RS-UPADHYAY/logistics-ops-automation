@@ -156,3 +156,24 @@ def test_a_repeat_of_an_open_booking_is_not_created_twice() -> None:
 
     assert booking is None
     assert failed == ["an open booking has the same customer, reference and date"]
+
+
+def test_a_suburb_written_with_its_state_takes_the_master_data_spelling() -> None:
+    booking, _ = to_booking(draft(delivery_suburb="eastern creeek NSW"), FRIDAY, MASTER)
+
+    assert booking is not None
+    assert booking.delivery_suburb == "Eastern Creek"
+
+
+def test_part_of_a_suburb_name_is_not_taken_for_the_suburb() -> None:
+    booking, failed = to_booking(draft(delivery_suburb="Creek"), FRIDAY, MASTER)
+
+    assert booking is None
+    assert failed == ["delivery suburb is missing or not in master data"]
+
+
+def test_a_delivery_to_the_pickup_suburb_goes_to_a_person() -> None:
+    booking, failed = to_booking(draft(delivery_suburb="Wetherill Park"), FRIDAY, MASTER)
+
+    assert booking is None
+    assert failed == ["pickup and delivery are the same suburb"]

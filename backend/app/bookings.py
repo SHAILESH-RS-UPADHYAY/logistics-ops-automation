@@ -5,7 +5,7 @@ anything the email leaves unsaid is filled from master data or sent to a person.
 """
 
 import re
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from enum import StrEnum
@@ -23,6 +23,7 @@ MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", 
 _NUMERIC_DAY = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{4}))?\b")
 _NAMED_MONTH = re.compile(r"\b(\d{1,2})(?:st|[nr]d|th)?(?: of)? ([a-z]{3})[a-z]*\b")
 _WEEKDAY = re.compile(rf"\b({'|'.join(WEEKDAYS)})[a-z]*\b")
+_STATE = re.compile(r"[\s,]+(nsw|vic|qld|sa|wa|tas|nt|act)$", re.IGNORECASE)
 
 
 class TemperatureClass(StrEnum):
@@ -136,6 +137,9 @@ def to_booking(
         return None, failed
 
     booking = Booking.model_validate(fields)
+    # A model that finds no pickup in the email sometimes repeats the delivery suburb.
+    if booking.pickup_suburb == booking.delivery_suburb:
+        return None, ["pickup and delivery are the same suburb"]
     if (booking.customer, booking.reference or "", booking.delivery_date) in master.open_bookings:
         return None, ["an open booking has the same customer, reference and date"]
     return booking, []
@@ -148,9 +152,9 @@ def resolve_fields(draft: Draft, received: date, master: MasterData) -> dict[str
     day = resolve_day(draft.delivery_day or "", received)
     return {
         "customer": customer,
-        "pickup_suburb": _known(draft.pickup_suburb, master.suburbs)
+        "pickup_suburb": _suburb(draft.pickup_suburb, master)
         or (account.depot_suburb if account else None),
-        "delivery_suburb": _known(draft.delivery_suburb, master.suburbs),
+        "delivery_suburb": _suburb(draft.delivery_suburb, master),
         "delivery_date": day if day and received <= day <= received + BOOKING_HORIZON else None,
         "pallets": draft.pallets
         if draft.pallets and 0 < draft.pallets <= master.largest_vehicle_pallets
@@ -160,18 +164,30 @@ def resolve_fields(draft: Draft, received: date, master: MasterData) -> dict[str
     }
 
 
-def _known(name: str | None, names: Mapping[str, object] | frozenset[str]) -> str | None:
+def _known(
+    name: str | None,
+    names: Mapping[str, object] | frozenset[str],
+    scorer: Callable[..., float] = fuzz.token_set_ratio,
+) -> str | None:
     """The master-data spelling of a name, or None when nothing is close enough."""
     if not name:
         return None
     best = process.extractOne(
         name,
         list(names),
-        scorer=fuzz.token_set_ratio,
+        scorer=scorer,
         processor=utils.default_process,
         score_cutoff=NAME_THRESHOLD,
     )
     return str(best[0]) if best else None
+
+
+def _suburb(name: str | None, master: MasterData) -> str | None:
+    """A suburb is matched on the whole name, after a trailing state is dropped.
+
+    Matching on shared words, as for customers, would read "Dandenong" as "Dandenong South".
+    """
+    return _known(_STATE.sub("", name.strip()) if name else None, master.suburbs, fuzz.ratio)
 
 
 def _class_shipped(

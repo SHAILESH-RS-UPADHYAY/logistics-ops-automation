@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from app.cold_chain import (
+    CHILLED_FLOOR,
     CHILLED_LIMIT,
     FROZEN_LIMIT,
     Excursion,
@@ -92,3 +93,21 @@ def test_a_load_with_a_gap_in_its_log_is_not_marked_compliant() -> None:
 def test_a_load_with_no_readings_has_no_record() -> None:
     with pytest.raises(ValueError, match="no readings"):
         temperature_record([], CHILLED_LIMIT, FIVE_MINUTES, MARGIN)
+
+
+def test_a_chilled_load_that_freezes_is_reported_with_its_coldest_reading() -> None:
+    readings = log(2.8, 0.4, -0.6, -1.9, -1.2, 0.8, 2.5)
+
+    cold = find_excursions(readings, CHILLED_FLOOR, colder=True)
+
+    assert cold == [Excursion(at(10), at(25), -1.9)]
+
+
+def test_time_below_the_floor_makes_the_record_non_compliant() -> None:
+    readings = log(2.8, -0.6, -1.9, -1.2, 2.5)
+
+    record = temperature_record(readings, CHILLED_LIMIT, FIVE_MINUTES, MARGIN, CHILLED_FLOOR)
+
+    assert record.excursions == []
+    assert record.too_cold == [Excursion(at(5), at(20), -1.9)]
+    assert not record.compliant

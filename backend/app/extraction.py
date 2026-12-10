@@ -17,6 +17,9 @@ from app.bookings import Booking, Draft, Kind, MasterData, to_booking
 from app.intake import clean
 
 NANOSECONDS = 1_000_000_000
+# A filled draft is under 100 tokens. Without a cap the smallest model ran on for minutes inside
+# one string; a cut-off answer fails the schema and the email moves to the next tier.
+OUTPUT_CAP = 400
 
 INSTRUCTIONS = """\
 You read booking emails for the dispatch desk of a transport company.
@@ -31,6 +34,11 @@ pallets: the number of pallets.
 temperature_class: "frozen", "chilled" or "ambient". Dry and general freight are ambient.
 reference: the customer's order or PO number.
 Use null for anything the email does not state."""
+
+# A model asked for the delivery day in "Date TBC, will confirm Monday" answers "Monday".
+_UNCONFIRMED = re.compile(
+    r"\b(tbc|tba|to be confirmed|to be advised|will confirm)\b", re.IGNORECASE
+)
 
 _ORDER_FORM = {
     "customer": r"customer",
@@ -91,7 +99,7 @@ def ask_ollama(
 ) -> tuple[Draft | None, Usage]:
     """One call to a model served by Ollama, with the answer held to the Draft schema."""
     # num_gpu is the number of layers Ollama puts on the GPU, so 0 keeps the model on the CPU.
-    options = {"temperature": 0} | ({"num_gpu": 0} if on_cpu else {})
+    options = {"temperature": 0, "num_predict": OUTPUT_CAP} | ({"num_gpu": 0} if on_cpu else {})
     response = client.post(
         "/api/chat",
         json={
@@ -129,6 +137,8 @@ def read_booking(  # noqa: PLR0913 - the two readers are passed in so tests and 
     large: Reader | None = None,
 ) -> Outcome:
     text = clean(body)
+    if _UNCONFIRMED.search(text):
+        return Outcome(None, Tier.PERSON, ["the email says a detail is still to be confirmed"], [])
     form = parse_order_form(text)
     if form:
         booking, _ = to_booking(form, received, master)
