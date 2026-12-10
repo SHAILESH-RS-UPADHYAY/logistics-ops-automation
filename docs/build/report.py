@@ -547,6 +547,8 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
     after = poc_json("results/extraction.json")
     gpu, cpu = (_run(after, PILOT_MODEL, on_cpu=flag) for flag in (False, True))
     rules = poc_json("results/rules.json")
+    styles = poc_json("results/prompt_styles.json")["styles"]
+    clipped, full = styles["clipped"], styles["full sentences"]
     day = rules["the_day"]
     checks = {r["check"]: r for s in rules["rule_sets"] for r in s["results"]}
     pods = checks["PODs matched to their job"]
@@ -582,6 +584,11 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
         "poc_pods_wrong": str(len(pods["matched_to_the_wrong_job"])),
         "poc_pods_unreadable": str(pods["unreadable_and_sent_to_a_person"]),
         "poc_rules_ms": f"{sum(s['milliseconds'] for s in rules['rule_sets']):.0f}",
+        "poc_clipped_in": str(styles["clipped"]["mean_tokens_in"]),
+        "poc_clipped_cut": f"{1 - clipped['mean_tokens_in'] / full['mean_tokens_in']:.0%}",
+        "poc_clipped_usd": f"US${styles['clipped']['usd_per_1000_calls_at_haiku_prices']:.3f}",
+        "poc_full_usd": f"US${styles['full sentences']['usd_per_1000_calls_at_haiku_prices']:.3f}",
+        "poc_clipped_wrong": str(len(styles["clipped"]["not_as_the_answer_key"])),
         "poc_faults": str(sum(r["planted"] for r in checks.values() if "planted" in r)),
         "poc_faults_found": str(sum(r["found"] for r in checks.values() if "planted" in r)),
         "poc_false_alarms": str(

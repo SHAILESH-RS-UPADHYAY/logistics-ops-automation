@@ -328,15 +328,13 @@ tenth of the input price [[pricing]]. Only the instructions repeat from call to 
 Batch API halves the price of calls that can wait [[pricing]]. The weekly notes and the licence extraction can wait,
 and batching them saves {{usd_batch_saving}} a month. Neither saving is in @t-calls.
 
-The `caveman` project [[caveman]] is a candidate for the agent pilot and is left out of the 30 areas. The parts that
-matter here are a skill that tells the model to write in clipped words, and a local proxy that trims logs, JSON and
-other tool output before the model reads them. The project's own tests put the skill's default voice 3% shorter than a
-plain instruction to answer concisely, and its strongest setting 35% shorter. On the project's benchmark of 32 coding
-and operations tasks with Sonnet 5.5, sessions through the proxy used 16.3% fewer input tokens and cost 42.9% less.
-Those are the project's figures. Applied to the pilot's {{usd_agent}} a month they are worth about US$4. The extraction
-calls gain little from either part, because code already cleans the input and the answer is short JSON. The proxy
-stores what it cuts on disk, so in the pilot it would run inside the tenancy under the same retention rule as other raw
-items. The pilot tests both parts against plain instructions before either is kept.
+The `caveman` project [[caveman]] has a skill that makes the model write in clipped words and a proxy that trims tool
+output before the model reads it. On the project's own benchmark of 32 tasks, sessions through the proxy cost 42.9%
+less. Applied to the agent pilot's {{usd_agent}} a month that is about US$4, and the pilot tests it before it is kept.
+The proof of concept tried clipped wording on the booking instructions. On the 26 test emails with Qwen3-4B, the input
+fell from {{poc_tokens_in}} to {{poc_clipped_in}} tokens a call ({{poc_clipped_cut}} fewer, {{poc_full_usd}} to
+{{poc_clipped_usd}} per 1,000 calls at Haiku 5.5 prices), and {{poc_clipped_wrong}} email that asked for two deliveries
+became a single booking. The saving is cents a month, so the instructions stay in full sentences.
 
 Table: Self-hosting the small model, against the API
 {: #t-hosting}
