@@ -5,6 +5,8 @@ description = "Automation service for a transport and logistics back office."
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.166.0",
+    "httpx2>=2.18.1",
+    "pydantic>=2.14.4",
     "rapidfuzz>=3.14.7",
     "uvicorn[standard]>=0.56.0",
 ]

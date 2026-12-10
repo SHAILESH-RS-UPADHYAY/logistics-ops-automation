@@ -1,0 +1,185 @@
+"""A booking as the TMS needs it, and the checks a draft must pass before it becomes one.
+
+The model only copies what the email says into a Draft. Dates are worked out here, and
+anything the email leaves unsaid is filled from master data or sent to a person.
+"""
+
+import re
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from enum import StrEnum
+
+from pydantic import BaseModel
+from rapidfuzz import fuzz, process, utils
+
+NAME_THRESHOLD = 85.0
+# A delivery date further ahead than this is more likely a misread than a real request.
+BOOKING_HORIZON = timedelta(days=90)
+DAYS_IN_WEEK = 7
+WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+
+_NUMERIC_DAY = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{4}))?\b")
+_NAMED_MONTH = re.compile(r"\b(\d{1,2})(?:st|[nr]d|th)?(?: of)? ([a-z]{3})[a-z]*\b")
+_WEEKDAY = re.compile(rf"\b({'|'.join(WEEKDAYS)})[a-z]*\b")
+
+
+class TemperatureClass(StrEnum):
+    AMBIENT = "ambient"
+    CHILLED = "chilled"
+    FROZEN = "frozen"
+
+
+class Kind(StrEnum):
+    BOOKING = "booking"
+    SEVERAL = "several bookings"
+    CHANGE = "change"
+    CANCELLATION = "cancellation"
+    QUERY = "query"
+
+
+class Draft(BaseModel):
+    """The fields as the email states them. None means the email does not say."""
+
+    kind: Kind
+    customer: str | None
+    pickup_suburb: str | None
+    delivery_suburb: str | None
+    delivery_day: str | None
+    pallets: int | None
+    temperature_class: TemperatureClass | None
+    reference: str | None
+
+
+class Booking(BaseModel):
+    customer: str
+    pickup_suburb: str
+    delivery_suburb: str
+    delivery_date: date
+    pallets: int
+    temperature_class: TemperatureClass
+    reference: str | None
+
+
+@dataclass(frozen=True)
+class Customer:
+    depot_suburb: str
+    temperature_classes: frozenset[TemperatureClass]
+
+
+@dataclass(frozen=True)
+class MasterData:
+    customers: Mapping[str, Customer]
+    suburbs: frozenset[str]
+    largest_vehicle_pallets: int
+    # Email domain to customer, so a known sender never depends on what the model read.
+    senders: Mapping[str, str] = field(default_factory=dict)
+    open_bookings: frozenset[tuple[str, str, date]] = field(default_factory=frozenset)
+
+
+def resolve_day(text: str, received: date) -> date | None:
+    """The date a customer means by "Friday", "tomorrow", "15/12" or "15 Dec". Day comes first.
+
+    A date with no year is the next one on or after the day the email arrived.
+    Returns None for anything else, such as "same as last week".
+    """
+    words = text.casefold()
+    if "today" in words:
+        return received
+    if "tomorrow" in words:
+        return received + timedelta(days=1)
+    numeric = _NUMERIC_DAY.search(words)
+    if numeric:
+        year = int(numeric[3]) if numeric[3] else None
+        return _on_or_after(received, int(numeric[1]), int(numeric[2]), year)
+    named = _NAMED_MONTH.search(words)
+    if named and named[2] in MONTHS:
+        return _on_or_after(received, int(named[1]), MONTHS.index(named[2]) + 1, None)
+    weekday = _WEEKDAY.search(words)
+    if weekday:
+        ahead = (WEEKDAYS.index(weekday[1]) - received.weekday()) % DAYS_IN_WEEK
+        return received + timedelta(days=ahead)
+    return None
+
+
+def _on_or_after(received: date, day: int, month: int, year: int | None) -> date | None:
+    try:
+        wanted = date(year or received.year, month, day)
+    except ValueError:
+        return None
+    if year is None and wanted < received:
+        return wanted.replace(year=received.year + 1)
+    return wanted
+
+
+# What a person is told when a field is missing or fails its check.
+REASONS = {
+    "customer": "customer is not in master data",
+    "pickup_suburb": "pickup suburb is missing or not in master data",
+    "delivery_suburb": "delivery suburb is missing or not in master data",
+    "delivery_date": "delivery date is missing, unclear or in the past",
+    "pallets": "pallet count is missing or more than one vehicle carries",
+    "temperature_class": "temperature class is missing or not one this customer ships",
+}
+
+
+def to_booking(
+    draft: Draft, received: date, master: MasterData
+) -> tuple[Booking | None, list[str]]:
+    """The booking, or the list of checks that failed and need a person."""
+    if draft.kind is not Kind.BOOKING:
+        return None, [f"not one new booking: {draft.kind}"]
+    fields = resolve_fields(draft, received, master)
+    failed = [reason for name, reason in REASONS.items() if fields[name] is None]
+    if failed:
+        return None, failed
+
+    booking = Booking.model_validate(fields)
+    if (booking.customer, booking.reference or "", booking.delivery_date) in master.open_bookings:
+        return None, ["an open booking has the same customer, reference and date"]
+    return booking, []
+
+
+def resolve_fields(draft: Draft, received: date, master: MasterData) -> dict[str, object]:
+    """Each booking field in its master-data form, or None where it is missing or fails a check."""
+    customer = _known(draft.customer, master.customers)
+    account = master.customers.get(customer or "")
+    day = resolve_day(draft.delivery_day or "", received)
+    return {
+        "customer": customer,
+        "pickup_suburb": _known(draft.pickup_suburb, master.suburbs)
+        or (account.depot_suburb if account else None),
+        "delivery_suburb": _known(draft.delivery_suburb, master.suburbs),
+        "delivery_date": day if day and received <= day <= received + BOOKING_HORIZON else None,
+        "pallets": draft.pallets
+        if draft.pallets and 0 < draft.pallets <= master.largest_vehicle_pallets
+        else None,
+        "temperature_class": _class_shipped(draft.temperature_class, account),
+        "reference": draft.reference,
+    }
+
+
+def _known(name: str | None, names: Mapping[str, object] | frozenset[str]) -> str | None:
+    """The master-data spelling of a name, or None when nothing is close enough."""
+    if not name:
+        return None
+    best = process.extractOne(
+        name,
+        list(names),
+        scorer=fuzz.token_set_ratio,
+        processor=utils.default_process,
+        score_cutoff=NAME_THRESHOLD,
+    )
+    return str(best[0]) if best else None
+
+
+def _class_shipped(
+    stated: TemperatureClass | None, account: Customer | None
+) -> TemperatureClass | None:
+    """The class to book. A customer that ships one class does not have to say it every time."""
+    if account is None:
+        return stated
+    if stated is None and len(account.temperature_classes) == 1:
+        return next(iter(account.temperature_classes))
+    return stated if stated in account.temperature_classes else None
