@@ -9,6 +9,8 @@ from itertools import pairwise
 # warmer than +5 °C and frozen food never warmer than -18 °C. A producer may set its own limit.
 CHILLED_LIMIT = 5.0
 FROZEN_LIMIT = -18.0
+# The same guidelines recommend that chilled food is kept above 0 °C, so that it does not freeze.
+CHILLED_FLOOR = 0.0
 
 # Air temperature rises while the doors are open at a drop. Readings above the limit for less
 # than this are not reported. Assumption, to be agreed with each customer.
@@ -25,7 +27,8 @@ class Reading:
 class Excursion:
     start: datetime
     end: datetime
-    peak_celsius: float
+    # The reading furthest past the limit: the warmest, or the coldest for a load that froze.
+    worst_celsius: float
 
 
 @dataclass(frozen=True)
@@ -41,38 +44,45 @@ class TemperatureRecord:
     warmest: float
     coldest: float
     excursions: list[Excursion]
+    too_cold: list[Excursion]
     gaps: list[Gap]
 
     @property
     def compliant(self) -> bool:
         # A period with no readings cannot be shown to be within the limit.
-        return not self.excursions and not self.gaps
+        return not self.excursions and not self.too_cold and not self.gaps
 
 
 def find_excursions(
-    readings: Sequence[Reading], limit: float, allowance: timedelta = DOOR_ALLOWANCE
+    readings: Sequence[Reading],
+    limit: float,
+    allowance: timedelta = DOOR_ALLOWANCE,
+    *,
+    colder: bool = False,
 ) -> list[Excursion]:
-    """Runs of readings above the limit that last at least as long as the allowance.
+    """Runs of readings past the limit that last at least as long as the allowance.
 
-    An excursion ends at the first reading back within the limit. If the load never
-    recovers, it ends at the last reading.
+    Past the limit means warmer than it, or colder than it when `colder` is set. An excursion
+    ends at the first reading back within the limit. If the load never recovers, it ends at
+    the last reading.
     """
     excursions = []
-    warm: list[Reading] = []
+    past: list[Reading] = []
     for reading in readings:
-        if reading.celsius > limit:
-            warm.append(reading)
+        if (reading.celsius < limit) if colder else (reading.celsius > limit):
+            past.append(reading)
             continue
-        if warm and reading.at - warm[0].at >= allowance:
-            excursions.append(_excursion(warm, end=reading.at))
-        warm = []
-    if warm and warm[-1].at - warm[0].at >= allowance:
-        excursions.append(_excursion(warm, end=warm[-1].at))
+        if past and reading.at - past[0].at >= allowance:
+            excursions.append(_excursion(past, reading.at, colder))
+        past = []
+    if past and past[-1].at - past[0].at >= allowance:
+        excursions.append(_excursion(past, past[-1].at, colder))
     return excursions
 
 
-def _excursion(warm: list[Reading], end: datetime) -> Excursion:
-    return Excursion(start=warm[0].at, end=end, peak_celsius=max(r.celsius for r in warm))
+def _excursion(past: list[Reading], end: datetime, colder: bool) -> Excursion:
+    worst = (min if colder else max)(r.celsius for r in past)
+    return Excursion(start=past[0].at, end=end, worst_celsius=worst)
 
 
 def find_gaps(readings: Sequence[Reading], interval: timedelta, margin: timedelta) -> list[Gap]:
@@ -85,9 +95,16 @@ def find_gaps(readings: Sequence[Reading], interval: timedelta, margin: timedelt
 
 
 def temperature_record(
-    readings: Sequence[Reading], limit: float, interval: timedelta, margin: timedelta
+    readings: Sequence[Reading],
+    limit: float,
+    interval: timedelta,
+    margin: timedelta,
+    floor: float | None = None,
 ) -> TemperatureRecord:
-    """What the customer gets with the POD: receipt, transit and delivery temperatures."""
+    """What the customer gets with the POD: receipt, transit and delivery temperatures.
+
+    A chilled load is given a floor as well, and time below it is reported separately.
+    """
     if not readings:
         raise ValueError("a load with no readings has no temperature record")
     temperatures = [r.celsius for r in readings]
@@ -97,5 +114,6 @@ def temperature_record(
         warmest=max(temperatures),
         coldest=min(temperatures),
         excursions=find_excursions(readings, limit),
+        too_cold=[] if floor is None else find_excursions(readings, floor, colder=True),
         gaps=find_gaps(readings, interval, margin),
     )
