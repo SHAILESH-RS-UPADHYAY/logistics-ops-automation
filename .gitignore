@@ -1,6 +1,7 @@
 # Local only
 AI Task.pdf
 _templates/
+_research/
 
 # Python
 .venv/
