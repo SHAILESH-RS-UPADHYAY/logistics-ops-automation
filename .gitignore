@@ -4,6 +4,7 @@ AI Task.pdf
 .claude/
 .playwright-mcp/
 _templates/
+_research/
 
 # Python
 .venv/
