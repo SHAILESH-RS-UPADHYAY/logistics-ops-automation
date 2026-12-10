@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: assertive
+  path_filters:
+    - "!**/uv.lock"
+  path_instructions:
+    - path: "backend/app/**/*.py"
+      instructions: |
+        Work with a fixed rule (thresholds, time windows, sequence gaps, rate-card
+        maths) is plain code. Flag any model call that a rule or a query could replace.
+        A call to an outside system has a timeout and bounded retries, and a write
+        carries an idempotency key. Flag code that only handles the happy path.
+        Stored timestamps are timezone-aware UTC. Money is Decimal, never float.
+        Route handlers parse the request, call one service and return a typed model.
+        A change to a booking, run or invoice writes an audit record of who or what made it.
+    - path: "backend/tests/**/*.py"
+      instructions: |
+        A test is named for the behaviour or failure it pins down, for example
+        test_duplicate_email_creates_one_booking. Flag a test file that covers only
+        the success path of code that can fail.
