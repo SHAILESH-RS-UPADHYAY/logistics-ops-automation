@@ -1,0 +1,76 @@
+[project]
+name = "logistics-ops"
+version = "0.1.0"
+description = "Automation service for a transport and logistics back office."
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.166.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import order
+    "N",        # naming
+    "UP",       # current syntax
+    "B",        # likely bugs
+    "C4",       # comprehensions
+    "C90",      # complexity ceiling, see mccabe below
+    "SIM",      # simpler equivalents
+    "RET",      # return flow
+    "PTH",      # pathlib over os.path
+    "DTZ",      # every timestamp carries a timezone
+    "ASYNC",    # no blocking calls inside async code
+    "S",        # security
+    "T20",      # no print
+    "ERA",      # no commented-out code
+    "ARG",      # no unused arguments
+    "PT",       # pytest style
+    "PERF",     # avoidable slow patterns
+    "RUF",      # ruff's own checks
+    "PLR0913",  # too many arguments
+    "PLR2004",  # magic numbers
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.per-file-ignores]
+# A test is made of asserts and literal expected values.
+"tests/**" = ["S101", "PLR2004"]
+
+[tool.mypy]
+strict = true
+files = ["app", "tests"]
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers --strict-config --cov --cov-report=term-missing"
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+skip_covered = true
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
