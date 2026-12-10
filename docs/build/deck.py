@@ -952,9 +952,9 @@ class Deck:
             slide,
             (LEFT, TOP + 4.15, FULL, 0.7),
             [
-                "caveman clips what the model writes and trims tool output before the model reads "
-                "it. The extraction calls gain little, since their input is already cleaned and the "
-                "answer is short JSON. It is a candidate for the agent pilot, which tests it."
+                f"Clipped instructions, tested on the 26 emails: {f['poc_tokens_in']} tokens in "
+                f"fell to {f['poc_clipped_in']}, and one email asking for two deliveries became a "
+                "single booking. The instructions stay in full sentences."
             ],
             size=14,
             font=SERIF,
