@@ -2,6 +2,8 @@
 TRACKER.md
 AI Task.pdf
 .claude/
+.playwright-mcp/
+_templates/
 
 # Python
 .venv/
