@@ -16,6 +16,8 @@ repos:
     rev: 530a344fe896d73d3051f14d9985d10463c95fba # frozen: v1.53.0
     hooks:
       - id: typos
+        # Report only. By default the hook rewrites files, and it rewrote part of a date pattern.
+        args: [--force-exclude]
 
   # Local hooks call the tools from backend/uv.lock, so the editor, the hook
   # and CI all run the same versions.
