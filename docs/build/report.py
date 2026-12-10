@@ -9,13 +9,14 @@ heading, the second fills in the contents page.
 from __future__ import annotations
 
 import html
+import json
 import re
 import subprocess
 import tempfile
 from dataclasses import dataclass
 from itertools import groupby
 from pathlib import Path
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Any, Final
 
 import markdown
 from pypdf import PdfReader
@@ -37,19 +38,22 @@ WORK_DIR: Final = Path(tempfile.gettempdir()) / "slic-report"
 # 11 Dec 2026, and its job in this design.
 REPOS: Final = (
     ("ollama/ollama", "MIT", 189_855, "10 Dec 2026", "Serves the self-hosted model"),
+    ("fastapi/fastapi", "MIT", 105_334, "10 Dec 2026", "Operations screen and its API"),
     ("PaddlePaddle/PaddleOCR", "Apache-2.0", 94_155, "3 Dec 2026", "OCR for scanned licences"),
     ("apache/superset", "Apache-2.0", 75_877, "10 Dec 2026", "Reporting, if AGPL is ruled out"),
     ("docling-project/docling", "MIT", 71_803, "10 Dec 2026", "PDFs and spreadsheets to text"),
     ("BerriAI/litellm", "MIT, except enterprise folder", 64_909, "10 Dec 2026", "Model gateway"),
     ("metabase/metabase", "AGPL-3.0, except enterprise", 50_874, "10 Dec 2026", "Reporting"),
-    ("microsoft/playwright-mcp", "Apache-2.0", 40_882, "10 Dec 2026", "Browser tool, last resort"),
+    ("microsoft/playwright-mcp", "Apache-2.0", 40_882, "10 Dec 2026", "Left out of the pilot"),
     ("langfuse/langfuse", "MIT, except ee folders", 38_472, "10 Dec 2026", "Model traces"),
     ("pydantic/pydantic", "MIT", 29_937, "10 Dec 2026", "Schemas for model answers"),
     ("PrefectHQ/fastmcp", "Apache-2.0", 28_937, "10 Dec 2026", "MCP servers for the agent"),
     ("encode/httpx", "BSD-3-Clause", 16_077, "26 Nov 2026", "API calls in the adapters"),
     ("google/or-tools", "Apache-2.0", 14_534, "10 Dec 2026", "Allocation solver"),
     ("jd/tenacity", "Apache-2.0", 8_847, "1 Dec 2026", "Retries with backoff"),
+    ("anthropics/claude-agent-sdk-python", "MIT", 8_768, "10 Dec 2026", "Agent harness, pilot"),
     ("Project-OSRM/osrm-backend", "BSD-2-Clause", 8_282, "9 Dec 2026", "Road times"),
+    ("osm-search/Nominatim", "GPL-3.0", 4_590, "10 Dec 2026", "Geocoding sites and addresses"),
     ("rapidfuzz/RapidFuzz", "MIT", 4_245, "10 Dec 2026", "POD-to-job matching"),
     ("postgis/postgis", "GPL-2.0", 2_277, "10 Dec 2026", "Sites and geofences"),
     ("VROOM-Project/vroom", "BSD-2-Clause", 1_943, "10 Dec 2026", "Route optimisation"),
@@ -183,7 +187,7 @@ def calls_table(v: dict[str, float]) -> str:
             f"Fallback: {v['fallback_share']:.0%} of messages and PODs",
             money(fallback_calls),
             large,
-            "as above",
+            "as its small-model call",
             f"{usd['large model, fallback']:.2f}",
         ),
         (
@@ -197,12 +201,12 @@ def calls_table(v: dict[str, float]) -> str:
             "Agent pilot (Phase 3)",
             f"{v['agent_runs_month']:g}",
             large,
-            tokens("agent"),
+            tokens("agent") + ", all turns of one investigation",
             cost(v["agent_runs_month"], "agent", "large"),
         ),
         ("Total", "", "", "", f"{sum(usd.values()):.2f}"),
     ]
-    header = ("Job", "Calls a month", "Model", "Tokens in / out per call", "US$ a month")
+    header = ("Job", "Calls a month", "Model", "Tokens in / out", "US$ a month")
     return table(header, [[esc(c) for c in row] for row in rows], (1, 3, 4), total=True)
 
 
@@ -220,7 +224,7 @@ def hosting_table(v: dict[str, float]) -> str:
             "Qwen3-4B on a CPU server, D8s v5",
             money(hosting["cpu"]),
             f"{hosting['cpu'] / api:.0f}",
-            "Text only, so POD photos need OCR first; speed measured in the PoC",
+            "Text only, so POD photos go through OCR first",
         ),
         (
             "Qwen3-VL-4B on a GPU server, NC4as T4 v3",
@@ -253,11 +257,61 @@ def running_table(v: dict[str, float]) -> str:
 
 
 def scenarios_table(v: dict[str, float]) -> str:
-    rows = [
-        (esc(name), str(payback) if payback else "after month 24", money(net))
-        for name, payback, net in model.scenario_results(v)
-    ]
-    return table(("What-if", "Paid back in month", "Net after 24 months, A$"), rows, (1, 2))
+    rows = []
+    shown = ""
+    for scenario, payback, net in model.scenario_results(v):
+        group, shown = ("" if scenario.group == shown else scenario.group), scenario.group
+        rows.append(
+            (
+                esc(group),
+                esc(scenario.name),
+                str(payback) if payback else "after month 24",
+                money(net),
+            )
+        )
+    header = ("", "What-if", "Paid back in month", "Net after 24 months, A$")
+    return table(header, rows, (2, 3))
+
+
+PHASE_NAMES: Final = tuple((row[0], row[1]) for row in charts.ROADMAP[1:])
+
+
+def phases_table(v: dict[str, float]) -> str:
+    cost = model.build_by_phase(v)
+    hour = model.offshore_hour_aud(v)
+    rows = [("0 Discovery", str(model.PHASE_WEEKS[0]), money(cost[0]), "", "", "")]
+    for phase, name in PHASE_NAMES:
+        hours = sum(model.hours_released(w, v) for w in model.WORK if w.phase == phase)
+        value = model.phase_value_month(phase, v, model.WORK, hour)
+        rows.append(
+            (
+                f"{phase} {name}",
+                str(model.PHASE_WEEKS[phase]),
+                money(cost[phase]),
+                model.one_decimal(hours),
+                money(value),
+                f"{cost[phase] / value:.0f}",
+            )
+        )
+    rows.append(
+        (
+            "Total",
+            str(sum(model.PHASE_WEEKS.values())),
+            money(sum(cost.values())),
+            model.one_decimal(sum(model.hours_released(w, v) for w in model.WORK)),
+            money(sum(model.phase_value_month(p, v, model.WORK, hour) for p in (1, 2, 3))),
+            "",
+        )
+    )
+    header = (
+        "Phase",
+        "Weeks",
+        "Build cost, A$",
+        "Hours released a day",
+        "Value a month, A$",
+        "Months of its own value to repay its build",
+    )
+    return table(header, rows, (1, 2, 3, 4, 5), total=True)
 
 
 def upside_table(v: dict[str, float]) -> str:
@@ -282,7 +336,7 @@ def matrix_table(areas: list[model.Area]) -> str:
     header = (
         "ID",
         "Area",
-        "Done by hand today",
+        "Assumed today",
         "How it is automated",
         "Tier",
         "Data from",
@@ -311,6 +365,15 @@ def matrix_table(areas: list[model.Area]) -> str:
         for a in areas
     ]
     return table(header, rows, (6, 7, 8, 9), nowrap=(11,))
+
+
+def scores_table(areas: list[model.Area]) -> str:
+    """Two areas to a row, so the 30 reasons fit under the matrix on one landscape page."""
+    cells = [(a.id, esc(a.area), str(a.value), str(a.ease), esc(a.reason)) for a in areas]
+    half = (len(cells) + 1) // 2
+    rows = [(*left, *right) for left, right in zip(cells[:half], cells[half:], strict=True)]
+    header = ("ID", "Area", "V", "E", "Why it scores this way")
+    return table((*header, *header), rows, (2, 3, 7, 8), nowrap=(1, 6))
 
 
 def assumptions_table() -> str:
@@ -348,7 +411,7 @@ def work_table(v: dict[str, float]) -> str:
         per_hour = units[w.driver] == "hours"
         rows.append(
             (
-                esc(w.label),
+                esc(w.label + (" †" if w.to_confirm else "")),
                 esc(w.areas),
                 str(w.phase),
                 esc(f"{v[w.driver]:,g} {units[w.driver]}"),
@@ -356,6 +419,7 @@ def work_table(v: dict[str, float]) -> str:
                 model.one_decimal(model.hours_today(w, v)),
                 f"{w.share:.0%}",
                 model.one_decimal(model.hours_released(w, v)),
+                esc(w.basis),
             )
         )
     total_today = sum(model.hours_today(w, v) for w in model.WORK)
@@ -370,6 +434,7 @@ def work_table(v: dict[str, float]) -> str:
             model.one_decimal(total_today),
             "",
             model.one_decimal(total_released),
+            "",
         )
     )
     header = (
@@ -381,6 +446,7 @@ def work_table(v: dict[str, float]) -> str:
         "Hours today",
         "Share released",
         "Hours released",
+        "What the minutes cover, and what stays with a person",
     )
     return table(header, rows, (2, 4, 5, 6, 7), total=True, nowrap=(1,))
 
@@ -390,9 +456,143 @@ def repos_table() -> str:
         (esc(name), esc(licence), f"{stars:,}", esc(pushed), esc(job))
         for name, licence, stars, pushed, job in REPOS
     ]
-    return table(
-        ("Repository on GitHub", "Licence", "Stars", "Last commit", "Job here"), rows, (2,)
+    return table(("Repository on GitHub", "Licence", "Stars", "Last push", "Job here"), rows, (2,))
+
+
+# The proof of concept's measured results, read from the files its two runners write
+
+
+POC: Final = DOCS.parent / "backend" / "poc"
+PILOT_MODEL: Final = "qwen3:4b"
+VERDICTS: Final = (
+    "booked right",
+    "booked wrong",
+    "held, could have been booked",
+    "held, as it should be",
+    "booked, should have been held",
+)
+SECONDS_IN_MONTH: Final = 730 * 3600
+
+
+def poc_json(name: str) -> Any:
+    return json.loads((POC / name).read_text(encoding="utf-8"))
+
+
+def _run(results: Any, model_name: str, *, on_cpu: bool) -> Any:
+    return next(r for r in results["runs"] if r["model"] == model_name and r["on_cpu"] == on_cpu)
+
+
+# Ollama's tags, and the names the report uses for the same models.
+MODEL_NAMES: Final = {
+    "qwen3:4b": "Qwen3-4B",
+    "llama3.2": "Llama 3.2 3B",
+    "qwen3:0.6b": "Qwen3-0.6B",
+}
+
+
+def poc_extraction_table() -> str:
+    rows = []
+    for label, results in (
+        ("First run", poc_json("results/extraction_first_run.json")),
+        ("With the rules", poc_json("results/extraction.json")),
+    ):
+        for run in results["runs"]:
+            found = run["summary"]["verdicts"]
+            rows.append(
+                (
+                    label,
+                    MODEL_NAMES[run["model"]],
+                    "CPU" if run["on_cpu"] else "GPU",
+                    *[str(found.get(verdict, 0)) for verdict in VERDICTS],
+                    f"{run['summary']['median_seconds']:.1f}",
+                )
+            )
+            label = ""
+    header = (
+        "",
+        "Model",
+        "Runs on",
+        "Booked right",
+        "Booked wrong",
+        "Held, could have been booked",
+        "Held, as it should be",
+        "Booked, should have been held",
+        "Median seconds",
     )
+    return table(header, rows, (3, 4, 5, 6, 7, 8), nowrap=(0, 1))
+
+
+def poc_rules_table() -> str:
+    rows = []
+    for rule_set in poc_json("results/rules.json")["rule_sets"]:
+        for result in rule_set["results"]:
+            if "planted" not in result:
+                continue
+            rows.append(
+                (
+                    esc(result["check"]),
+                    str(result["planted"]),
+                    str(result["found"]),
+                    str(len(result["missed"])),
+                    str(len(result["not_planted"])),
+                )
+            )
+    header = ("Check", "Planted", "Found", "Missed", "Raised and not planted")
+    return table(header, rows, (1, 2, 3, 4))
+
+
+def poc_figures(v: dict[str, float]) -> dict[str, str]:
+    emails = poc_json("bookings.json")
+    first = _run(poc_json("results/extraction_first_run.json"), PILOT_MODEL, on_cpu=False)
+    after = poc_json("results/extraction.json")
+    gpu, cpu = (_run(after, PILOT_MODEL, on_cpu=flag) for flag in (False, True))
+    rules = poc_json("results/rules.json")
+    day = rules["the_day"]
+    checks = {r["check"]: r for s in rules["rule_sets"] for r in s["results"]}
+    pods = checks["PODs matched to their job"]
+    hosting = model.self_hosting(v)
+    server_items = SECONDS_IN_MONTH / cpu["summary"]["median_seconds"]
+    found = {
+        "poc_emails": str(len(emails)),
+        "poc_to_book": str(sum("expect" in e for e in emails)),
+        "poc_for_a_person": str(sum("needs_a_person_because" in e for e in emails)),
+        "poc_duplicates": str(sum("duplicate_of" in e for e in emails)),
+        "poc_by_parser": str(gpu["summary"]["settled_by"].get("parser", 0)),
+        "poc_model_calls": str(gpu["summary"]["model_calls"]),
+        "poc_no_model": str(len(emails) - gpu["summary"]["model_calls"]),
+        "poc_tokens_in": str(gpu["summary"]["mean_tokens_in"]),
+        "poc_tokens_out": str(gpu["summary"]["mean_tokens_out"]),
+        "poc_seconds_gpu": f"{gpu['summary']['median_seconds']:.1f}",
+        "poc_seconds_cpu": f"{cpu['summary']['median_seconds']:.1f}",
+        "poc_tokens_a_second_cpu": f"{cpu['summary']['output_tokens_a_second']:.0f}",
+        "poc_gpu_share": f"{gpu['share_of_model_on_gpu']:.0%}",
+        "poc_usd_per_1000": f"US${gpu['summary']['usd_per_1000_calls_at_haiku_prices']:.3f}",
+        "poc_server_items": model.about(server_items),
+        "poc_server_item_aud": f"A${hosting['cpu'] / server_items:.4f}",
+        "poc_api_item_aud": f"A${hosting['api_aud'] / hosting['items']:.4f}",
+        "poc_readings": f"{day['reefer_readings']:,}",
+        "poc_loads": str(day["refrigerated_loads"]),
+        "poc_quiet": str(day["door_openings_and_defrosts_that_must_stay_quiet"]),
+        "poc_deliveries": f"{day['deliveries']:,}",
+        "poc_pods": f"{pods['pods']:,}",
+        "poc_pods_by_docket": f"{pods['matched_by_docket_number']:,}",
+        "poc_pods_no_docket": str(pods["no_docket_number_read"]),
+        "poc_pods_by_name": str(pods["of_those_matched_by_name_and_address"]),
+        "poc_pods_to_person": str(pods["of_those_sent_to_a_person"]),
+        "poc_pods_wrong": str(len(pods["matched_to_the_wrong_job"])),
+        "poc_pods_unreadable": str(pods["unreadable_and_sent_to_a_person"]),
+        "poc_rules_ms": f"{sum(s['milliseconds'] for s in rules['rule_sets']):.0f}",
+        "poc_faults": str(sum(r["planted"] for r in checks.values() if "planted" in r)),
+        "poc_faults_found": str(sum(r["found"] for r in checks.values() if "planted" in r)),
+        "poc_false_alarms": str(
+            sum(len(r["not_planted"]) for r in checks.values() if "planted" in r)
+        ),
+    }
+    for name, run in (("first", first), ("after", gpu)):
+        for verdict in VERDICTS:
+            key = verdict.replace(",", "").replace(" ", "_")
+            found[f"poc_{name}_{key}"] = str(run["summary"]["verdicts"].get(verdict, 0))
+    return found
 
 
 def blocks(v: dict[str, float]) -> dict[str, str]:
@@ -404,6 +604,10 @@ def blocks(v: dict[str, float]) -> dict[str, str]:
         "table:hosting": hosting_table(v),
         "table:running": running_table(v),
         "table:scenarios": scenarios_table(v),
+        "table:phases": phases_table(v),
+        "table:scores": scores_table(areas),
+        "table:poc-extraction": poc_extraction_table(),
+        "table:poc-rules": poc_rules_table(),
         "table:upside": upside_table(v),
         "table:matrix": matrix_table(areas),
         "table:assumptions": assumptions_table(),
@@ -433,6 +637,23 @@ def phase_figures() -> dict[str, str]:
 # Markdown to HTML
 
 
+def number_sources(text: str) -> str:
+    """Numbers the sources in the order the text first cites them, and lists them in that order.
+
+    A citation is [[key]] and a source is a line "- [[key]]: ...". A citation with no source,
+    or a source that is never cited, stops the build.
+    """
+    body, heading, listing = text.partition("\n## Sources")
+    entries = dict(re.findall(r"^- \[\[([a-z]+)\]\]: (.+)$", listing, flags=re.MULTILINE))
+    order = list(dict.fromkeys(re.findall(r"\[\[([a-z]+)\]\]", body)))
+    if set(order) != set(entries):
+        raise SystemExit(f"Sources and citations differ: {sorted(set(order) ^ set(entries))}")
+    number = {key: str(i) for i, key in enumerate(order, start=1)}
+    body = re.sub(r"\[\[([a-z]+)\]\]", lambda m: f"[{number[m.group(1)]}]", body)
+    listed = "\n".join(f"{number[key]}. {entries[key]}" for key in order)
+    return f"{body}{heading}{listing.split(chr(10), 1)[0]}\n\n{listed}\n"
+
+
 def split_front_matter(text: str) -> tuple[dict[str, str], str]:
     _, head, body = text.split("---\n", 2)
     meta = dict(line.split(": ", 1) for line in head.strip().splitlines())
@@ -446,7 +667,9 @@ def fill(text: str, values: dict[str, str]) -> str:
 
 
 def number_captions(body: str) -> str:
+    """Numbers tables and figures in order, then swaps each @t-name or @f-name for its number."""
     count = {"table": 0, "figure": 0}
+    labels: dict[str, str] = {}
     svgs = {
         name: path.read_text(encoding="utf-8")
         for name, path in charts.write_all(WORK_DIR / "figures").items()
@@ -454,20 +677,33 @@ def number_captions(body: str) -> str:
 
     def table_caption(match: re.Match[str]) -> str:
         count["table"] += 1
+        labels[match.group(1)] = f"Table {count['table']}"
         label = f'<span class="label">Table {count["table"]}.</span>'
-        return f"<table><caption>{label} {match.group(1)}</caption>"
+        return f"<table><caption>{label} {match.group(2)}</caption>"
 
     def figure(match: re.Match[str]) -> str:
         count["figure"] += 1
+        labels[f"f-{match.group(2)}"] = f"Figure {count['figure']}"
         label = f'<span class="label">Figure {count["figure"]}.</span>'
         caption = f"<figcaption>{label} {match.group(1)}</figcaption>"
         return f"<figure>{svgs[match.group(2)]}{caption}</figure>"
 
-    body = re.sub(r"<p>Table: (.*?)</p>\s*<table>", table_caption, body)
-    return re.sub(r'<p><img alt="([^"]*)" src="figure:([a-z-]+)" ?/?></p>', figure, body)
+    body = re.sub(r'<p id="(t-[a-z0-9-]+)">Table: (.*?)</p>\s*<table>', table_caption, body)
+    body = re.sub(r'<p><img alt="([^"]*)" src="figure:([a-z-]+)" ?/?></p>', figure, body)
+    return re.sub(r"@([tf]-[a-z0-9-]+)", lambda m: labels[m.group(1)], body)
 
 
-def keep_short_tables(body: str, most_rows: int = 20) -> str:
+def keep_together(body: str) -> str:
+    """Stops a line breaking between a word such as Phase or Table and its number."""
+    words = "Phase|Phases|Table|Figure|section|Appendix|month|months|week|weeks|step"
+
+    def joined(match: re.Match[str]) -> str:
+        return re.sub(rf"\b({words}) (\d+|[A-F])\b", r"\1&nbsp;\2", match.group(0))
+
+    return re.sub(r"<(td|p|li)\b[^>]*>.*?</\1>", joined, body, flags=re.DOTALL)
+
+
+def keep_short_tables(body: str, most_rows: int = 12) -> str:
     """Short tables stay on one page; longer ones may break between rows."""
 
     def keep(match: re.Match[str]) -> str:
@@ -610,10 +846,10 @@ def outline_pages(pdf: Path) -> dict[str, int]:
 def build(pdf: Path) -> None:
     v = model.base_values()
     meta, text = split_front_matter(SOURCE.read_text(encoding="utf-8"))
-    values = model.figures(v) | phase_figures() | blocks(v)
+    values = model.figures(v) | phase_figures() | poc_figures(v) | blocks(v)
     converter = markdown.Markdown(extensions=["tables", "attr_list", "toc", "sane_lists"])
-    body = converter.convert(fill(text, values))
-    body, headings = number_headings(keep_short_tables(number_captions(body)))
+    body = converter.convert(number_sources(fill(text, values)))
+    body, headings = number_headings(keep_short_tables(keep_together(number_captions(body))))
     body = wrap_sections(body)
     WORK_DIR.mkdir(exist_ok=True)
     page = WORK_DIR / "report.html"
