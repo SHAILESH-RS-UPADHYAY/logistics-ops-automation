@@ -94,8 +94,14 @@ def parse_order_form(text: str) -> Draft | None:
         return None
 
 
-def ask_ollama(
-    client: httpx.Client, model: str, sender: str, email: str, *, on_cpu: bool = False
+def ask_ollama(  # noqa: PLR0913 - the PoC compares two wordings of the instructions
+    client: httpx.Client,
+    model: str,
+    sender: str,
+    email: str,
+    *,
+    on_cpu: bool = False,
+    instructions: str = INSTRUCTIONS,
 ) -> tuple[Draft | None, Usage]:
     """One call to a model served by Ollama, with the answer held to the Draft schema."""
     # num_gpu is the number of layers Ollama puts on the GPU, so 0 keeps the model on the CPU.
@@ -105,7 +111,7 @@ def ask_ollama(
         json={
             "model": model,
             "messages": [
-                {"role": "system", "content": INSTRUCTIONS},
+                {"role": "system", "content": instructions},
                 {"role": "user", "content": f"From: {sender}\n\n{email}"},
             ],
             "format": Draft.model_json_schema(),

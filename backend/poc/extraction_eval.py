@@ -20,7 +20,7 @@ from typing import Any
 
 import httpx2 as httpx
 
-from app.extraction import Outcome, ask_ollama, read_booking
+from app.extraction import INSTRUCTIONS, Outcome, ask_ollama, read_booking
 from app.intake import fingerprint
 from poc.master import MASTER
 
@@ -56,10 +56,15 @@ def _order_number(reference: object) -> str:
     return re.sub(r"[^A-Z0-9]", "", str(reference).upper()).removeprefix("PO")
 
 
-def run(client: httpx.Client, name: str, emails: list[dict[str, Any]]) -> dict[str, Any]:
+def run(
+    client: httpx.Client,
+    name: str,
+    emails: list[dict[str, Any]],
+    instructions: str = INSTRUCTIONS,
+) -> dict[str, Any]:
     model, _, device = name.partition("@")
     on_cpu = device == "cpu"
-    reader = partial(ask_ollama, client, model, on_cpu=on_cpu)
+    reader = partial(ask_ollama, client, model, on_cpu=on_cpu, instructions=instructions)
     # Ollama keeps a loaded model where it is, so a copy left on the CPU by an earlier run would
     # be reused for a GPU run. An empty chat with keep_alive 0 unloads it first.
     client.post("/api/chat", json={"model": model, "messages": [], "keep_alive": 0})
