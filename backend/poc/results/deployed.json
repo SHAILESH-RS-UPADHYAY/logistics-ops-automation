@@ -1,0 +1,274 @@
+{
+  "run_at": "2026-12-10T22:40:34+00:00",
+  "path": "HTTP to the app container, which calls Ollama in its own container on the GPU",
+  "emails": 26,
+  "summary": {
+    "verdicts": {
+      "booked right": 15,
+      "held, as it should be": 10
+    },
+    "settled_by": {
+      "small model": 13,
+      "parser": 2,
+      "person": 10,
+      "duplicate": 1
+    },
+    "model_calls": 22,
+    "median_seconds_with_a_model_call": 3.45,
+    "median_milliseconds_without": 3.6,
+    "first_request_seconds_after_start": 66.5
+  },
+  "emails_read": [
+    {
+      "id": "E01",
+      "settled_by": "small model",
+      "seconds": 3.3778,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 276,
+      "tokens_out": 79
+    },
+    {
+      "id": "E02",
+      "settled_by": "parser",
+      "seconds": 0.0035,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "id": "E03",
+      "settled_by": "small model",
+      "seconds": 3.2545,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 264,
+      "tokens_out": 78
+    },
+    {
+      "id": "E04",
+      "settled_by": "small model",
+      "seconds": 3.5219,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 249,
+      "tokens_out": 84
+    },
+    {
+      "id": "E05",
+      "settled_by": "small model",
+      "seconds": 3.6717,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 275,
+      "tokens_out": 89
+    },
+    {
+      "id": "E06",
+      "settled_by": "small model",
+      "seconds": 3.5017,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 273,
+      "tokens_out": 83
+    },
+    {
+      "id": "E07",
+      "settled_by": "small model",
+      "seconds": 3.1199,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 246,
+      "tokens_out": 74
+    },
+    {
+      "id": "E08",
+      "settled_by": "small model",
+      "seconds": 3.6398,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 268,
+      "tokens_out": 86
+    },
+    {
+      "id": "E09",
+      "settled_by": "person",
+      "seconds": 3.1572,
+      "verdict": "held, as it should be",
+      "detail": [
+        "delivery suburb is missing or not in master data",
+        "pallet count is missing or more than one vehicle carries"
+      ],
+      "tokens_in": 260,
+      "tokens_out": 74
+    },
+    {
+      "id": "E10",
+      "settled_by": "person",
+      "seconds": 2.8354,
+      "verdict": "held, as it should be",
+      "detail": [
+        "delivery suburb is missing or not in master data"
+      ],
+      "tokens_in": 238,
+      "tokens_out": 67
+    },
+    {
+      "id": "E11",
+      "settled_by": "person",
+      "seconds": 3.0461,
+      "verdict": "held, as it should be",
+      "detail": [
+        "delivery suburb is missing or not in master data"
+      ],
+      "tokens_in": 252,
+      "tokens_out": 72
+    },
+    {
+      "id": "E12",
+      "settled_by": "person",
+      "seconds": 3.1548,
+      "verdict": "held, as it should be",
+      "detail": [
+        "not one new booking: cancellation"
+      ],
+      "tokens_in": 246,
+      "tokens_out": 73
+    },
+    {
+      "id": "E13",
+      "settled_by": "person",
+      "seconds": 2.8845,
+      "verdict": "held, as it should be",
+      "detail": [
+        "not one new booking: query"
+      ],
+      "tokens_in": 243,
+      "tokens_out": 68
+    },
+    {
+      "id": "E14",
+      "settled_by": "small model",
+      "seconds": 3.5778,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 265,
+      "tokens_out": 85
+    },
+    {
+      "id": "E15",
+      "settled_by": "person",
+      "seconds": 3.3134,
+      "verdict": "held, as it should be",
+      "detail": [
+        "customer is not in master data"
+      ],
+      "tokens_in": 256,
+      "tokens_out": 79
+    },
+    {
+      "id": "E16",
+      "settled_by": "person",
+      "seconds": 3.8632,
+      "verdict": "held, as it should be",
+      "detail": [
+        "pallet count is missing or more than one vehicle carries"
+      ],
+      "tokens_in": 253,
+      "tokens_out": 92
+    },
+    {
+      "id": "E17",
+      "settled_by": "parser",
+      "seconds": 0.0038,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "id": "E18",
+      "settled_by": "person",
+      "seconds": 0.0024,
+      "verdict": "held, as it should be",
+      "detail": [
+        "the email says a detail is still to be confirmed"
+      ],
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    {
+      "id": "E19",
+      "settled_by": "small model",
+      "seconds": 3.3916,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 293,
+      "tokens_out": 79
+    },
+    {
+      "id": "E20",
+      "settled_by": "small model",
+      "seconds": 3.6184,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 259,
+      "tokens_out": 86
+    },
+    {
+      "id": "E21",
+      "settled_by": "small model",
+      "seconds": 3.6376,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 257,
+      "tokens_out": 87
+    },
+    {
+      "id": "E22",
+      "settled_by": "person",
+      "seconds": 3.6568,
+      "verdict": "held, as it should be",
+      "detail": [
+        "not one new booking: several bookings"
+      ],
+      "tokens_in": 278,
+      "tokens_out": 86
+    },
+    {
+      "id": "E23",
+      "settled_by": "small model",
+      "seconds": 3.6699,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 272,
+      "tokens_out": 81
+    },
+    {
+      "id": "E24",
+      "settled_by": "duplicate",
+      "seconds": 0.0046
+    },
+    {
+      "id": "E25",
+      "settled_by": "small model",
+      "seconds": 3.5421,
+      "verdict": "booked right",
+      "detail": [],
+      "tokens_in": 250,
+      "tokens_out": 83
+    },
+    {
+      "id": "E26",
+      "settled_by": "person",
+      "seconds": 3.2823,
+      "verdict": "held, as it should be",
+      "detail": [
+        "delivery date is missing, unclear or in the past"
+      ],
+      "tokens_in": 245,
+      "tokens_out": 78
+    }
+  ]
+}

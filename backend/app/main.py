@@ -1,9 +1,27 @@
-"""HTTP entry point. Run with `uvicorn app.main:app`."""
+"""HTTP entry point. Run with `uvicorn app.main:app`.
 
-from typing import Literal
+POST /bookings/read takes one booking email and returns the booking, or the checks it failed
+so a person can pick it up. The model is served by Ollama at OLLAMA_URL.
+"""
 
-from fastapi import APIRouter, FastAPI
+import os
+from datetime import date
+from functools import partial
+from typing import Annotated, Literal
+
+import httpx2 as httpx
+from fastapi import APIRouter, Depends, FastAPI, Request
 from pydantic import BaseModel
+
+from app.bookings import Booking
+from app.extraction import Reader, Usage, ask_ollama, read_booking
+from app.intake import fingerprint
+
+# ponytail: sample master data until the TMS adapter exists; the adapter replaces this import.
+from poc.master import MASTER
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+MODEL = os.environ.get("BOOKING_MODEL", "qwen3:4b")
 
 router = APIRouter()
 
@@ -12,13 +30,51 @@ class Health(BaseModel):
     status: Literal["ok"]
 
 
+class Email(BaseModel):
+    sender: str
+    body: str
+    received: date
+
+
+class Reading(BaseModel):
+    booking: Booking | None
+    settled_by: str
+    failed_checks: list[str]
+    usage: list[Usage]
+
+
+def small_reader(request: Request) -> Reader:
+    return partial(ask_ollama, request.app.state.ollama, MODEL)
+
+
 @router.get("/healthz")
 async def healthz() -> Health:
     return Health(status="ok")
 
 
+@router.post("/bookings/read")
+def read(
+    email: Email, request: Request, small: Annotated[Reader, Depends(small_reader)]
+) -> Reading:
+    # ponytail: repeats are remembered in memory and lost on restart; the database keeps them later.
+    seen: set[str] = request.app.state.seen
+    key = fingerprint(email.sender, email.body)
+    if key in seen:
+        return Reading(booking=None, settled_by="duplicate", failed_checks=[], usage=[])
+    seen.add(key)
+    outcome = read_booking(email.sender, email.body, email.received, MASTER, small)
+    return Reading(
+        booking=outcome.booking,
+        settled_by=outcome.settled_by,
+        failed_checks=outcome.failed_checks,
+        usage=outcome.usage,
+    )
+
+
 def create_app() -> FastAPI:
     app = FastAPI(title="Logistics Ops Automation")
+    app.state.ollama = httpx.Client(base_url=OLLAMA_URL, timeout=120)
+    app.state.seen = set()
     app.include_router(router)
     return app
 
