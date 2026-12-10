@@ -1,0 +1,58 @@
+{
+  "run_at": "2026-12-10T22:03:13+00:00",
+  "model": "qwen3:4b",
+  "emails": 26,
+  "styles": {
+    "full sentences": {
+      "verdicts": {
+        "booked right": 15,
+        "held, as it should be": 10
+      },
+      "settled_by": {
+        "small model": 13,
+        "parser": 2,
+        "person": 10,
+        "duplicate rule": 1
+      },
+      "model_calls": 22,
+      "mean_tokens_in": 260,
+      "mean_tokens_out": 80,
+      "median_seconds": 3.2,
+      "slowest_seconds": 3.53,
+      "output_tokens_a_second": 25.3,
+      "usd_per_1000_calls_at_haiku_prices": 0.066,
+      "not_as_the_answer_key": []
+    },
+    "clipped": {
+      "verdicts": {
+        "booked right": 15,
+        "held, as it should be": 9,
+        "booked, should have been held": 1
+      },
+      "settled_by": {
+        "small model": 14,
+        "parser": 2,
+        "person": 9,
+        "duplicate rule": 1
+      },
+      "model_calls": 22,
+      "mean_tokens_in": 179,
+      "mean_tokens_out": 83,
+      "median_seconds": 3.18,
+      "slowest_seconds": 3.7,
+      "output_tokens_a_second": 25.9,
+      "usd_per_1000_calls_at_haiku_prices": 0.059,
+      "not_as_the_answer_key": [
+        {
+          "id": "E22",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 197,
+          "tokens_out": 87,
+          "seconds": 3.34
+        }
+      ]
+    }
+  }
+}
