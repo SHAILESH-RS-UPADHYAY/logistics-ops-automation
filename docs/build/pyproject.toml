@@ -1,0 +1,48 @@
+[project]
+name = "proposal-build"
+version = "0.1.0"
+description = "Builds the report, the deck and the cost model from the files in docs/."
+requires-python = ">=3.13"
+dependencies = [
+    "markdown>=3.8",
+    "openpyxl>=3.1.5",
+    "pypdf>=6.0.0",
+    "pypdfium2>=4.30.0",
+    "python-pptx>=1.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "ruff>=0.17.6",
+    "types-markdown",
+    "types-openpyxl",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+extend = "../../backend/pyproject.toml"
+
+[tool.ruff.lint]
+# The multiplication and minus signs are meant: they appear in sheet labels and slide text.
+allowed-confusables = ["×", "−"]
+
+[tool.ruff.lint.per-file-ignores]
+# Slide and chart layout is placed by measured coordinates; a name for each one would add nothing.
+"charts.py" = ["PLR2004"]
+# Slide text and speaker notes are long strings; wrapping them at 100 would hide the words.
+"deck.py" = ["PLR2004", "E501"]
+
+[tool.mypy]
+strict = true
+files = ["."]
+warn_unreachable = true
+# python-pptx ships partial type hints.
+untyped_calls_exclude = ["pptx"]
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[[tool.mypy.overrides]]
+module = ["pptx.*", "pypdfium2.*", "lxml.*"]
+ignore_missing_imports = true
