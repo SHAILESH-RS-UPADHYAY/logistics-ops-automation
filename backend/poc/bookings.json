@@ -1,0 +1,304 @@
+[
+  {
+    "id": "E01",
+    "sender": "leanne@harbourfresh.example",
+    "received": "2026-12-11",
+    "body": "Hi team,\nPlease book 14 pallets frozen (-18) from our Wetherill Park store to Eastern Creek DC on Friday. Dock opens 13:00 to 15:00. PO 77120.\nThanks, Leanne",
+    "expect": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-11",
+      "pallets": 14,
+      "temperature_class": "frozen",
+      "reference": "77120"
+    }
+  },
+  {
+    "id": "E02",
+    "sender": "orders@bigskybakeries.example",
+    "received": "2026-12-11",
+    "body": "ORDER FORM\nCustomer: Big Sky Bakeries\nPickup: Wetherill Park\nDeliver to: Blacktown\nDelivery date: 14/12/2026\nPallets: 6\nTemp: Ambient\nPO: BSB-1412\n",
+    "expect": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Blacktown",
+      "delivery_date": "2026-12-14",
+      "pallets": 6,
+      "temperature_class": "ambient",
+      "reference": "BSB-1412"
+    }
+  },
+  {
+    "id": "E03",
+    "sender": "warehouse@kestrelpharma.example",
+    "received": "2026-12-11",
+    "body": "Please collect 3 pallets, keep between 2 and 8 degrees, deliver Hemmant QLD by Tuesday 10:00. Temperature log required with the POD.\nOrder KP-55031.",
+    "expect": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-15",
+      "pallets": 3,
+      "temperature_class": "chilled",
+      "reference": "KP-55031"
+    }
+  },
+  {
+    "id": "E04",
+    "sender": "baz@redgumhardware.example",
+    "received": "2026-12-11",
+    "body": "8 pallets of fasteners to Regency Park SA, Wednesday 16th. Forklift on site.\nRHS-9087",
+    "expect": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-16",
+      "pallets": 8,
+      "temperature_class": "ambient",
+      "reference": "RHS-9087"
+    }
+  },
+  {
+    "id": "E05",
+    "sender": "maria@southerndairy.example",
+    "received": "2026-12-11",
+    "body": "Morning all - 18 plts chilled yoghurt ex Dandenong Sth to your Laverton North depot for Mon 14/12. Dock 4, book in before 6am. Our ref SDC/4471.\nMaria",
+    "expect": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-14",
+      "pallets": 18,
+      "temperature_class": "chilled",
+      "reference": "SDC/4471"
+    }
+  },
+  {
+    "id": "E06",
+    "sender": "rob@murrayvalleyproduce.example",
+    "received": "2026-12-11",
+    "body": "Hi, can we get 20 pallets of stone fruit (chilled, 2-4C) picked up from the Griffith packing shed tomorrow and delivered Homebush markets. PO MV-20391. Driver to call Rob on arrival.",
+    "expect": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-12",
+      "pallets": 20,
+      "temperature_class": "chilled",
+      "reference": "MV-20391"
+    }
+  },
+  {
+    "id": "E07",
+    "sender": "leanne@harbourfresh.example",
+    "received": "2026-12-11",
+    "body": "Leanne here again. 9 pallets chilled oysters to Botany for Tuesday please, PO 77133.\n\nKind regards,\nLeanne Ortiz | Dispatch | Harbour Fresh Seafoods\n\nThis email and any attachments are confidential and may be legally privileged.\n\nOn Thu, 10 Dec 2026 at 4:02 pm Dispatch <dispatch@carrier.example> wrote:\n> Leanne, confirming we delivered 14 pallets to Eastern Creek on PO 77120.\n> POD attached.\n",
+    "expect": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-15",
+      "pallets": 9,
+      "temperature_class": "chilled",
+      "reference": "77133"
+    }
+  },
+  {
+    "id": "E08",
+    "sender": "accounts@redgumhardware.example",
+    "received": "2026-12-11",
+    "body": "Order for next week:\nQty: 12 pallets\nFrom: Wetherill Park\nTo: Wingfield SA\nWhen: 17/12\nRef: RHS-9102\nNo tail lift needed.",
+    "expect": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-17",
+      "pallets": 12,
+      "temperature_class": "ambient",
+      "reference": "RHS-9102"
+    }
+  },
+  {
+    "id": "E09",
+    "sender": "tom@bigskybakeries.example",
+    "received": "2026-12-11",
+    "body": "Morning,\nUsual Monday run please, 9 stops, 22 crates per stop, first drop 05:30.\nRef BSB-1413.\nCheers, Tom",
+    "needs_a_person_because": "A multi-stop run counted in crates. It names no delivery suburb and no pallet count."
+  },
+  {
+    "id": "E10",
+    "sender": "rob@murrayvalleyproduce.example",
+    "received": "2026-12-11",
+    "body": "Hi,\nSame as last Tuesday please, but 2 extra pallets of stone fruit.\nRob",
+    "needs_a_person_because": "It refers to an earlier booking and gives no date, place or total."
+  },
+  {
+    "id": "E11",
+    "sender": "maria@southerndairy.example",
+    "received": "2026-12-11",
+    "body": "URGENT\nCan you add 6 pallets of yoghurt to today's Dandenong run? Truck should still be at your depot.\nMaria",
+    "needs_a_person_because": "A change to a run that is already booked."
+  },
+  {
+    "id": "E12",
+    "sender": "warehouse@kestrelpharma.example",
+    "received": "2026-12-11",
+    "body": "Please cancel order KP-55019 for Monday, stock has not been released by QA. Sorry for the short notice.",
+    "needs_a_person_because": "A cancellation."
+  },
+  {
+    "id": "E13",
+    "sender": "leanne@harbourfresh.example",
+    "received": "2026-12-11",
+    "body": "Did the 14 pallets get to Eastern Creek on time this morning? Our customer is asking for the POD.",
+    "needs_a_person_because": "A query about a delivery already made."
+  },
+  {
+    "id": "E14",
+    "sender": "rob.t.farmgate@mail.example",
+    "received": "2026-12-11",
+    "body": "Rob from Murray Valley Produce here, sending from my phone as the office email is down. 16 pallets chilled grapes from Griffith to Rocklea Markets Thursday 17 Dec. PO MV-20402.\n\nSent from my iPhone",
+    "expect": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-17",
+      "pallets": 16,
+      "temperature_class": "chilled",
+      "reference": "MV-20402"
+    }
+  },
+  {
+    "id": "E15",
+    "sender": "sales@coastalcitrus.example",
+    "received": "2026-12-11",
+    "body": "Coastal Citrus Pty Ltd here, first time using you. 10 pallets ambient from Yatala to Erskine Park next Wednesday. Can you quote?",
+    "needs_a_person_because": "The customer has no account, and the email asks for a quote."
+  },
+  {
+    "id": "E16",
+    "sender": "baz@redgumhardware.example",
+    "received": "2026-12-11",
+    "body": "Big one for you: 46 pallets of decking screws to Truganina on Monday 14/12. RHS-9110.",
+    "needs_a_person_because": "46 pallets is more than one vehicle carries, so a person splits the load."
+  },
+  {
+    "id": "E17",
+    "sender": "warehouse@kestrelpharma.example",
+    "received": "2026-12-11",
+    "body": "Customer: Kestrel Pharma\nPick up from: Eastern Creek\nDelivery to: Tullamarine\nDelivery date: 15/12/2026\nPallets: 5\nTemperature: Chilled\nOrder No: KP-55044\n",
+    "expect": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Tullamarine",
+      "delivery_date": "2026-12-15",
+      "pallets": 5,
+      "temperature_class": "chilled",
+      "reference": "KP-55044"
+    }
+  },
+  {
+    "id": "E18",
+    "sender": "maria@southerndairy.example",
+    "received": "2026-12-11",
+    "body": "Customer: Southern Dairy Co-op\nDeliver to: Somerton\nPallets: 12\nTemp: Frozen\nPO: SDC/4480\nDate TBC, will confirm Monday.",
+    "needs_a_person_because": "The delivery date is not set yet."
+  },
+  {
+    "id": "E19",
+    "sender": "leanne@harbourfresh.example",
+    "received": "2026-12-11",
+    "body": "Need a truck for 22 pallets frozen prawns, 9,800 kg total, -20 setpoint. Pickup Wetherill Park 05:00 Monday, deliver Minto by 07:30. PO 77141. 2 pallets are double stacked so 20 floor spaces.",
+    "expect": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Minto",
+      "delivery_date": "2026-12-14",
+      "pallets": 22,
+      "temperature_class": "frozen",
+      "reference": "77141"
+    }
+  },
+  {
+    "id": "E20",
+    "sender": "tom@bigskybakeries.example",
+    "received": "2026-12-11",
+    "body": "Hi, can you take six pallets of flour bags from Wetherill Park to Penrith on Tuesday the 15th? Ref BSB-1420. Thx",
+    "expect": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-15",
+      "pallets": 6,
+      "temperature_class": "ambient",
+      "reference": "BSB-1420"
+    }
+  },
+  {
+    "id": "E21",
+    "sender": "rob@murrayvalleyproduce.example",
+    "received": "2026-12-11",
+    "body": "<div><p>Hi dispatch,</p><p>Please book <b>11 pallets</b> of citrus (ambient) from Griffith to Arndell Park, delivery <b>18/12</b>.</p><p>PO MV-20410</p></div>",
+    "expect": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-18",
+      "pallets": 11,
+      "temperature_class": "ambient",
+      "reference": "MV-20410"
+    }
+  },
+  {
+    "id": "E22",
+    "sender": "maria@southerndairy.example",
+    "received": "2026-12-11",
+    "body": "Two for next week:\n1) 10 pallets chilled to Altona, Monday\n2) 8 pallets frozen to Somerton, Wednesday\nBoth ex Dandenong South. Refs SDC/4490 and SDC/4491.",
+    "needs_a_person_because": "Two bookings in one email."
+  },
+  {
+    "id": "E23",
+    "sender": "warehouse@kestrelpharma.example",
+    "received": "2026-12-11",
+    "body": "Morning. 4 pallets ambient consumables (no temp control needed) from Eastern Creek to Lytton QLD, deliver Thursday between 8 and 11. Order KP-55050. Please send the driver's name the day before.",
+    "expect": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-17",
+      "pallets": 4,
+      "temperature_class": "ambient",
+      "reference": "KP-55050"
+    }
+  },
+  {
+    "id": "E24",
+    "sender": "Leanne@HarbourFresh.example",
+    "received": "2026-12-11",
+    "body": "Hi team,  \r\nPlease book 14 pallets frozen (-18) from our Wetherill Park store to Eastern Creek DC on Friday. Dock opens 13:00 to 15:00. PO 77120.\r\nThanks, Leanne\r\n\r\n",
+    "duplicate_of": "E01"
+  },
+  {
+    "id": "E25",
+    "sender": "baz@redgumhardware.example",
+    "received": "2026-12-11",
+    "body": "hey guys can u grab 5 plts from wetheril pk and drop to wingfeild SA mon? ref rhs9120 cheers baz",
+    "expect": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-14",
+      "pallets": 5,
+      "temperature_class": "ambient",
+      "reference": "RHS9120"
+    }
+  },
+  {
+    "id": "E26",
+    "sender": "leanne@harbourfresh.example",
+    "received": "2026-12-11",
+    "body": "Please deliver 7 pallets chilled to Botany on 09/12. PO 77150.",
+    "needs_a_person_because": "09/12 has already passed, so the date is a typing mistake."
+  }
+]
