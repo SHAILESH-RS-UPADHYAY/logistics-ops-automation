@@ -1,0 +1,15 @@
+# Local only
+TRACKER.md
+AI Task.pdf
+.claude/
+
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+
+# Secrets
+.env
