@@ -60,6 +60,18 @@ PHASE: Final = {p: rgb(c) for p, c in charts.PHASE.items()}
 ON_PHASE: Final = {p: rgb(c) for p, c in charts.ON_PHASE.items()}
 
 
+# The what-ifs shown on the payback slide, with labels short enough for one line each.
+WHAT_IF_LABELS: Final = {
+    "base": "Base case",
+    "share": "Time saved 25% lower",
+    "both": "Volumes and time saved lower",
+    "late": "Two months late",
+    "lag": "Hours used 3 months late",
+    "two_phases": "Stop after Phase 2",
+    "onshore": "At Australian award rates",
+}
+
+
 class Deck:
     def __init__(self) -> None:
         self.prs = Presentation()
@@ -69,7 +81,7 @@ class Deck:
         theme = self.prs.slide_master.part.part_related_by(RT.THEME)
         theme._blob = theme.blob.replace(b'typeface="Calibri"', f'typeface="{SANS}"'.encode())
         self.v = model.base_values()
-        self.f = model.figures(self.v)
+        self.f = model.figures(self.v) | report.poc_figures(self.v)
         self.areas = model.load_matrix()
 
     # Building blocks
@@ -295,10 +307,13 @@ class Deck:
     def summary(self) -> None:
         f = self.f
         slide = self.slide(
-            f"Automate the back office in three phases over 35 weeks, and the plan pays back in "
-            f"month {f['payback']}",
-            "This slide is the whole recommendation. Start with booking intake, PODs and the cold chain, "
-            "because they score highest and need read access to only four systems. Use plain code "
+            f"Commit to the first {f['weeks_first_two']} weeks, which deliver {f['share_first_two']} "
+            f"of the released hours, and decide Phase 3 on what they measure",
+            "This slide is the whole recommendation. Discovery, then booking intake, PODs and the "
+            f"cold chain, then runs, driver hours and invoices take {f['weeks_first_two']} weeks and "
+            f"cost {f['build_first_two']}. Phase 3, planning and reporting, costs {f['build_p3']} "
+            f"more and releases {f['hours_p3']} hours a day, so it is decided at week "
+            f"{f['weeks_first_two']}. Use plain code "
             f"for {f['tier_no_model']} of the 30 areas and a model for the {f['tier_model']} that "
             "read free text or images. The figures on the right are the base case of the cost "
             "model. The hours are valued at the cost of a back-office person in India, "
@@ -313,12 +328,13 @@ class Deck:
             slide,
             (LEFT, TOP + 0.1, 5.3, 4.5),
             [
-                "Start with booking intake, PODs and the cold chain. These areas score highest "
-                "and need the fewest systems.",
+                "Start with booking intake, PODs and the cold chain, then runs, driver hours and "
+                f"invoices. Decide planning and reporting at week {f['weeks_first_two']}.",
                 f"Use plain code where the work follows a rule. {f['tier_rule']} areas are rules "
                 f"and {f['tier_solver']} are solver jobs. A language model is needed in "
                 f"{f['tier_model']} areas, where the input is free text or an image.",
-                "A person approves every action that changes a charge, a load or a driver's shift.",
+                "A person approves a booking that fails a check, every changed charge and every "
+                "vehicle plan. A run that breaks a legal limit is refused.",
             ],
             size=16,
             font=SERIF,
@@ -337,7 +353,8 @@ class Deck:
             ("Running cost a month once live", f"{f['run_total']} ({f['run_total_inr']})"),
             ("Model calls a month, inside the running cost", f["run_models_usd"]),
             ("Payback, base case", f"Month {f['payback']}"),
-            ("Payback in five what-ifs", f"Months {f['payback_range']}"),
+            ("Payback when one input moves", f"Months {f['payback_range']}"),
+            ("Payback if the plan stops after Phase 2", f"Month {f['payback_two_phases']}"),
             ("Net after 24 months", f"{f['net_24']} ({f['net_24_inr']})"),
         ]
         self.table(
@@ -362,8 +379,9 @@ class Deck:
             "Six are in Phase 1. T2, I1 and I3 wait for Phase 2 because they need Phase 1's data. "
             "Allocation and route optimisation score lowest: they need clean history, and the "
             "allocators have to trust the suggestions first.",
-            "Scoring adapted from UiPath Automation Hub, Deloitte and the NSW Automation Guide "
-            "(report, sources 2 to 4). Full matrix with all 30 rows: report, Appendix A.",
+            "The scores are the author's judgment from the brief, to be scored again with "
+            "operations in Phase 0. UiPath's Automation Hub assesses ideas on the same two sides "
+            "(report, section 3). Full matrix with all 30 rows: report, Appendix A.",
         )
         eases, values = [2, 3, 4, 5], [5, 4, 3]
         x0, y0, cw, ch = 1.3, TOP + 0.35, 2.0, 1.38
@@ -657,7 +675,7 @@ class Deck:
             "up what it found for the person handling the exception, and it cannot change a record "
             f"or message anyone. At {f['agent_runs']} investigations a month it costs "
             f"{f['usd_agent']} in model calls.",
-            "Source: Anthropic, Building effective agents, December 2024 (report, source 5). "
+            "Source: Anthropic, Building effective agents, December 2024 (report, section 4.3). "
             "Assumption: 20 investigations a week, 40,000 tokens in and 3,000 out for each.",
         )
         half = (FULL - 0.5) / 2
@@ -698,7 +716,7 @@ class Deck:
                     ),
                     (
                         "Tools",
-                        "MCP servers for the TMS, telematics, PODs and PostgreSQL, and four skills",
+                        "Four MCP servers (TMS and telematics, PODs, PostgreSQL, checks) and three skills",
                     ),
                     ("Limits", "Read-only tools. It cannot change a record or message anyone"),
                     ("Cost", f"{f['usd_agent']} a month at {f['agent_runs']} investigations"),
@@ -779,7 +797,7 @@ class Deck:
             ),
             (
                 "Agent tools",
-                "FastMCP servers, docling-mcp, playwright-mcp",
+                "FastMCP servers, docling-mcp",
                 "Apache-2.0, MIT",
                 "Archived reference Postgres MCP server",
             ),
@@ -807,11 +825,14 @@ class Deck:
             "first day, so it can be brought down. The right chart compares the small-model calls through the API with a self-hosted server. A CPU server matches the API at about "
             f"{f['cpu_break_even']} items a month and a GPU server at {f['gpu_break_even']}. The "
             f"forecast is {f['small_items']}. So the API is the choice at these volumes, and the "
-            "self-hosted path stays ready for data that may not leave the tenancy. The proof of "
-            "concept runs Qwen3 under Ollama on the same samples.",
+            "self-hosted path stays ready for data that may not leave the tenancy. One server "
+            f"could not read that many in any case. The proof of concept read a short email in "
+            f"{f['poc_seconds_cpu']} seconds on a laptop CPU, which is about {f['poc_server_items']} "
+            "a month for a server of that speed.",
             "Sources: Anthropic list prices and Azure Australia East list prices, 11 December 2026 "
-            "(report, sources 7 and 8). Token counts per call are assumptions until the proof of "
-            "concept measures them.",
+            "(report, section 6). Token counts per call are assumptions sized for real mail. The "
+            f"proof of concept measured {f['poc_tokens_in']} in and {f['poc_tokens_out']} out on "
+            "short test emails.",
         )
         half = (FULL - 0.6) / 2
         order = ["large model, fallback", "small model", "agent pilot", "weekly notes"]
@@ -870,18 +891,21 @@ class Deck:
         slide = self.slide(
             f"Token use stays low because {f['tier_no_model']} areas make no model call and every "
             "call sends clean input and gets JSON back",
-            "The six rules are listed in the order they are applied. The first does the most, because twenty-five of the thirty areas never call a model. For the calls that remain, the input is cleaned "
-            "and the answer is a fixed JSON schema, because output tokens cost five times as much "
-            "as input tokens on both models. The instructions and the customer list repeat in every "
-            "call, so they are cached. Work that can wait goes through the Batch API at half price. "
-            "The large model is called only when the small one fails or is unsure. The caveman project has two parts. The skill makes the model answer in clipped words; its own "
+            "The rules are listed by the money they save. Twenty-five of the thirty areas never "
+            "call a model. Sending each message and POD to the small model first, with a tenth "
+            f"going on to the large one, costs {f['usd_routed']} a month against "
+            f"{f['usd_all_large']} if the large model read everything. The input is cleaned and the "
+            "answer is a fixed JSON schema, because output tokens cost five times as much as input "
+            "tokens on both models. Caching and the Batch API are worth cents at this volume: "
+            f"{f['usd_cache_saving']} and {f['usd_batch_saving']} a month. The caveman skill makes "
+            "the model answer in clipped words; its own "
             "tests put that 3% shorter than a plain instruction to be concise. The proxy trims tool "
             "output before the model reads it, and on its benchmark of 32 tasks sessions cost 42.9% "
             "less. Our extraction calls gain little from either, because the input is already "
-            "cleaned and the answer is short JSON. It fits the agent pilot, and the proof of "
-            "concept measures it.",
+            "cleaned and the answer is short JSON. It is a candidate for the agent pilot, where "
+            "it would be worth about US$4 a month, and the pilot tests it.",
             "Sources: Anthropic pricing, 11 December 2026; Ding and others, Hybrid LLM, 2024; "
-            "J. Brussee, caveman (report, sources 6, 7 and 17).",
+            "J. Brussee, caveman (report, section 6).",
         )
         rows = [
             (
@@ -901,14 +925,18 @@ class Deck:
             ),
             (
                 "4",
-                "Caching for what repeats",
-                "A cache hit on Haiku 5.5 costs US$0.01 per million tokens, a tenth of the input price",
+                "Small model first, large on a failed check",
+                f"{f['usd_routed']} a month against {f['usd_all_large']} with the large model alone",
             ),
-            ("5", "Batch for what can wait", "Weekly notes and licence extraction at half price"),
+            (
+                "5",
+                "Caching for what repeats",
+                f"{f['usd_cache_saving']} a month: only the instructions repeat",
+            ),
             (
                 "6",
-                "Small model first",
-                "Hybrid LLM paper: up to 40% fewer calls to the large model, with no drop in response quality",
+                "Batch for what can wait",
+                f"{f['usd_batch_saving']} a month on the weekly notes and licences",
             ),
         ]
         self.table(
@@ -926,7 +954,7 @@ class Deck:
             [
                 "caveman clips what the model writes and trims tool output before the model reads "
                 "it. The extraction calls gain little, since their input is already cleaned and the "
-                "answer is short JSON. It fits the agent pilot, and the proof of concept measures it."
+                "answer is short JSON. It is a candidate for the agent pilot, which tests it."
             ],
             size=14,
             font=SERIF,
@@ -986,16 +1014,22 @@ class Deck:
 
     def payback(self) -> None:
         f = self.f
+        late = {s.key: month for s, month, _ in model.scenario_results(self.v)}
         slide = self.slide(
-            f"The build costs {f['build_total']} and pays back in month {f['payback']}, or between months {f['payback_range'].replace(' to ', ' and ')} in the five what-ifs",
+            f"The build costs {f['build_total']} and pays back in month {f['payback']}, and stopping after Phase 2 brings that to month {f['payback_two_phases']}",
             f"The line is cumulative cash over 24 months. The build runs for {f['build_months']} "
             f"months at {f['build_month']} a month, so the lowest point is {f['deepest']} in month "
             f"{f['deepest_month']}. That is the cash needed before the system pays for itself. "
             f"After that the running cost is {f['run_total']} a month against {f['value_month']} of "
             f"released hours. The running cost alone is covered once {f['break_even_hours']} hours "
-            "a day are released. The table tests five things going wrong one at a time. Time saved moves payback furthest. If every work item saves a quarter less "
-            f"than assumed, payback moves to month {f['payback_share']}. That is why each phase "
-            "has a two-week shadow run that measures the time saved before the next phase starts. "
+            "a day are released. The table shows the what-ifs that move the answer most. If every "
+            f"work item saves a quarter less than assumed, payback moves to month "
+            f"{f['payback_share']}, and if volumes are lower as well it reaches month "
+            f"{late['both']}. That is why the time study is repeated in the first live month of "
+            "each phase, before the next one starts. A two-month delay, or three months before "
+            f"the released hours are put to use, moves it to month {late['late']} or "
+            f"{late['lag']}. Stopping after Phase 2 is the better case on these numbers, which is "
+            "why Phase 3 is a separate decision. "
             f"Two things are left out of payback: waiting time never billed and deliveries never "
             f"invoiced. On assumed rates they are worth {f['upside_total']} a month.",
             f"Source: cost model (XLSX), cash flow and what-if sheets. Hours valued at "
@@ -1018,8 +1052,13 @@ class Deck:
         axis_title(chart.value_axis, "A$ thousand, cumulative")
         axis_title(chart.category_axis, "Month")
         rows = [
-            (name, f"month {month}" if month else "after 24", charts.money(net))
-            for name, month, net in model.scenario_results(self.v)
+            (
+                WHAT_IF_LABELS[scenario.key],
+                f"month {month}" if month else "after 24",
+                charts.money(net),
+            )
+            for scenario, month, net in model.scenario_results(self.v)
+            if scenario.key in WHAT_IF_LABELS
         ]
         self.table(
             slide,
@@ -1048,12 +1087,15 @@ class Deck:
             "Each of the three build phases runs beside the team for two weeks before it goes live",
             "Phase 0 is two weeks of discovery and a time study that replaces the assumed volumes. "
             "Phase 1 is intake, PODs and the cold chain, fourteen areas that go live in week 14. It "
-            "comes first because its areas score highest and need only read access to the mailbox, "
-            "the POD images, the reefer readings and the TMS. Phase 2 is runs, drivers and "
+            "comes first because its areas score highest. It reads the mailbox, the POD store and "
+            "the telematics platforms, and it writes bookings to the TMS. Phase 2 is runs, drivers and "
             "invoices. It needs driver times, rate cards and the compliance register as data, and "
             "it uses the PODs that Phase 1 matches to jobs. Phase 3 is planning and reporting, "
-            "with the agent pilot. Each phase ends with a two-week shadow run. The system runs beside the team on live work, its output is compared with what the team did, and the "
-            "phase goes live only when the agreed accuracy is met.",
+            f"with the agent pilot, and its go-ahead is decided at week {f['weeks_first_two']}. Each "
+            "build phase ends with a two-week shadow run. The system runs beside the team on live "
+            "work, its output is compared with what the team did, and the phase goes live only "
+            "when the agreed accuracy is met. Time saved is measured by repeating the time study "
+            "in the first live month.",
             "Source: report, section 9. Hours released are from the cost model and rest on the "
             "assumed volumes.",
         )
@@ -1148,69 +1190,98 @@ class Deck:
             self.text(slide, (x0 + weeks * scale + 0.35, y, 3.1, 0.7), right, size=12, after=0)
 
     def poc(self) -> None:
+        f = self.f
         slide = self.slide(
-            "The proof of concept runs four of the checks on sample data and logs tokens and "
-            "cost for every model call",
-            "The proof of concept is being built on 11 December 2026, after this draft of the "
-            "deck. This slide is replaced with its measured numbers and a screenshot. It covers "
-            "booking extraction, POD reading with the sequence check, temperature excursions, and "
-            "invoice exceptions with a person approving. It runs a small open model under Ollama "
-            "next to the API model on the same samples, so the model choice rests on measured "
-            "accuracy, speed and cost.",
-            "Status on 11 December 2026: being built. Measured figures replace this slide.",
+            f"On test data the rules found all {f['poc_faults']} planted faults, and a 4B open "
+            f"model on a laptop booked all {f['poc_to_book']} good emails once three rules were added",
+            "The proof of concept ran on test data with planted faults, so "
+            "the counts show that the code works and say nothing yet about the client's mail. "
+            f"The rules read one day of {f['poc_readings']} reefer readings and "
+            f"{f['poc_deliveries']} deliveries in {f['poc_rules_ms']} milliseconds, found every "
+            f"planted fault and raised {f['poc_false_alarms']} alerts on the {f['poc_quiet']} door "
+            f"openings and defrosts that must stay quiet. Of {f['poc_pods']} PODs, "
+            f"{f['poc_pods_by_docket']} matched by docket number and {f['poc_pods_by_name']} by "
+            f"name and address, with {f['poc_pods_wrong']} matched to the wrong job. The booking "
+            f"test is {f['poc_emails']} emails: {f['poc_to_book']} to book, "
+            f"{f['poc_for_a_person']} that need a person and {f['poc_duplicates']} duplicate. On "
+            f"the first run Qwen3-4B booked {f['poc_first_booked_should_have_been_held']} emails "
+            "it should have held, and Llama 3.2 3B invented a pickup suburb in three. Each fault "
+            "was fixed with a rule in code and the prompt was left alone. The table is the run "
+            "with those rules: no model booked an email wrongly. The smaller models hold more "
+            "mail for a person.",
+            "Source: backend/poc/results in the repository, run of 11 December 2026 on an "
+            "RTX 3050 Ti laptop with Ollama (report, section 10). Test data written for this "
+            "task; no client data.",
         )
-        rows = [
-            (
-                "Booking extraction",
-                "Sample booking emails",
-                "Field accuracy, tokens in and out, cost per email",
-            ),
-            (
-                "POD reading and sequence check",
-                "Sample POD images",
-                "Docket numbers read, gaps found, cost per POD",
-            ),
-            (
-                "Temperature excursions",
-                "Sample reefer readings",
-                "Excursions found against the limits, false alarms",
-            ),
-            (
-                "Invoice exceptions",
-                "Sample runs and invoices",
-                "Mismatches listed, with a person approving each",
-            ),
-            (
-                "API model against an open model",
-                "The same samples",
-                "Accuracy, seconds per item and cost, side by side",
-            ),
-        ]
+        after = report.poc_json("results/extraction.json")
+        rows = []
+        for run in after["runs"]:
+            found = run["summary"]["verdicts"]
+            rows.append(
+                (
+                    report.MODEL_NAMES[run["model"]],
+                    "CPU" if run["on_cpu"] else "GPU",
+                    str(found.get("booked right", 0)),
+                    str(
+                        found.get("booked wrong", 0) + found.get("booked, should have been held", 0)
+                    ),
+                    str(found.get("held, could have been booked", 0)),
+                    str(found.get("held, as it should be", 0)),
+                    f"{run['summary']['median_seconds']:.1f}",
+                )
+            )
         self.table(
             slide,
             (LEFT, TOP, FULL),
-            (3.2, 2.8, 6.1),
-            ("What it runs", "On", "What it measures"),
+            (2.6, 1.3, 1.7, 1.7, 2.2, 1.9, 1.7),
+            (
+                "Model",
+                "Runs on",
+                "Booked right",
+                "Booked wrong",
+                "Held needlessly",
+                "Held rightly",
+                "Median seconds",
+            ),
             rows,
             size=14,
-            row_height=0.62,
+            numeric=(2, 3, 4, 5, 6),
+            row_height=0.5,
+        )
+        self.text(
+            slide,
+            (LEFT, TOP + 2.9, FULL, 1.6),
+            [
+                f"Rules: {f['poc_faults_found']} of {f['poc_faults']} planted faults found, "
+                f"{f['poc_false_alarms']} false alarms, {f['poc_rules_ms']} ms for the day. PODs: "
+                f"{f['poc_pods_by_docket']} of {f['poc_pods']} matched by docket number, "
+                f"{f['poc_pods_by_name']} by name, {f['poc_pods_wrong']} to the wrong job.",
+                f"Booking emails: {f['poc_no_model']} of {f['poc_emails']} were settled with no "
+                f"model call. The rest averaged {f['poc_tokens_in']} tokens in and "
+                f"{f['poc_tokens_out']} out, {f['poc_usd_per_1000']} per 1,000 calls at Haiku 5.5 "
+                "prices.",
+            ],
+            size=14,
+            font=SERIF,
+            colour=INK_2,
+            after=10,
         )
 
     def risks(self) -> None:
         f = self.f
         slide = self.slide(
-            "The largest risks are personal data going overseas, driver-hours rules and staff trust, and each has a control",
+            "The largest risks are personal data going overseas, driver-hours rules and hours that are released but not used",
             "The slide lists five risks with the control for each. Privacy comes first, because booking emails and PODs carry names, addresses and signatures. Under APP 8.1 the company must take reasonable steps "
             "before personal information goes to an overseas recipient, and under section 16C the "
             "recipient's acts can be treated as the company's own. So the data is stored in "
             "Australia East, and before go-live the company decides, for each kind of data, between "
             "the model API under contract terms and the self-hosted model inside the tenancy, which "
             f"costs {f['cpu_server']} to {f['gpu_server']} a month more. A person who schedules a driver's work is a party in the chain of responsibility under the Heavy Vehicle National Law, so the constraint checks test every suggested plan against the "
-            "driver's hours and licence before an allocator sees it. The full table of nine risks "
-            "is in the report.",
+            "driver's hours and licence before an allocator sees it, and a plan that breaks a legal "
+            "limit is refused with no override. The full table of fourteen risks is in the report.",
             "Sources: Privacy Act 1988, APP 8.1 and 11.1; Heavy Vehicle National Law, sections 5 "
             "and 26C; Fatigue Management National Regulation, Schedule 1; AFGC Cold Chain "
-            "Guidelines 2017 (report, sources 11 and 13 to 15).",
+            "Guidelines 2017 (report, section 11).",
         )
         rows = [
             (
@@ -1220,23 +1291,23 @@ class Deck:
             ),
             (
                 "Chain of responsibility and fatigue limits",
-                "Every suggested plan is tested against driver hours and licence before it is "
-                "shown. The standard hours are a table with a test for each row",
+                "Every suggested plan is tested before it is shown, and a legal breach is refused "
+                "with no override. The standard hours are a table with a test for each row",
             ),
             (
                 "A missed temperature excursion",
-                "Limits from the AFGC guidelines unless the producer sets its own. A gap in "
-                "readings raises its own alert",
+                "An alert is a level and a duration for each sensor. A chilled load below 0 °C "
+                "and a gap in readings raise alerts of their own",
             ),
             (
                 "Wrong extraction creates a wrong booking",
-                "Schema and master-data checks. A person confirms every booking from a customer "
-                "until extraction for that customer is proven",
+                "Schema and master-data checks. The proof of concept's first run booked two "
+                "emails it should have held, and rules in code now hold them",
             ),
             (
-                "Staff do not trust the output",
-                "Two-week shadow runs on live work. Corrections in the review queue are logged "
-                "and used to fix rules and prompts",
+                "Released hours are not taken up",
+                "A plan for the hours before each go-live, and the time study repeated in the "
+                "first live month before the next phase starts",
             ),
         ]
         self.table(
@@ -1525,11 +1596,14 @@ class Deck:
             "already use and has read tools only. The PostgreSQL server is the one to be careful "
             "with. In August 2025 Datadog Security Labs showed that the reference Postgres MCP "
             "server, which wrapped each query in a read-only transaction, would run COMMIT "
-            "followed by any other statement. So the limit is set in the database, through a role with SELECT on a set of views and nothing else and row-level security on the tables. "
-            "The skills package checks that already exist as tested code. The agent calls them "
-            "and reports what they return, and it does no arithmetic itself.",
+            "followed by any other statement. So the limit is set in the database, through a role that holds SELECT on a set of views and their tables and nothing else, with row-level security on the tables. "
+            "The harness is the Claude Agent SDK with every built-in tool off except the one "
+            "that loads skills, so the agent has no shell. A browser tool is left out until the "
+            "TMS offers a read-only login. The skills say which tools to call and what the "
+            "write-up must hold. The checks are the workflows' own tested code, and the agent "
+            "does no arithmetic itself.",
             "Sources: Datadog Security Labs, 21 August 2025; PostgreSQL documentation; Agent "
-            "Skills specification; caveman README, 11 December 2026 (report, sources 17 to 21).",
+            "Skills specification; Claude Agent SDK documentation (report, Appendix F).",
         )
         servers = [
             (
@@ -1551,10 +1625,10 @@ class Deck:
                 "Database role with SELECT only, and row-level security",
             ),
             (
-                "Browser",
-                "microsoft/playwright-mcp",
-                "A TMS screen with no API",
-                "Last resort; accessibility snapshots, no vision model",
+                "Checks",
+                "FastMCP, over the rule functions",
+                "Excursion check, docket sequence audit, run reconciliation",
+                "Work on data already read; reach no system",
             ),
         ]
         self.table(
@@ -1569,26 +1643,22 @@ class Deck:
         skills = [
             (
                 "Cold-chain excursion check",
-                "Rule R2 over one load's readings: each excursion, its length and peak",
+                "Read one load's readings, run the excursion check, report each excursion with its length and peak",
             ),
             (
                 "POD sequence audit",
-                "Check P3 for a driver and day: gaps in docket numbers, stops out of order",
+                "For a driver and day, run the docket sequence audit and list gaps and stops out of order",
             ),
             (
                 "Invoice reconciliation",
-                "Matching I1 and I2 for one run: no POD, no invoice line, or a charge off the rate card",
-            ),
-            (
-                "caveman",
-                "Clipped wording between tool calls, and tool output trimmed before the model reads it",
+                "For one run, run the reconciliation and list a missing POD, a missing invoice line or a charge off the rate card",
             ),
         ]
         self.table(
             slide,
             (LEFT, TOP + 2.3, FULL),
             (3.0, 10.6),
-            ("Skill", "What it does"),
+            ("Skill", "What it tells the agent to do"),
             skills,
             size=12,
             row_height=0.42,

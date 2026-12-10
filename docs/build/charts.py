@@ -198,13 +198,15 @@ def hours_bars() -> str:
 def cash_flow_chart() -> str:
     v = model.base_values()
     base = [m.cumulative for m in model.cash_flow(v)]
-    what_ifs = [s for s in model.SCENARIOS[1:] if not s.onshore]
+    what_ifs = [s for s in model.SCENARIOS if s.group == model.ONE_INPUT]
     runs = [[m.cumulative for m in model.cash_flow(*model.apply(s, v))] for s in what_ifs]
     low = [min(run[i] for run in runs) for i in range(len(base))]
     high = [max(run[i] for run in runs) for i in range(len(base))]
-    width, height, left, right, top, bottom = 680, 330, 64, 92, 20, 44
+    both = next(s for s in model.SCENARIOS if s.key == "both")
+    worst = [m.cumulative for m in model.cash_flow(*model.apply(both, v))]
+    width, height, left, right, top, bottom = 680, 330, 64, 104, 20, 44
     step = 20_000
-    y_min = math.floor(min(low) / step) * step
+    y_min = math.floor(min(worst) / step) * step
     y_max = math.ceil(max(base) / step) * step
     plot_w, plot_h = width - left - right, height - top - bottom
     months = len(base)
@@ -230,19 +232,20 @@ def cash_flow_chart() -> str:
         "A$, cumulative</text>"
     )
     parts += [
-        text(px(m), top + plot_h + 18, str(m), 'class="v-mid v-s"') for m in (1, 6, 12, 18, 24)
+        text(px(m), top + plot_h + 18, str(m), 'class="v-mid v-s"') for m in range(3, months + 1, 3)
     ]
     parts.append(text(left + plot_w / 2, top + plot_h + 38, "Month", 'class="v-mid v-s"'))
     band = [f"{px(i + 1):.1f},{py(h):.1f}" for i, h in enumerate(high)]
     band += [f"{px(i + 1):.1f},{py(lo):.1f}" for i, lo in reversed(list(enumerate(low)))]
     parts.append(f'<polygon points="{" ".join(band)}" fill="{PHASE[1]}" fill-opacity="0.12"/>')
-    path = " ".join(
-        f"{'M' if i == 0 else 'L'}{px(i + 1):.1f},{py(c):.1f}" for i, c in enumerate(base)
-    )
-    parts.append(
-        f'<path d="{path}" fill="none" stroke="{PHASE[1]}" stroke-width="2" '
-        'stroke-linejoin="round" stroke-linecap="round"/>'
-    )
+    for run, dashes in ((worst, ' stroke-dasharray="5 4" stroke-width="1.4"'), (base, "")):
+        path = " ".join(
+            f"{'M' if i == 0 else 'L'}{px(i + 1):.1f},{py(c):.1f}" for i, c in enumerate(run)
+        )
+        parts.append(
+            f'<path d="{path}" fill="none" stroke="{PHASE[1]}" stroke-width="2" '
+            f'stroke-linejoin="round" stroke-linecap="round"{dashes}/>'
+        )
     deepest = min(range(months), key=lambda i: base[i])
     paid = next(i for i, c in enumerate(base) if c >= 0)
     parts += [
@@ -250,12 +253,13 @@ def cash_flow_chart() -> str:
         f'stroke="{SURFACE}" stroke-width="2"/>'
         for i in (deepest, paid, months - 1)
     ]
+    # The what-if lines pass under the lowest point, so its label sits in the clear corner above.
     parts.append(
         text(
-            px(deepest + 1),
-            py(base[deepest]) + 20,
-            f"{money(base[deepest])} at month {deepest + 1}",
-            'class="v-mid"',
+            px(0.5) + 8,
+            top + 32,
+            f"Lowest point {money(base[deepest])}, month {deepest + 1}",
+            'class="v-s"',
         )
     )
     parts.append(
@@ -268,8 +272,10 @@ def cash_flow_chart() -> str:
     )
     parts.append(text(px(months) + 10, py(base[-1]) + 4, money(base[-1]), 'class="v-b"'))
     band_mid = py((low[-1] + high[-1]) / 2)
-    parts.append(text(px(months) + 10, band_mid - 2, "Range of the", 'class="v-s"'))
-    parts.append(text(px(months) + 10, band_mid + 13, "five what-ifs", 'class="v-s"'))
+    parts.append(text(px(months) + 10, band_mid - 2, "Range when one", 'class="v-s"'))
+    parts.append(text(px(months) + 10, band_mid + 13, "input moves", 'class="v-s"'))
+    parts.append(text(px(months) + 10, py(worst[-1]) - 4, "Volumes and time", 'class="v-s"'))
+    parts.append(text(px(months) + 10, py(worst[-1]) + 11, "saved both lower", 'class="v-s"'))
     return svg(
         width, height, "Cumulative cash position over 24 months, base case and what-ifs", parts
     )
@@ -298,11 +304,17 @@ def roadmap() -> str:
     def wx(week: float) -> float:
         return label_w + week * scale
 
-    parts = [rect(label_w, 6, 22, 12, f'rx="3" fill="{PHASE[1]}"'), text(label_w + 28, 16, "Build")]
+    parts = [rect(label_w, 6, 22, 12, f'rx="3" fill="{INK_2}"'), text(label_w + 28, 16, "Build")]
     parts += [
-        rect(label_w + 84, 6, 22, 12, f'rx="3" fill="{PHASE[1]}" fill-opacity="0.45"'),
+        rect(
+            label_w + 84.75,
+            6.75,
+            20.5,
+            10.5,
+            f'rx="3" fill="{SURFACE}" stroke="{INK_2}" stroke-width="1.5"',
+        ),
         text(label_w + 112, 16, "Shadow run beside the current process"),
-        line(label_w + 368, 12, label_w + 392, 12, f'stroke="{PHASE[1]}" stroke-width="2"'),
+        line(label_w + 368, 12, label_w + 392, 12, f'stroke="{INK_2}" stroke-width="2"'),
         text(label_w + 398, 16, "Live"),
     ]
     plot_bottom = top + row_h * len(ROADMAP)
@@ -328,11 +340,11 @@ def roadmap() -> str:
         if shadow:
             parts.append(
                 rect(
-                    wx(shadow[0] - 1) + 1,
-                    y,
-                    (shadow[1] - shadow[0] + 1) * scale - 1,
-                    16,
-                    f'rx="3" fill="{colour}" fill-opacity="0.45"',
+                    wx(shadow[0] - 1) + 1.75,
+                    y + 0.75,
+                    (shadow[1] - shadow[0] + 1) * scale - 2.5,
+                    14.5,
+                    f'rx="3" fill="{SURFACE}" stroke="{colour}" stroke-width="1.5"',
                 )
             )
         if live:
@@ -353,10 +365,12 @@ def roadmap() -> str:
             if month != v[f"live_phase{phase}"]:
                 raise ValueError(f"Phase {phase}: roadmap says month {month}, cost model disagrees")
             note = f"{len(ids)} areas: {id_ranges(ids)}. Live from week {live} (month {month})"
+            if phase == model.LAST_PHASE:
+                note += f". Go-ahead decided at week {build[0] - 1}"
         else:
-            note = "Volumes and minutes measured, baseline agreed"
+            note = "Access, samples and the time study. No shadow run"
         parts.append(text(wx(0), y + 34, note, 'class="v-s v-sm"'))
-    return svg(width, height, "Roadmap: four phases over 35 weeks", parts)
+    return svg(width, height, "Roadmap: Phase 0 and three build phases over 35 weeks", parts)
 
 
 # Figure: the architecture, one layer per row
@@ -402,9 +416,9 @@ def architecture() -> str:
         ("Sources", 0, 44),
         ("Adapters", 62, 44),
         ("Store and run", 124, 58),
-        ("Decide", 200, 72),
-        ("People", 290, 44),
-        ("Out", 352, 58),
+        ("Decide", 200, 86),
+        ("People", 304, 44),
+        ("Out", 366, 58),
     ]
     parts = [text(0, y + 17, name, 'class="v-b"') for name, y, _ in rows]
     parts += row_of_boxes(
@@ -413,7 +427,7 @@ def architecture() -> str:
             ["Bookings", "inbox"],
             ["TMS"],
             ["Telematics,", "reefer units"],
-            ["Driver app,", "SMS, chat"],
+            ["Drivers' phone", "channel, SMS"],
             ["POD photos", "and scans"],
             ["Rate cards,", "invoices"],
             ["Licences,", "certificates"],
@@ -428,21 +442,20 @@ def architecture() -> str:
             " retry with backoff on a timeout",
         ],
     )
-    split = x0 + full * 0.58
-    parts += box(
-        Box(x0, 124, split - x0 - 6, 58),
+    parts += row_of_boxes(
+        Box(x0, 124, full, 58),
         [
-            "PostgreSQL with PostGIS",
-            "Bookings, runs, stops, readings, GPS pings, PODs,",
-            "invoices, documents, and an audit log of every decision",
+            [
+                "PostgreSQL with PostGIS",
+                "Bookings, runs, stops, readings,",
+                "PODs, invoices, the audit log",
+            ],
+            ["File store (Azure Blob)", "Emails, POD images and", "documents as they arrived"],
+            ["Job runner (DBOS)", "Schedules, retries and a", "dead-letter queue, same database"],
         ],
     )
-    parts += box(
-        Box(split, 124, width - split, 58),
-        ["Job runner (DBOS, same database)", "Schedules, timers, retries,", "dead-letter queue"],
-    )
     parts += row_of_boxes(
-        Box(x0, 200, full, 72),
+        Box(x0, 200, full, 86),
         [
             [
                 "Rules in Python",
@@ -458,27 +471,34 @@ def architecture() -> str:
             ],
             [
                 "Model gateway (LiteLLM)",
-                f"{counts['small model'] + counts['large model']} areas: small model first,",
-                "large model when unsure,",
-                "tokens and cost logged",
+                f"{counts['small model'] + counts['large model']} areas: small model,",
+                "large one when a check",
+                "fails. The hosted API is",
+                "outside the tenancy",
+            ],
+            [
+                "Agent pilot (Phase 3)",
+                "Reads records through",
+                "read-only MCP tools and",
+                "writes up an exception",
             ],
         ],
     )
     people_w = full * 0.7
     parts += box(
-        Box(x0, 290, people_w, 44),
+        Box(x0, 304, people_w, 44),
         [
             "Review queue on the operations screen",
-            "Unsure fields, rule exceptions, failed jobs: a person approves, corrects or rejects",
+            "Failed checks, rule exceptions, failed jobs: a person approves, corrects or rejects",
         ],
     )
     side = x0 + people_w + 14
-    parts.append(text(side + 14, 306, "Straight through", 'class="v-s v-sm"'))
-    parts.append(text(side + 14, 320, "when every check", 'class="v-s v-sm"'))
-    parts.append(text(side + 14, 334, "passes", 'class="v-s v-sm"'))
-    parts.append(arrow_down(side + 4, 274, 350))
+    parts.append(text(side + 14, 320, "Straight through", 'class="v-s v-sm"'))
+    parts.append(text(side + 14, 334, "when every check", 'class="v-s v-sm"'))
+    parts.append(text(side + 14, 348, "passes", 'class="v-s v-sm"'))
+    parts.append(arrow_down(side + 4, 288, 364))
     parts += row_of_boxes(
-        Box(x0, 352, full, 58),
+        Box(x0, 366, full, 58),
         [
             ["Bookings", "created in", "the TMS"],
             ["Run sheets", "and messages", "to drivers"],
@@ -495,8 +515,8 @@ def architecture() -> str:
         arrow_down(centre, 107, 123),
         arrow_down(centre, 183, 199),
     ]
-    parts += [arrow_down(x0 + people_w / 2, 273, 289), arrow_down(x0 + people_w / 2, 335, 351)]
-    return svg(width, 412, "Architecture: sources, adapters, store, decide, people, outputs", parts)
+    parts += [arrow_down(x0 + people_w / 2, 287, 303), arrow_down(x0 + people_w / 2, 349, 365)]
+    return svg(width, 426, "Architecture: sources, adapters, store, decide, people, outputs", parts)
 
 
 def write_all(folder: Path) -> dict[str, Path]:
