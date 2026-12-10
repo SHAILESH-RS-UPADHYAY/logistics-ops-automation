@@ -1,0 +1,1668 @@
+"""The presentation, built with native PowerPoint shapes, tables and charts from the cost model.
+
+Every number on a slide comes from model.figures() or the matrix, so the deck cannot drift from
+the report and the workbook. PowerPoint itself embeds the fonts and exports the PDF (office.ps1).
+"""
+
+from __future__ import annotations
+
+from itertools import groupby
+from typing import TYPE_CHECKING, Any, Final
+
+from lxml import etree
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.dml.color import RGBColor
+from pptx.enum.chart import (
+    XL_CHART_TYPE,
+    XL_LABEL_POSITION,
+    XL_LEGEND_POSITION,
+    XL_TICK_LABEL_POSITION,
+)
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from pptx.oxml.ns import qn
+from pptx.util import Inches, Pt
+
+import charts
+import model
+import report
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from pathlib import Path
+
+SANS: Final = "IBM Plex Sans"
+SERIF: Final = "IBM Plex Serif"
+SEMI: Final = "IBM Plex Sans SemiBold"
+WIDTH: Final = 13.333
+HEIGHT: Final = 7.5
+LEFT: Final = 0.6
+FULL: Final = WIDTH - 2 * LEFT
+TOP: Final = 1.8
+NO_GRID_STYLE: Final = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"
+
+Para = str | list[tuple[str, bool]]
+
+
+def rgb(colour: str) -> RGBColor:
+    value: RGBColor = RGBColor.from_string(colour.lstrip("#").upper())
+    return value
+
+
+INK: Final = rgb(charts.INK)
+INK_2: Final = rgb(charts.INK_2)
+GRID: Final = rgb(charts.GRID)
+WASH: Final = rgb(charts.WASH)
+PAPER: Final = rgb("#fcfcfc")
+PHASE: Final = {p: rgb(c) for p, c in charts.PHASE.items()}
+ON_PHASE: Final = {p: rgb(c) for p, c in charts.ON_PHASE.items()}
+
+
+class Deck:
+    def __init__(self) -> None:
+        self.prs = Presentation()
+        self.prs.slide_width = Inches(WIDTH)
+        self.prs.slide_height = Inches(HEIGHT)
+        # The default template names Calibri as its theme font; anything left unstyled would use it.
+        theme = self.prs.slide_master.part.part_related_by(RT.THEME)
+        theme._blob = theme.blob.replace(b'typeface="Calibri"', f'typeface="{SANS}"'.encode())
+        self.v = model.base_values()
+        self.f = model.figures(self.v)
+        self.areas = model.load_matrix()
+
+    # Building blocks
+
+    def text(  # noqa: PLR0913
+        self,
+        slide: Any,
+        box: tuple[float, float, float, float],
+        paras: list[Para],
+        *,
+        size: float = 14,
+        font: str = SANS,
+        colour: RGBColor = INK,
+        align: Any = PP_ALIGN.LEFT,
+        anchor: Any = MSO_ANCHOR.TOP,
+        after: float = 6,
+    ) -> Any:
+        shape = slide.shapes.add_textbox(*(Inches(n) for n in box))
+        frame = shape.text_frame
+        frame.word_wrap = True
+        frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
+        frame.vertical_anchor = anchor
+        fill_frame(frame, paras, size=size, font=font, colour=colour, align=align, after=after)
+        return shape
+
+    def block(  # noqa: PLR0913
+        self,
+        slide: Any,
+        box: tuple[float, float, float, float],
+        paras: list[Para],
+        *,
+        fill: RGBColor = WASH,
+        colour: RGBColor = INK,
+        size: float = 12,
+        align: Any = PP_ALIGN.LEFT,
+    ) -> Any:
+        """A filled, slightly rounded box with text in it."""
+        shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, *(Inches(n) for n in box))
+        shape.adjustments[0] = min(0.06 / min(box[2], box[3]), 0.5)
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = fill
+        shape.line.fill.background()
+        shape.shadow.inherit = False
+        frame = shape.text_frame
+        frame.word_wrap = True
+        frame.margin_left = frame.margin_right = Inches(0.1)
+        frame.margin_top = frame.margin_bottom = Inches(0.05)
+        frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+        fill_frame(frame, paras, size=size, font=SANS, colour=colour, align=align, after=2)
+        return shape
+
+    def chip(self, slide: Any, x: float, y: float, area_id: str, phase: int) -> None:
+        self.block(
+            slide,
+            (x, y, 0.56, 0.3),
+            [[(area_id, True)]],
+            fill=PHASE[phase],
+            colour=ON_PHASE[phase],
+            size=11,
+            align=PP_ALIGN.CENTER,
+        ).text_frame.margin_left = 0
+
+    def legend(self, slide: Any, x: float, y: float, phases: tuple[int, ...] = (1, 2, 3)) -> None:
+        for i, phase in enumerate(phases):
+            self.block(slide, (x + i * 1.2, y + 0.03, 0.2, 0.2), [""], fill=PHASE[phase])
+            self.text(slide, (x + i * 1.2 + 0.28, y, 0.9, 0.26), [f"Phase {phase}"], size=11)
+
+    def arrow(self, slide: Any, start: tuple[float, float], end: tuple[float, float]) -> None:
+        line = slide.shapes.add_connector(
+            MSO_CONNECTOR.STRAIGHT, *(Inches(n) for n in (*start, *end))
+        )
+        line.line.color.rgb = INK_2
+        line.line.width = Pt(1)
+        ln = line.line._get_or_add_ln()
+        etree.SubElement(ln, qn("a:tailEnd"), type="triangle", w="med", len="med")
+
+    def table(  # noqa: PLR0913
+        self,
+        slide: Any,
+        box: tuple[float, float, float],
+        widths: tuple[float, ...],
+        header: tuple[str, ...],
+        rows: Sequence[tuple[str, ...]],
+        *,
+        size: float = 12,
+        numeric: tuple[int, ...] = (),
+        row_height: float = 0.34,
+        bold_last: bool = False,
+        wide_header: bool = False,
+    ) -> None:
+        x, y, w = box
+        shape = slide.shapes.add_table(
+            len(rows) + 1,
+            len(header),
+            Inches(x),
+            Inches(y),
+            Inches(w),
+            Inches(row_height * (len(rows) + 1)),
+        )
+        table = shape.table
+        shape._element.graphic.graphicData.tbl[0][-1].text = NO_GRID_STYLE
+        table.first_row = table.horz_banding = False
+        if wide_header:
+            table.cell(0, 0).merge(table.cell(0, len(header) - 1))
+        scale = w / sum(widths)
+        for i, width in enumerate(widths):
+            table.columns[i].width = Inches(width * scale)
+        for r, cells in enumerate([header, *rows]):
+            table.rows[r].height = Inches(row_height)
+            for c, value in enumerate(cells):
+                cell = table.cell(r, c)
+                border = etree.Element(qn("a:lnB"), w="6350")
+                fill = etree.SubElement(border, qn("a:solidFill"))
+                etree.SubElement(fill, qn("a:srgbClr"), val=str(GRID))
+                cell._tc.get_or_add_tcPr().insert(0, border)
+                cell.margin_left = 0 if c == 0 else Inches(0.08)
+                cell.margin_right = Inches(0.08)
+                cell.margin_top = cell.margin_bottom = Inches(0.04)
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+                bold = r == 0 or (bold_last and r == len(rows))
+                fill_frame(
+                    cell.text_frame,
+                    [[(value, bold)]],
+                    size=size,
+                    font=SANS,
+                    colour=INK_2 if r == 0 else INK,
+                    align=PP_ALIGN.RIGHT if c in numeric else PP_ALIGN.LEFT,
+                    after=0,
+                )
+
+    def slide(self, title: str, notes: str, source: str = "") -> Any:
+        slide = self.prs.slides.add_slide(self.prs.slide_layouts[5])
+        slide.background.fill.solid()
+        slide.background.fill.fore_color.rgb = PAPER
+        head = slide.shapes.title
+        head.left, head.top, head.width, head.height = (Inches(n) for n in (LEFT, 0.45, FULL, 1.15))
+        frame = head.text_frame
+        frame.word_wrap = True
+        frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
+        frame.vertical_anchor = MSO_ANCHOR.TOP
+        fill_frame(frame, [title], size=26, font=SEMI, colour=INK, align=PP_ALIGN.LEFT, after=0)
+        number = len(self.prs.slides)
+        if source:
+            self.text(slide, (LEFT, 6.92, FULL - 0.8, 0.4), [source], size=10, colour=INK_2)
+        self.text(
+            slide,
+            (WIDTH - LEFT - 0.6, 6.92, 0.6, 0.3),
+            [str(number)],
+            size=10,
+            colour=INK_2,
+            align=PP_ALIGN.RIGHT,
+        )
+        slide.notes_slide.notes_text_frame.text = notes
+        return slide
+
+    def chart(
+        self,
+        slide: Any,
+        kind: Any,
+        box: tuple[float, float, float, float],
+        data: CategoryChartData,
+        *,
+        size: float = 11,
+    ) -> Any:
+        chart = slide.shapes.add_chart(kind, *(Inches(n) for n in box), data).chart
+        chart.font.name = SANS
+        chart.font.size = Pt(size)
+        chart.font.color.rgb = INK
+        chart.has_legend = False
+        chart.has_title = False
+        for axis in (chart.category_axis, chart.value_axis):
+            axis.format.line.color.rgb = rgb(charts.AXIS)
+            axis.tick_labels.font.size = Pt(size)
+        chart.category_axis.has_major_gridlines = False
+        chart.value_axis.major_gridlines.format.line.color.rgb = GRID
+        return chart
+
+    # Slides
+
+    def cover(self) -> None:
+        meta, _ = report.split_front_matter(report.SOURCE.read_text(encoding="utf-8"))
+        slide = self.prs.slides.add_slide(self.prs.slide_layouts[5])
+        slide.background.fill.solid()
+        slide.background.fill.fore_color.rgb = PAPER
+        head = slide.shapes.title
+        head.left, head.top, head.width, head.height = (Inches(n) for n in (LEFT, 2.0, 7.4, 2.0))
+        frame = head.text_frame
+        frame.word_wrap = True
+        frame.margin_left = frame.margin_top = 0
+        frame.vertical_anchor = MSO_ANCHOR.BOTTOM
+        fill_frame(
+            frame, [meta["title"]], size=36, font=SEMI, colour=INK, align=PP_ALIGN.LEFT, after=0
+        )
+        self.text(
+            slide, (LEFT, 4.2, 7.4, 0.8), [meta["subtitle"]], size=18, font=SERIF, colour=INK_2
+        )
+        self.text(
+            slide,
+            (LEFT, 6.1, 7.4, 0.9),
+            [
+                "Prepared for SLIC (Saileela Infotech Consultancy), Surat",
+                f"{meta['prepared_by']}, {meta['date']}",
+            ],
+            size=12,
+            colour=INK_2,
+            after=2,
+        )
+        # The thirty areas, one row for each function, shaded by roadmap phase.
+        x0, y0 = 8.0, 1.05
+        for r, (function, group) in enumerate(groupby(self.areas, key=lambda a: a.function)):
+            y = y0 + r * 0.5
+            self.text(slide, (x0, y + 0.03, 2.2, 0.3), [function], size=11, colour=INK_2)
+            for c, area in enumerate(group):
+                self.chip(slide, x0 + 2.25 + c * 0.62, y, area.id, area.phase)
+        self.legend(slide, x0, y0 + 10 * 0.5 + 0.1)
+        slide.notes_slide.notes_text_frame.text = (
+            "This deck goes with the written report and the cost model. The report holds the full "
+            "matrix, every assumption and the sources. On the right are the thirty areas from the "
+            "brief, one row for each of the ten functions. The shade shows the phase each area is "
+            "built in. The same chips come back on the later slides."
+        )
+
+    def summary(self) -> None:
+        f = self.f
+        slide = self.slide(
+            f"Automate the back office in three phases over 35 weeks, and the plan pays back in "
+            f"month {f['payback']}",
+            "This slide is the whole recommendation. Start with booking intake, PODs and the cold chain, "
+            "because they score highest and need read access to only four systems. Use plain code "
+            f"for {f['tier_no_model']} of the 30 areas and a model for the {f['tier_model']} that "
+            "read free text or images. The figures on the right are the base case of the cost "
+            "model. The hours are valued at the cost of a back-office person in India, "
+            f"{f['offshore_hour']} an hour, which is the harder test. At the Australian award rate "
+            f"for a clerk the same plan pays back in month {f['payback_onshore']}. Every volume "
+            "behind these figures is an assumption, and Phase 0 is a two-week time study that "
+            "replaces them before the build starts.",
+            f"Source: cost model (XLSX), base case. Volumes and minutes per item are assumptions "
+            f"until Phase 0 measures them. A$1 = ₹{f['aud_inr']}, ECB reference rate, 10 December 2026.",
+        )
+        self.text(
+            slide,
+            (LEFT, TOP + 0.1, 5.3, 4.5),
+            [
+                "Start with booking intake, PODs and the cold chain. These areas score highest "
+                "and need the fewest systems.",
+                f"Use plain code where the work follows a rule. {f['tier_rule']} areas are rules "
+                f"and {f['tier_solver']} are solver jobs. A language model is needed in "
+                f"{f['tier_model']} areas, where the input is free text or an image.",
+                "A person approves every action that changes a charge, a load or a driver's shift.",
+            ],
+            size=16,
+            font=SERIF,
+            after=14,
+        )
+        rows = [
+            ("Back-office hours a working day today", f["hours_today"]),
+            (
+                "Hours released with all three phases live",
+                f"{f['hours_released']} ({f['share_released']})",
+            ),
+            (
+                f"Build cost over {f['build_months']} months",
+                f"{f['build_total']} ({f['build_total_inr']})",
+            ),
+            ("Running cost a month once live", f"{f['run_total']} ({f['run_total_inr']})"),
+            ("Model calls a month, inside the running cost", f["run_models_usd"]),
+            ("Payback, base case", f"Month {f['payback']}"),
+            ("Payback in five what-ifs", f"Months {f['payback_range']}"),
+            ("Net after 24 months", f"{f['net_24']} ({f['net_24_inr']})"),
+        ]
+        self.table(
+            slide,
+            (6.6, TOP + 0.05, WIDTH - LEFT - 6.6),
+            (3.6, 2.5),
+            ("The case in figures", "Base case"),
+            rows,
+            size=14,
+            numeric=(1,),
+            row_height=0.48,
+        )
+
+    def grid(self) -> None:
+        slide = self.slide(
+            "Missing POD detection scores highest, and six of the nine areas that score 20 are built in Phase 1",
+            "Each area is scored from 1 to 5 on value and on ease, and the priority is value times "
+            "ease. Value counts the hours the work takes, the money at stake and the cost of a "
+            "mistake. Ease counts how structured the input is, whether the systems have an API, and "
+            "how much cases vary. P4, missing POD detection, is the only area to score 25: today a "
+            "missing POD comes to light when a customer queries an invoice. Nine areas score 20. "
+            "Six are in Phase 1. T2, I1 and I3 wait for Phase 2 because they need Phase 1's data. "
+            "Allocation and route optimisation score lowest: they need clean history, and the "
+            "allocators have to trust the suggestions first.",
+            "Scoring adapted from UiPath Automation Hub, Deloitte and the NSW Automation Guide "
+            "(report, sources 2 to 4). Full matrix with all 30 rows: report, Appendix A.",
+        )
+        eases, values = [2, 3, 4, 5], [5, 4, 3]
+        x0, y0, cw, ch = 1.3, TOP + 0.35, 2.0, 1.38
+        self.legend(slide, x0, TOP - 0.05)
+        for r, value in enumerate(values):
+            self.text(
+                slide, (x0 - 0.35, y0 + r * ch + ch / 2 - 0.15, 0.25, 0.3), [str(value)], size=12
+            )
+            for c, ease in enumerate(eases):
+                x, y = x0 + c * cw, y0 + r * ch
+                cell = slide.shapes.add_shape(
+                    MSO_SHAPE.RECTANGLE, *(Inches(n) for n in (x, y, cw, ch))
+                )
+                cell.fill.background()
+                cell.line.color.rgb = GRID
+                cell.line.width = Pt(0.75)
+                cell.shadow.inherit = False
+                inside = sorted(
+                    (a for a in self.areas if a.value == value and a.ease == ease),
+                    key=lambda a: (a.phase, a.id),
+                )
+                if inside:
+                    self.text(
+                        slide,
+                        (x + 0.1, y + 0.06, 0.5, 0.25),
+                        [str(value * ease)],
+                        size=10,
+                        colour=INK_2,
+                    )
+                for k, area in enumerate(inside):
+                    self.chip(
+                        slide,
+                        x + 0.1 + (k % 3) * 0.62,
+                        y + 0.33 + (k // 3) * 0.34,
+                        area.id,
+                        area.phase,
+                    )
+        bottom = y0 + len(values) * ch
+        for c, ease in enumerate(eases):
+            self.text(
+                slide,
+                (x0 + c * cw, bottom + 0.06, cw, 0.25),
+                [str(ease)],
+                size=12,
+                align=PP_ALIGN.CENTER,
+            )
+        self.text(
+            slide,
+            (x0, bottom + 0.34, 4 * cw, 0.25),
+            [
+                "Ease, from 2 (hard) to 5 (easy). Rows: value, from 3 to 5. Corner number: value × ease"
+            ],
+            size=11,
+            colour=INK_2,
+            align=PP_ALIGN.CENTER,
+        )
+        names = {a.id: a.area for a in self.areas}
+        self.text(
+            slide,
+            (9.75, y0, WIDTH - LEFT - 9.75, 4.2),
+            [
+                [("Score 25", True)],
+                f"P4 {names['P4']}",
+                [("Score 20, Phase 1", True)],
+                ", ".join(a.id for a in self.areas if a.score == 20 and a.phase == 1),
+                [("Score 20, Phase 2", True)],
+                "T2, I1 and I3. They need driver hours, the compliance register and PODs matched "
+                "to jobs, which Phase 1 produces.",
+                [("Lowest", True)],
+                "T3 (6) and T1 (8). Planning needs clean data and the allocators' trust.",
+            ],
+            size=13,
+            after=5,
+        )
+
+    def tiers(self) -> None:
+        f = self.f
+        slide = self.slide(
+            f"A rule or a solver handles {f['tier_no_model']} of the 30 areas, and a model reads free text or images in the other {f['tier_model']}",
+            "Each area gets the simplest tool that does the job, tried in this order: a rule in "
+            "code, a solver, a small model, a large model. Twenty-three areas are rules: "
+            "temperature limits, expiry dates, geofences, dwell time, docket sequences, rate cards "
+            "and fatigue limits. Code does them the same way every time and costs nothing per run. "
+            "Two are solver jobs: allocation and routing. Four use a small model because the input "
+            "is an email, a POD photo or a scanned licence. One, the weekly insights note, uses a "
+            "large model, and only to write around figures that SQL has already worked out.",
+            "Source: opportunity matrix, tier column (report, Table 3 and Appendix A).",
+        )
+        columns = [
+            ("rule", "Rule in code", 0.0, 6),
+            ("solver", "Solver", 4.15, 2),
+            ("small model", "Small model", 5.75, 2),
+            ("large model", "Large model", 7.35, 2),
+        ]
+        for tier, label, dx, per_row in columns:
+            inside = [a for a in self.areas if a.tier == tier]
+            x = LEFT + dx
+            self.text(
+                slide,
+                (x, TOP, 3.9, 0.7),
+                [[(str(len(inside)), True)], label],
+                size=14,
+                after=0,
+            ).text_frame.paragraphs[0].runs[0].font.size = Pt(28)
+            for k, area in enumerate(inside):
+                self.chip(
+                    slide,
+                    x + (k % per_row) * 0.62,
+                    TOP + 0.95 + (k // per_row) * 0.36,
+                    area.id,
+                    area.phase,
+                )
+        self.legend(slide, LEFT, TOP + 2.65)
+        reads = {
+            "B2": "labels booking emails the sender rules cannot",
+            "B3": "fills the booking schema from free text and PDFs",
+            "K1": "reads licences and certificates",
+            "P1": "reads POD photos and scans",
+            "M2": "writes a weekly note around figures from SQL",
+        }
+        names = {a.id: a.area for a in self.areas}
+        self.table(
+            slide,
+            (9.35, TOP + 0.05, WIDTH - LEFT - 9.35),
+            (0.5, 2.9),
+            ("", "What the model does"),
+            [(i, f"{names[i]}: {what}") for i, what in reads.items()],
+            size=12,
+            row_height=0.5,
+        )
+        self.text(
+            slide,
+            (LEFT, TOP + 3.25, 8.4, 1.2),
+            [
+                "The other 25 areas come down to arithmetic, lookups and comparisons. A person "
+                "approves where a wrong action would cost money, spoil a load or put a driver over "
+                "the hours limit."
+            ],
+            size=15,
+            font=SERIF,
+        )
+
+    def architecture(self) -> None:
+        counts = {t: sum(a.tier == t for a in self.areas) for t in model.TIERS}
+        slide = self.slide(
+            "Each system feeds one PostgreSQL database through its own adapter, and people see only what the rules cannot settle",
+            "The diagram reads from top to bottom. Each source system has one adapter. The adapter stores "
+            "every email, image and reading as it arrived, before it is parsed, so a fixed parser "
+            "can be run again over old data. Everything lands in one PostgreSQL database. The job "
+            "runner, DBOS, keeps its state in the same database, so there is no second system to "
+            "run and back up. Rules, solvers and the model gateway make the decisions. A model is "
+            "one step in a workflow and never the controller: code calls it with a fixed schema and "
+            "checks the answer. Anything unsure goes to the review queue. Every decision is logged "
+            "with its input, the rule or model version, the tokens, the cost and the approver.",
+            "Source: report, section 4. The design reads from and writes to the TMS and telematics "
+            "already in place; it replaces neither.",
+        )
+        x0, w = LEFT + 1.45, FULL - 1.45
+        rows = [("Sources", 0.0, 0.6), ("Adapters", 0.78, 0.6), ("Store and run", 1.56, 0.72)]
+        rows += [("Decide", 2.46, 0.9), ("People", 3.54, 0.6), ("Out", 4.32, 0.6)]
+        for name, dy, h in rows:
+            self.text(
+                slide, (LEFT, TOP + dy, 1.4, h), [[(name, True)]], size=13, anchor=MSO_ANCHOR.MIDDLE
+            )
+
+        def row(
+            dy: float, h: float, cells: list[list[Para]], x: float = x0, width: float = w
+        ) -> None:
+            gap = 0.08
+            cw = (width - gap * (len(cells) - 1)) / len(cells)
+            for i, paras in enumerate(cells):
+                self.block(slide, (x + i * (cw + gap), TOP + dy, cw, h), paras, size=11)
+
+        row(
+            0.0,
+            0.6,
+            [
+                ["Bookings inbox"],
+                ["TMS"],
+                ["Telematics, reefer units"],
+                ["Driver app, SMS, chat"],
+                ["POD photos and scans"],
+                ["Rate cards, invoices"],
+                ["Licences, certificates"],
+            ],
+        )
+        row(
+            0.78,
+            0.6,
+            [
+                [
+                    [("Adapters in Python, one for each source", True)],
+                    "Pull or receive the data, keep the raw copy, drop duplicates by content hash, "
+                    "retry with backoff on a timeout",
+                ]
+            ],
+        )
+        split = w * 0.6
+        row(
+            1.56,
+            0.72,
+            [
+                [
+                    [("PostgreSQL with PostGIS", True)],
+                    "Bookings, runs, stops, readings, GPS pings, PODs, invoices, documents, and an "
+                    "audit log of every decision",
+                ]
+            ],
+            width=split - 0.08,
+        )
+        row(
+            1.56,
+            0.72,
+            [
+                [
+                    [("Job runner (DBOS, same database)", True)],
+                    "Schedules, timers, retries, dead-letter queue",
+                ]
+            ],
+            x=x0 + split,
+            width=w - split,
+        )
+        row(
+            2.46,
+            0.9,
+            [
+                [
+                    [("Rules in Python", True)],
+                    f"{counts['rule']} areas: limits, dates, matching, sequences, reconciliation",
+                ],
+                [
+                    [("Solvers", True)],
+                    f"{counts['solver']} areas: OR-Tools for allocation, VROOM with OSRM for routes",
+                ],
+                [
+                    [("Model gateway (LiteLLM)", True)],
+                    f"{counts['small model'] + counts['large model']} areas: small model first, "
+                    "large model when unsure, tokens and cost logged",
+                ],
+            ],
+        )
+        people = w * 0.72
+        row(
+            3.54,
+            0.6,
+            [
+                [
+                    [("Review queue on the operations screen", True)],
+                    "Unsure fields, rule exceptions, failed jobs: a person approves, corrects or rejects",
+                ]
+            ],
+            width=people,
+        )
+        self.text(
+            slide,
+            (x0 + people + 0.45, TOP + 3.54, w - people - 0.45, 0.6),
+            ["Straight through when every check passes"],
+            size=11,
+            colour=INK_2,
+            anchor=MSO_ANCHOR.MIDDLE,
+        )
+        row(
+            4.32,
+            0.6,
+            [
+                ["Bookings created in the TMS"],
+                ["Run sheets and messages to drivers"],
+                ["Alerts by email, Teams or SMS"],
+                ["Temperature records for customers"],
+                ["Invoice checks for accounts"],
+                ["Dashboards and weekly pack"],
+            ],
+        )
+        centre = x0 + w / 2
+        for a, b in ((0.6, 0.78), (1.38, 1.56), (2.28, 2.46)):
+            self.arrow(slide, (centre, TOP + a), (centre, TOP + b))
+        for a, b in ((3.36, 3.54), (4.14, 4.32)):
+            self.arrow(slide, (x0 + people / 2, TOP + a), (x0 + people / 2, TOP + b))
+        self.arrow(slide, (x0 + people + 0.25, TOP + 3.36), (x0 + people + 0.25, TOP + 4.32))
+
+    def agent(self) -> None:
+        f = self.f
+        slide = self.slide(
+            "All 30 areas run as fixed workflows, and Phase 3 pilots an agent only for open-ended exception checks",
+            "Anthropic's guide to building agents calls a system a workflow when code fixes the "
+            "order of its steps, and an agent when the model chooses its own steps. It advises "
+            "starting with the simplest option that works. Every area in the matrix has steps that "
+            "can be written down in advance, so each is a workflow. Investigating an unclear "
+            "exception has no fixed steps: what a person looks at next depends on what each screen "
+            "shows. That is the one place an agent fits. The pilot gets read-only tools. It writes "
+            "up what it found for the person handling the exception, and it cannot change a record "
+            f"or message anyone. At {f['agent_runs']} investigations a month it costs "
+            f"{f['usd_agent']} in model calls.",
+            "Source: Anthropic, Building effective agents, December 2024 (report, source 5). "
+            "Assumption: 20 investigations a week, 40,000 tokens in and 3,000 out for each.",
+        )
+        half = (FULL - 0.5) / 2
+        columns = [
+            (
+                LEFT,
+                "Workflow: code fixes the steps",
+                [
+                    ("Used for", "All 30 areas in the matrix"),
+                    (
+                        "Steps",
+                        "Written down in advance. Code calls a rule, a solver or a model at a known point",
+                    ),
+                    (
+                        "The model's part",
+                        "One step. It fills a fixed schema, and code checks the answer",
+                    ),
+                    ("Tools", "Adapters and rules, called by code"),
+                    ("Testing", "A test for each rule and each failure case"),
+                    (
+                        "Cost",
+                        f"{f['usd_small']} a month on the small model, {f['usd_fallback']} on fallback",
+                    ),
+                ],
+            ),
+            (
+                LEFT + half + 0.5,
+                "Agent: the model chooses the steps",
+                [
+                    ("Used for", "A late run or an exception with no obvious reason"),
+                    (
+                        "Steps",
+                        "Not known in advance. It reads the TMS, telematics, the POD and the messages",
+                    ),
+                    (
+                        "The model's part",
+                        "It decides what to read next and writes up what it found",
+                    ),
+                    (
+                        "Tools",
+                        "MCP servers for the TMS, telematics, PODs and PostgreSQL, and four skills",
+                    ),
+                    ("Limits", "Read-only tools. It cannot change a record or message anyone"),
+                    ("Cost", f"{f['usd_agent']} a month at {f['agent_runs']} investigations"),
+                ],
+            ),
+        ]
+        for x, heading, rows in columns:
+            self.table(
+                slide,
+                (x, TOP + 0.1, half),
+                (1.6, 4.2),
+                (heading, ""),
+                rows,
+                size=13,
+                row_height=0.64,
+                wide_header=True,
+            )
+
+    def stack(self) -> None:
+        slide = self.slide(
+            "The stack is open source and runs in the company's own Azure tenancy, with the model API as the only new outside service",
+            "The design assumes the company uses Microsoft 365 and Azure, so everything runs in "
+            "its own tenancy in Australia East, under its own sign-in and backups. The same design "
+            "runs on AWS or Google Cloud. The last column lists the alternative that was turned down for each choice. PostgreSQL holds the "
+            "operations data, the geofences and the job state, so there is one store to back up. "
+            "DBOS keeps workflows in that same database; Temporal would need a cluster of its own, "
+            "and n8n is under a licence that is not open source. Qwen2.5-3B was ruled out because "
+            "its licence does not allow commercial use.",
+            "Source: report, section 5 and Appendix E (licences read from the GitHub API on "
+            "11 December 2026). Assumption: the company is on Microsoft 365 and Azure.",
+        )
+        rows = [
+            (
+                "Adapters",
+                "Python, httpx, tenacity",
+                "PSF, BSD-3-Clause, Apache-2.0",
+                "Low-code integration platform",
+            ),
+            (
+                "Store",
+                "PostgreSQL with PostGIS, Azure flexible server",
+                "PostgreSQL, GPL-2.0",
+                "Separate time-series database",
+            ),
+            (
+                "Durable jobs",
+                "DBOS Transact",
+                "MIT",
+                "Temporal (own cluster); n8n (licence)",
+            ),
+            ("Rules", "Python functions with pytest", "Our code", "A rules engine"),
+            ("Schemas, matching", "Pydantic, RapidFuzz", "MIT", "Parsing free-text answers"),
+            ("Documents", "docling, PaddleOCR", "MIT, Apache-2.0", "Cloud OCR charged per page"),
+            (
+                "Model gateway",
+                "LiteLLM",
+                "MIT, except enterprise folder",
+                "Each provider's SDK called directly",
+            ),
+            (
+                "Small model",
+                "Claude Haiku 5.5 by API; Qwen3 under Ollama",
+                "Commercial; Apache-2.0, MIT",
+                "Qwen2.5-3B (non-commercial licence)",
+            ),
+            ("Large model", "Claude Sonnet 5.5", "Commercial", "Claude Opus 5.5 (twice the price)"),
+            (
+                "Solvers",
+                "OR-Tools; VROOM with OSRM",
+                "Apache-2.0, BSD-2-Clause",
+                "Routing API charged per request",
+            ),
+            (
+                "Reporting",
+                "Metabase, open-source edition",
+                "AGPL-3.0",
+                "Superset, if the AGPL is a concern",
+            ),
+            (
+                "Agent tools",
+                "FastMCP servers, docling-mcp, playwright-mcp",
+                "Apache-2.0, MIT",
+                "Archived reference Postgres MCP server",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP - 0.05, FULL),
+            (1.7, 4.4, 2.9, 3.6),
+            ("Layer", "Choice", "Licence", "Turned down"),
+            rows,
+            size=12,
+            row_height=0.37,
+        )
+
+    def models(self) -> None:
+        f = self.f
+        usd = model.model_usd_month(self.v)
+        hosting = model.self_hosting(self.v)
+        slide = self.slide(
+            f"Model calls cost {f['run_models_usd']} a month, and hosting the small model in the tenancy would cost {f['cpu_ratio']} times the calls it replaces",
+            "The left chart shows what the model calls cost each month by job. The fallback "
+            f"line is the largest: it assumes {f['fallback_share']} of messages and PODs go on to "
+            f"the large model, and that tenth costs {f['usd_fallback']}, twice what the small model "
+            "costs for everything else. The log records the fallback rate per customer from the "
+            "first day, so it can be brought down. The right chart compares the small-model calls through the API with a self-hosted server. A CPU server matches the API at about "
+            f"{f['cpu_break_even']} items a month and a GPU server at {f['gpu_break_even']}. The "
+            f"forecast is {f['small_items']}. So the API is the choice at these volumes, and the "
+            "self-hosted path stays ready for data that may not leave the tenancy. The proof of "
+            "concept runs Qwen3 under Ollama on the same samples.",
+            "Sources: Anthropic list prices and Azure Australia East list prices, 11 December 2026 "
+            "(report, sources 7 and 8). Token counts per call are assumptions until the proof of "
+            "concept measures them.",
+        )
+        half = (FULL - 0.6) / 2
+        order = ["large model, fallback", "small model", "agent pilot", "weekly notes"]
+        labels = ["Fallback to Sonnet 5.5", "Haiku 5.5, first pass", "Agent pilot", "Weekly notes"]
+        data = CategoryChartData()
+        data.categories = labels[::-1]
+        data.add_series("US$ a month", [round(usd[k], 2) for k in order][::-1])
+        self.text(
+            slide, (LEFT, TOP, half, 0.3), [[("Model calls by job, US$ a month", True)]], size=13
+        )
+        left = self.chart(slide, XL_CHART_TYPE.BAR_CLUSTERED, (LEFT, TOP + 0.35, half, 3.3), data)
+        data = CategoryChartData()
+        options = [
+            ("Haiku 5.5 through the API", hosting["api_aud"]),
+            ("Qwen3-4B, CPU server (D8s v5)", hosting["cpu"]),
+            ("Qwen3-VL-4B, GPU server (T4)", hosting["gpu"]),
+        ]
+        data.categories = [name for name, _ in options][::-1]
+        data.add_series("A$ a month", [round(cost) for _, cost in options][::-1])
+        x = LEFT + half + 0.6
+        self.text(
+            slide,
+            (x, TOP, half, 0.3),
+            [[(f"Small model for {f['small_items']} items, A$ a month", True)]],
+            size=13,
+        )
+        right = self.chart(slide, XL_CHART_TYPE.BAR_CLUSTERED, (x, TOP + 0.35, half, 3.3), data)
+        right.value_axis.maximum_scale = 900
+        for chart, number_format in ((left, "0.00"), (right, "#,##0")):
+            plot = chart.plots[0]
+            plot.gap_width = 60
+            plot.series[0].format.fill.solid()
+            plot.series[0].format.fill.fore_color.rgb = PHASE[1]
+            plot.has_data_labels = True
+            plot.data_labels.number_format = number_format
+            plot.data_labels.number_format_is_linked = False
+            plot.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
+            plot.data_labels.font.size = Pt(12)
+            chart.value_axis.visible = False
+            chart.value_axis.has_major_gridlines = False
+        self.text(
+            slide,
+            (LEFT, TOP + 3.85, FULL, 0.9),
+            [
+                f"Break-even for self-hosting: about {f['cpu_break_even']} items a month on a CPU "
+                f"server and {f['gpu_break_even']} on a GPU server, against {f['small_items']} "
+                "forecast. Use the API, and keep the self-hosted path for data that may not leave "
+                "the tenancy."
+            ],
+            size=15,
+            font=SERIF,
+        )
+
+    def tokens(self) -> None:
+        f = self.f
+        slide = self.slide(
+            f"Token use stays low because {f['tier_no_model']} areas make no model call and every "
+            "call sends clean input and gets JSON back",
+            "The six rules are listed in the order they are applied. The first does the most, because twenty-five of the thirty areas never call a model. For the calls that remain, the input is cleaned "
+            "and the answer is a fixed JSON schema, because output tokens cost five times as much "
+            "as input tokens on both models. The instructions and the customer list repeat in every "
+            "call, so they are cached. Work that can wait goes through the Batch API at half price. "
+            "The large model is called only when the small one fails or is unsure. The caveman project has two parts. The skill makes the model answer in clipped words; its own "
+            "tests put that 3% shorter than a plain instruction to be concise. The proxy trims tool "
+            "output before the model reads it, and on its benchmark of 32 tasks sessions cost 42.9% "
+            "less. Our extraction calls gain little from either, because the input is already "
+            "cleaned and the answer is short JSON. It fits the agent pilot, and the proof of "
+            "concept measures it.",
+            "Sources: Anthropic pricing, 11 December 2026; Ding and others, Hybrid LLM, 2024; "
+            "J. Brussee, caveman (report, sources 6, 7 and 17).",
+        )
+        rows = [
+            (
+                "1",
+                "No model call where a rule will do",
+                f"{f['tier_no_model']} of the 30 areas make no call",
+            ),
+            (
+                "2",
+                "Clean input",
+                "Signatures, quoted replies, disclaimers and HTML are stripped first",
+            ),
+            (
+                "3",
+                "A fixed JSON schema for the answer",
+                "Output tokens cost five times as much as input tokens",
+            ),
+            (
+                "4",
+                "Caching for what repeats",
+                "A cache hit on Haiku 5.5 costs US$0.01 per million tokens, a tenth of the input price",
+            ),
+            ("5", "Batch for what can wait", "Weekly notes and licence extraction at half price"),
+            (
+                "6",
+                "Small model first",
+                "Hybrid LLM paper: up to 40% fewer calls to the large model, with no drop in response quality",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP, FULL),
+            (0.4, 3.7, 8.0),
+            ("", "Rule", "What it saves"),
+            rows,
+            size=14,
+            row_height=0.56,
+        )
+        self.text(
+            slide,
+            (LEFT, TOP + 4.15, FULL, 0.7),
+            [
+                "caveman clips what the model writes and trims tool output before the model reads "
+                "it. The extraction calls gain little, since their input is already cleaned and the "
+                "answer is short JSON. It fits the agent pilot, and the proof of concept measures it."
+            ],
+            size=14,
+            font=SERIF,
+            colour=INK_2,
+        )
+
+    def outcomes(self) -> None:
+        f = self.f
+        slide = self.slide(
+            f"{f['hours_released']} of the {f['hours_today']} back-office hours a day are released, with accuracy and visibility measured before and after go-live",
+            "The bars show hours a working day for each of the fifteen work items. Grey is today and blue is what the system releases. POD handling and booking intake release the most, "
+            "followed by run reconciliation and charge checks. Planning releases little, because "
+            "the model assumes allocators keep three quarters of their planning time to check and "
+            f"accept every plan. In total {f['hours_released']} hours a day, the work of "
+            f"{f['people_released']} people on an eight-hour day. The brief also asks for accuracy "
+            "and visibility. Each gets a measure on the right that can be counted in the Phase 0 "
+            "baseline and again after go-live.",
+            "Source: cost model, work items sheet (report, Appendix D). Assumption: volumes, minutes "
+            "per item and the share released, measured in Phase 0 and in each shadow run.",
+        )
+        items = sorted(model.WORK, key=lambda w: model.hours_released(w, self.v))
+        data = CategoryChartData()
+        data.categories = [w.label for w in items]
+        data.add_series("Released", [round(model.hours_released(w, self.v), 1) for w in items])
+        data.add_series("Today", [round(model.hours_today(w, self.v), 1) for w in items])
+        chart = self.chart(
+            slide, XL_CHART_TYPE.BAR_CLUSTERED, (LEFT, TOP - 0.2, 7.3, 5.0), data, size=10
+        )
+        plot = chart.plots[0]
+        plot.gap_width = 40
+        plot.overlap = -10
+        for series, colour in zip(plot.series, (PHASE[1], PHASE[0]), strict=True):
+            series.format.fill.solid()
+            series.format.fill.fore_color.rgb = colour
+        chart.has_legend = True
+        chart.legend.position = XL_LEGEND_POSITION.BOTTOM
+        chart.legend.include_in_layout = False
+        chart.legend.font.size = Pt(11)
+        axis_title(chart.value_axis, "Hours a working day")
+        rows = [
+            ("Efficiency", "Bookings created in the TMS with no one touching them, as a share"),
+            ("Accuracy", "Booking fields corrected after creation, per 100 bookings"),
+            ("Accuracy", "Invoice lines that differ from the rate card, found before sending"),
+            ("Visibility", "Minutes from a temperature excursion to the alert reaching its owner"),
+            ("Visibility", "Hours from delivery to POD attached in the TMS"),
+            ("Compliance", "Runs allocated over the hours limit or with an expired licence: none"),
+        ]
+        self.table(
+            slide,
+            (8.2, TOP, WIDTH - LEFT - 8.2),
+            (1.1, 3.4),
+            ("Outcome", "Measure"),
+            rows,
+            size=12,
+            row_height=0.66,
+        )
+
+    def payback(self) -> None:
+        f = self.f
+        slide = self.slide(
+            f"The build costs {f['build_total']} and pays back in month {f['payback']}, or between months {f['payback_range'].replace(' to ', ' and ')} in the five what-ifs",
+            f"The line is cumulative cash over 24 months. The build runs for {f['build_months']} "
+            f"months at {f['build_month']} a month, so the lowest point is {f['deepest']} in month "
+            f"{f['deepest_month']}. That is the cash needed before the system pays for itself. "
+            f"After that the running cost is {f['run_total']} a month against {f['value_month']} of "
+            f"released hours. The running cost alone is covered once {f['break_even_hours']} hours "
+            "a day are released. The table tests five things going wrong one at a time. Time saved moves payback furthest. If every work item saves a quarter less "
+            f"than assumed, payback moves to month {f['payback_share']}. That is why each phase "
+            "has a two-week shadow run that measures the time saved before the next phase starts. "
+            f"Two things are left out of payback: waiting time never billed and deliveries never "
+            f"invoiced. On assumed rates they are worth {f['upside_total']} a month.",
+            f"Source: cost model (XLSX), cash flow and what-if sheets. Hours valued at "
+            f"{f['offshore_hour']} ({f['offshore_hour_inr']}), the cost of a back-office person in "
+            "India. Build team and rates are assumptions (report, Appendix B).",
+        )
+        months = model.cash_flow(self.v)
+        data = CategoryChartData()
+        data.categories = [str(i) for i in range(1, len(months) + 1)]
+        data.add_series("Base case", [round(m.cumulative / 1000, 1) for m in months])
+        chart = self.chart(slide, XL_CHART_TYPE.LINE, (LEFT, TOP - 0.1, 7.0, 4.6), data)
+        series = chart.plots[0].series[0]
+        series.smooth = False
+        series.format.line.color.rgb = PHASE[1]
+        series.format.line.width = Pt(2.25)
+        chart.value_axis.tick_labels.number_format = '0;"−"0'
+        chart.value_axis.tick_labels.number_format_is_linked = False
+        chart.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+        chart.category_axis.tick_labels.font.size = Pt(10)
+        axis_title(chart.value_axis, "A$ thousand, cumulative")
+        axis_title(chart.category_axis, "Month")
+        rows = [
+            (name, f"month {month}" if month else "after 24", charts.money(net))
+            for name, month, net in model.scenario_results(self.v)
+        ]
+        self.table(
+            slide,
+            (8.0, TOP, WIDTH - LEFT - 8.0),
+            (2.25, 0.95, 1.53),
+            ("What-if", "Payback", "Net at 24 months"),
+            rows,
+            size=12,
+            numeric=(1, 2),
+            row_height=0.44,
+        )
+        self.text(
+            slide,
+            (8.0, TOP + 4.0, WIDTH - LEFT - 8.0, 0.9),
+            [
+                f"Lowest point: {f['deepest']} ({f['deepest_inr']}) in month {f['deepest_month']}. "
+                f"Running cost: {f['run_total']} a month."
+            ],
+            size=13,
+            font=SERIF,
+        )
+
+    def roadmap(self) -> None:
+        f = self.f
+        slide = self.slide(
+            "Each of the three build phases runs beside the team for two weeks before it goes live",
+            "Phase 0 is two weeks of discovery and a time study that replaces the assumed volumes. "
+            "Phase 1 is intake, PODs and the cold chain, fourteen areas that go live in week 14. It "
+            "comes first because its areas score highest and need only read access to the mailbox, "
+            "the POD images, the reefer readings and the TMS. Phase 2 is runs, drivers and "
+            "invoices. It needs driver times, rate cards and the compliance register as data, and "
+            "it uses the PODs that Phase 1 matches to jobs. Phase 3 is planning and reporting, "
+            "with the agent pilot. Each phase ends with a two-week shadow run. The system runs beside the team on live work, its output is compared with what the team did, and the "
+            "phase goes live only when the agreed accuracy is met.",
+            "Source: report, section 9. Hours released are from the cost model and rest on the "
+            "assumed volumes.",
+        )
+        label_w, weeks = 2.6, charts.CHART_WEEKS
+        x0 = LEFT + label_w
+        scale = (FULL - label_w - 3.5) / weeks
+        row_h, y0 = 0.92, TOP + 0.35
+        for i, (label, phase, shade) in enumerate(
+            (("Build", 1, False), ("Shadow run beside the team", 1, True), ("Live", 1, None))
+        ):
+            lx = x0 + (0, 1.0, 3.6)[i]
+            if shade is None:
+                self.block(slide, (lx, TOP + 0.02, 0.3, 0.04), [""], fill=PHASE[phase])
+            else:
+                bar = self.block(slide, (lx, TOP - 0.05, 0.3, 0.18), [""], fill=PHASE[phase])
+                if shade:
+                    outline(bar, PHASE[phase])
+            self.text(slide, (lx + 0.38, TOP - 0.1, 2.4, 0.26), [label], size=11)
+        bottom = y0 + row_h * len(charts.ROADMAP)
+        for week in range(0, weeks + 1, 4):
+            tick = slide.shapes.add_connector(
+                MSO_CONNECTOR.STRAIGHT,
+                *(Inches(n) for n in (x0 + week * scale, y0 - 0.05, x0 + week * scale, bottom)),
+            )
+            tick.line.color.rgb = GRID
+            tick.line.width = Pt(0.75)
+            self.text(
+                slide,
+                (x0 + week * scale - 0.3, bottom + 0.04, 0.6, 0.24),
+                [str(week)],
+                size=10,
+                colour=INK_2,
+                align=PP_ALIGN.CENTER,
+            )
+        self.text(
+            slide,
+            (x0, bottom + 0.3, weeks * scale, 0.24),
+            ["Week"],
+            size=11,
+            colour=INK_2,
+            align=PP_ALIGN.CENTER,
+        )
+        hours = {1: f["hours_p1"], 2: f["hours_p2"], 3: f["hours_p3"]}
+        for i, (phase, name, build, shadow, live) in enumerate(charts.ROADMAP):
+            y = y0 + i * row_h
+            ids = [a.id for a in self.areas if a.phase == phase]
+            self.text(
+                slide,
+                (LEFT, y, label_w - 0.2, 0.6),
+                [[(f"Phase {phase}", True)], name],
+                size=12,
+                after=0,
+            )
+            self.block(
+                slide,
+                (x0 + (build[0] - 1) * scale, y + 0.06, (build[1] - build[0] + 1) * scale, 0.26),
+                [""],
+                fill=PHASE[phase],
+            )
+            if shadow:
+                bar = self.block(
+                    slide,
+                    (
+                        x0 + (shadow[0] - 1) * scale + 0.02,
+                        y + 0.06,
+                        (shadow[1] - shadow[0] + 1) * scale - 0.02,
+                        0.26,
+                    ),
+                    [""],
+                    fill=PHASE[phase],
+                )
+                outline(bar, PHASE[phase])
+            if live:
+                run = slide.shapes.add_connector(
+                    MSO_CONNECTOR.STRAIGHT,
+                    *(
+                        Inches(n)
+                        for n in (x0 + (live - 1) * scale, y + 0.19, x0 + weeks * scale, y + 0.19)
+                    ),
+                )
+                run.line.color.rgb = PHASE[phase]
+                run.line.width = Pt(2)
+                note = f"{len(ids)} areas: {charts.id_ranges(ids)}"
+                right: list[Para] = [
+                    [(f"Live from week {live}", True)],
+                    f"{hours[phase]} hours a day released",
+                ]
+            else:
+                note = "Volumes and minutes measured, baseline agreed"
+                right = [[("Weeks 1 and 2", True)], "Access, sample data, time study"]
+            self.text(slide, (x0, y + 0.4, weeks * scale, 0.3), [note], size=11, colour=INK_2)
+            self.text(slide, (x0 + weeks * scale + 0.35, y, 3.1, 0.7), right, size=12, after=0)
+
+    def poc(self) -> None:
+        slide = self.slide(
+            "The proof of concept runs four of the checks on sample data and logs tokens and "
+            "cost for every model call",
+            "The proof of concept is being built on 11 December 2026, after this draft of the "
+            "deck. This slide is replaced with its measured numbers and a screenshot. It covers "
+            "booking extraction, POD reading with the sequence check, temperature excursions, and "
+            "invoice exceptions with a person approving. It runs a small open model under Ollama "
+            "next to the API model on the same samples, so the model choice rests on measured "
+            "accuracy, speed and cost.",
+            "Status on 11 December 2026: being built. Measured figures replace this slide.",
+        )
+        rows = [
+            (
+                "Booking extraction",
+                "Sample booking emails",
+                "Field accuracy, tokens in and out, cost per email",
+            ),
+            (
+                "POD reading and sequence check",
+                "Sample POD images",
+                "Docket numbers read, gaps found, cost per POD",
+            ),
+            (
+                "Temperature excursions",
+                "Sample reefer readings",
+                "Excursions found against the limits, false alarms",
+            ),
+            (
+                "Invoice exceptions",
+                "Sample runs and invoices",
+                "Mismatches listed, with a person approving each",
+            ),
+            (
+                "API model against an open model",
+                "The same samples",
+                "Accuracy, seconds per item and cost, side by side",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP, FULL),
+            (3.2, 2.8, 6.1),
+            ("What it runs", "On", "What it measures"),
+            rows,
+            size=14,
+            row_height=0.62,
+        )
+
+    def risks(self) -> None:
+        f = self.f
+        slide = self.slide(
+            "The largest risks are personal data going overseas, driver-hours rules and staff trust, and each has a control",
+            "The slide lists five risks with the control for each. Privacy comes first, because booking emails and PODs carry names, addresses and signatures. Under APP 8.1 the company must take reasonable steps "
+            "before personal information goes to an overseas recipient, and under section 16C the "
+            "recipient's acts can be treated as the company's own. So the data is stored in "
+            "Australia East, and before go-live the company decides, for each kind of data, between "
+            "the model API under contract terms and the self-hosted model inside the tenancy, which "
+            f"costs {f['cpu_server']} to {f['gpu_server']} a month more. A person who schedules a driver's work is a party in the chain of responsibility under the Heavy Vehicle National Law, so the constraint checks test every suggested plan against the "
+            "driver's hours and licence before an allocator sees it. The full table of nine risks "
+            "is in the report.",
+            "Sources: Privacy Act 1988, APP 8.1 and 11.1; Heavy Vehicle National Law, sections 5 "
+            "and 26C; Fatigue Management National Regulation, Schedule 1; AFGC Cold Chain "
+            "Guidelines 2017 (report, sources 11 and 13 to 15).",
+        )
+        rows = [
+            (
+                "Personal information sent overseas (APP 8.1)",
+                "Data stored in Australia East. For each kind of data the company chooses the API "
+                "under contract terms, or the self-hosted model in the tenancy",
+            ),
+            (
+                "Chain of responsibility and fatigue limits",
+                "Every suggested plan is tested against driver hours and licence before it is "
+                "shown. The standard hours are a table with a test for each row",
+            ),
+            (
+                "A missed temperature excursion",
+                "Limits from the AFGC guidelines unless the producer sets its own. A gap in "
+                "readings raises its own alert",
+            ),
+            (
+                "Wrong extraction creates a wrong booking",
+                "Schema and master-data checks. A person confirms every booking from a customer "
+                "until extraction for that customer is proven",
+            ),
+            (
+                "Staff do not trust the output",
+                "Two-week shadow runs on live work. Corrections in the review queue are logged "
+                "and used to fix rules and prompts",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP, FULL),
+            (3.9, 8.2),
+            ("Risk", "Control"),
+            rows,
+            size=13,
+            row_height=0.74,
+        )
+
+    def start(self) -> None:
+        slide = self.slide(
+            "Phase 0 can start once the company gives access to four systems, two weeks of past "
+            "data and half of a back-office lead's time",
+            "Phase 0 takes two weeks. It checks the access, collects the "
+            "sample data and runs the time study, so the assumed volumes and minutes are replaced "
+            "by measured ones before any build money is spent. It also measures two things left "
+            "out of payback: waiting time that is never billed and deliveries that are never "
+            "invoiced. If Phase 0 finds even part of that, dwell time and missing invoices move "
+            "into Phase 1. The privacy decision needs a senior person, because where personal information may be processed decides between the API and the self-hosted "
+            "model.",
+            "Source: report, section 9.",
+        )
+        rows = [
+            ("Bookings mailbox", "Read access through Microsoft Graph or IMAP"),
+            ("TMS", "API documentation and a test account"),
+            ("Telematics and reefer platforms", "API access"),
+            ("Past data", "Two weeks of booking emails, POD images, reefer readings and invoices"),
+            ("Rates", "Rate cards and customer contracts, with the free time allowed at each site"),
+            ("Privacy", "A decision on where personal information may be processed"),
+            ("People", "A back-office lead for half their time"),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP, 7.6),
+            (2.6, 5.0),
+            ("From the company", "What is needed"),
+            rows,
+            size=13,
+            row_height=0.56,
+        )
+        self.text(
+            slide,
+            (8.8, TOP + 0.1, WIDTH - LEFT - 8.8, 4.0),
+            [
+                [("What Phase 0 gives back", True)],
+                "Measured volumes and minutes per item for the 15 work items.",
+                "A baseline for each outcome measure.",
+                "The size of the unbilled waiting time and the uninvoiced deliveries.",
+                "A check that the TMS and telematics APIs cover every step.",
+            ],
+            size=14,
+            font=SERIF,
+            after=10,
+        )
+
+    def divider(self) -> None:
+        slide = self.slide(
+            "Appendix: backup slides for questions",
+            "Backup slides. One booking from email to TMS, the cost detail, the assumptions that "
+            "move payback, the open-source projects with their licences, and the MCP servers and "
+            "skills for the agent pilot.",
+        )
+        self.text(
+            slide,
+            (LEFT, TOP, 8.0, 2.0),
+            [
+                "A1  One booking from email to TMS, and what happens when a step fails",
+                "A2  Build and running cost in detail",
+                "A3  The assumptions behind the hours",
+                "A4  Open-source projects in the stack",
+                "A5  MCP servers and skills for the agent pilot",
+            ],
+            size=16,
+            font=SERIF,
+            after=10,
+        )
+
+    def booking(self) -> None:
+        slide = self.slide(
+            "A1. A booking email becomes a TMS job in six steps, and a person sees it only when a check fails or a field is unsure",
+            "The adapter reads the mailbox and skips a message it has "
+            "seen. Rules label most messages, and the small model labels the rest. A known "
+            "customer's spreadsheet goes through a parser written for that customer; free text and "
+            "PDFs go to the small model, which fills a fixed schema. An answer that fails the schema "
+            "goes to the large model once. The booking is checked against master data, then created "
+            "in the TMS, or it waits in the review queue with the unsure field marked. Until "
+            "extraction is proven for a customer, a person confirms every booking from them.",
+            "Source: report, sections 4.1 and 4.2.",
+        )
+        steps = [
+            ("1 Read", "Adapter reads the mailbox, stores the message, skips a repeat", "Rule"),
+            ("2 Classify", "Booking, change, cancellation or query", "Rule, then small model"),
+            (
+                "3 Extract",
+                "Parser for known formats; model fills a fixed JSON schema",
+                "Parser, small model, large model once",
+            ),
+            (
+                "4 Validate",
+                "Account, address, service, temperature class, capacity, duplicates",
+                "Rule",
+            ),
+            (
+                "5 Create or queue",
+                "Created in the TMS, or held in the review queue",
+                "Rule; a person for exceptions",
+            ),
+            ("6 Log", "Decision, model, tokens and cost", "Rule"),
+        ]
+        gap = 0.22
+        w = (FULL - gap * (len(steps) - 1)) / len(steps)
+        for i, (name, what, who) in enumerate(steps):
+            x = LEFT + i * (w + gap)
+            self.block(slide, (x, TOP, w, 1.55), [[(name, True)], what], size=12)
+            self.text(slide, (x, TOP + 1.62, w, 0.5), [who], size=11, colour=INK_2)
+            if i:
+                self.arrow(slide, (x - gap + 0.02, TOP + 0.78), (x - 0.02, TOP + 0.78))
+        rows = [
+            (
+                "The same email arrives twice",
+                "Message ID or content hash matches",
+                "Logged and skipped",
+            ),
+            (
+                "Model returns broken JSON",
+                "Pydantic schema check",
+                "One retry on the large model, then the review queue",
+            ),
+            (
+                "TMS API times out",
+                "Timeout or server error",
+                "Retries with backoff, then a dead-letter queue on the review screen",
+            ),
+            (
+                "POD photo blurred or unsigned",
+                "OCR confidence under the threshold",
+                "Driver is asked to retake it; job stays on the missing-POD list",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP + 2.35, FULL),
+            (3.0, 3.3, 5.8),
+            ("When it fails", "How it is caught", "What happens"),
+            rows,
+            size=12,
+            row_height=0.42,
+        )
+
+    def costs(self) -> None:
+        f = self.f
+        run = model.run_costs_month(self.v)
+        slide = self.slide(
+            f"A2. Half of the {f['run_total']} monthly running cost is a support person, and a thirtieth is model calls",
+            f"Once all three phases are live the running cost is two Azure servers, storage, the model calls and half a support person. The build team is {f['team_fte']} people at a "
+            f"blended {f['team_month_inr']} a month each, with half of a back-office lead, which "
+            f"comes to {f['build_month']} a month for {f['build_months']} months. These rates are "
+            "assumptions, to be replaced with the build team's actual rates.",
+            "Source: cost model (XLSX). Azure Australia East pay-as-you-go list prices, "
+            "11 December 2026. Assumption: storage, team size and team rates.",
+        )
+        basis = {
+            "Application server": "D8s v5, 8 vCPU and 32 GB, 730 hours",
+            "Database": "Flexible server D2ds v5, 730 hours",
+            "Storage, backups and logs": "Assumption",
+            "Model calls": f"{f['run_models_usd']} at A${f['usd_aud']} to US$1",
+            "Support, half a person": f"Half a person at {f['team_month_inr']} a month",
+        }
+        rows = [(name, basis[name], charts.money(cost)) for name, cost in run.items()]
+        rows.append(("Total", "", f["run_total"]))
+        self.table(
+            slide,
+            (LEFT, TOP, 7.4),
+            (2.6, 3.6, 1.2),
+            ("Running cost", "Basis", "A$ a month"),
+            rows,
+            size=13,
+            numeric=(2,),
+            row_height=0.5,
+            bold_last=True,
+        )
+        self.table(
+            slide,
+            (8.4, TOP, WIDTH - LEFT - 8.4),
+            (2.45, 1.88),
+            ("Build", "Base case"),
+            [
+                ("Team", f"{f['team_fte']} people"),
+                ("Blended rate a person", f"{f['team_month_inr']} a month"),
+                ("Back-office lead, half time", f"{f['backoffice_month_inr']} a month"),
+                ("Build cost a month", f["build_month"]),
+                (f"Total over {f['build_months']} months", f["build_total"]),
+            ],
+            size=13,
+            numeric=(1,),
+            row_height=0.5,
+            bold_last=True,
+        )
+
+    def assumptions(self) -> None:
+        f = self.f
+        slide = self.slide(
+            "A3. Every volume and every minutes-per-item figure is an assumption that the "
+            "Phase 0 time study replaces",
+            "The hours come from volume a day times minutes per item, times the share the system "
+            "releases. None of these volumes comes from the company. They are working figures for "
+            "a mid-sized operation, and the cost model holds each one in its own cell so it can be "
+            "changed. The report lists all of them in Appendix B and the full table of fifteen "
+            "work items in Appendix D.",
+            "Source: cost model (XLSX), inputs sheet (report, Appendices B and D).",
+        )
+        top = sorted(model.WORK, key=lambda w: model.hours_today(w, self.v), reverse=True)[:8]
+        volumes = {i.key: i for i in model.INPUTS}
+        rows = []
+        for w in top:
+            volume = volumes[w.driver]
+            rows.append(
+                (
+                    w.label,
+                    f"{volume.value:,g} {volume.unit}",
+                    f"{w.minutes:g}" if w.minutes else "",
+                    model.one_decimal(model.hours_today(w, self.v)),
+                    f"{w.share:.0%}",
+                    model.one_decimal(model.hours_released(w, self.v)),
+                )
+            )
+        self.table(
+            slide,
+            (LEFT, TOP, FULL),
+            (3.9, 2.4, 1.3, 1.3, 1.3, 1.5),
+            (
+                "Work item (largest eight of 15)",
+                "Volume a day",
+                "Minutes each",
+                "Hours today",
+                "Share released",
+                "Hours released",
+            ),
+            rows,
+            size=13,
+            numeric=(2, 3, 4, 5),
+            row_height=0.46,
+        )
+        self.text(
+            slide,
+            (LEFT, TOP + 4.35, FULL, 0.5),
+            [f"All 15 work items: {f['hours_today']} hours today, {f['hours_released']} released."],
+            size=14,
+            font=SERIF,
+        )
+
+    def repos(self) -> None:
+        slide = self.slide(
+            "A4. Twelve of the open-source projects in the stack, with the licence each one "
+            "carries",
+            "Licence, stars and last commit as the GitHub API reported them on 11 December 2026. "
+            "Three need a note. LiteLLM and Langfuse are MIT outside their enterprise folders. "
+            "Metabase is AGPL-3.0 outside its enterprise folder, and Superset is the Apache-2.0 "
+            "alternative if the AGPL is a concern.",
+            "Source: GitHub REST API, repository records, 11 December 2026 (report, Appendix E).",
+        )
+        rows = [
+            (repo, licence, f"{stars:,}", pushed, job)
+            for repo, licence, stars, pushed, job in report.REPOS[:12]
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP - 0.1, FULL),
+            (3.2, 3.2, 1.0, 1.6, 3.1),
+            ("Repository on GitHub", "Licence", "Stars", "Last commit", "Job here"),
+            rows,
+            size=12,
+            numeric=(2,),
+            row_height=0.37,
+        )
+
+    def mcp(self) -> None:
+        slide = self.slide(
+            "A5. The agent reaches the systems through four MCP servers, and the database "
+            "decides what it can read",
+            "An MCP server publishes named tools that any MCP client can call, so the tools are "
+            "written once. The TMS and telematics server sits over the adapters the workflows "
+            "already use and has read tools only. The PostgreSQL server is the one to be careful "
+            "with. In August 2025 Datadog Security Labs showed that the reference Postgres MCP "
+            "server, which wrapped each query in a read-only transaction, would run COMMIT "
+            "followed by any other statement. So the limit is set in the database, through a role with SELECT on a set of views and nothing else and row-level security on the tables. "
+            "The skills package checks that already exist as tested code. The agent calls them "
+            "and reports what they return, and it does no arithmetic itself.",
+            "Sources: Datadog Security Labs, 21 August 2025; PostgreSQL documentation; Agent "
+            "Skills specification; caveman README, 11 December 2026 (report, sources 17 to 21).",
+        )
+        servers = [
+            (
+                "TMS and telematics",
+                "FastMCP, over our adapters",
+                "Runs, stops, positions, reefer readings",
+                "Read tools only",
+            ),
+            (
+                "POD and documents",
+                "docling-mcp, own POD tool",
+                "POD image, fields already read, document text",
+                "No new model call",
+            ),
+            (
+                "PostgreSQL",
+                "FastMCP, one query tool",
+                "SELECT on reporting views",
+                "Database role with SELECT only, and row-level security",
+            ),
+            (
+                "Browser",
+                "microsoft/playwright-mcp",
+                "A TMS screen with no API",
+                "Last resort; accessibility snapshots, no vision model",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP - 0.1, FULL),
+            (2.2, 2.8, 4.0, 4.6),
+            ("MCP server", "Built with", "What it exposes", "Limit"),
+            servers,
+            size=12,
+            row_height=0.42,
+        )
+        skills = [
+            (
+                "Cold-chain excursion check",
+                "Rule R2 over one load's readings: each excursion, its length and peak",
+            ),
+            (
+                "POD sequence audit",
+                "Check P3 for a driver and day: gaps in docket numbers, stops out of order",
+            ),
+            (
+                "Invoice reconciliation",
+                "Matching I1 and I2 for one run: no POD, no invoice line, or a charge off the rate card",
+            ),
+            (
+                "caveman",
+                "Clipped wording between tool calls, and tool output trimmed before the model reads it",
+            ),
+        ]
+        self.table(
+            slide,
+            (LEFT, TOP + 2.3, FULL),
+            (3.0, 10.6),
+            ("Skill", "What it does"),
+            skills,
+            size=12,
+            row_height=0.42,
+        )
+
+
+def axis_title(axis: Any, title: str) -> None:
+    axis.has_title = True
+    axis.axis_title.text_frame.text = title
+    font = axis.axis_title.text_frame.paragraphs[0].runs[0].font
+    font.name, font.size, font.bold = SANS, Pt(11), False
+    font.color.rgb = INK_2
+
+
+def outline(shape: Any, colour: RGBColor) -> None:
+    """A shadow run is drawn as an empty box in the phase colour, so it reads apart from the build."""
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = PAPER
+    shape.line.color.rgb = colour
+    shape.line.width = Pt(1.5)
+
+
+def fill_frame(  # noqa: PLR0913
+    frame: Any,
+    paras: list[Para],
+    *,
+    size: float,
+    font: str,
+    colour: RGBColor,
+    align: Any,
+    after: float,
+) -> None:
+    for i, para in enumerate(paras):
+        p = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
+        p.alignment = align
+        p.space_after = Pt(after)
+        for words, bold in [(para, False)] if isinstance(para, str) else para:
+            run = p.add_run()
+            run.text = words
+            # A named SemiBold face embeds and prints the same everywhere; the bold flag would
+            # ask PowerPoint to pick or fake a weight.
+            run.font.name = SEMI if bold and font == SANS else font
+            run.font.size = Pt(size)
+            run.font.color.rgb = colour
+
+
+def build(path: Path) -> None:
+    deck = Deck()
+    deck.cover()
+    for make in (
+        deck.summary,
+        deck.grid,
+        deck.tiers,
+        deck.architecture,
+        deck.agent,
+        deck.stack,
+        deck.models,
+        deck.tokens,
+        deck.outcomes,
+        deck.payback,
+        deck.roadmap,
+        deck.poc,
+        deck.risks,
+        deck.start,
+        deck.divider,
+        deck.booking,
+        deck.costs,
+        deck.assumptions,
+        deck.repos,
+        deck.mcp,
+    ):
+        make()
+    deck.prs.core_properties.title = (
+        "Automating the back office of a transport and logistics operation"
+    )
+    deck.prs.core_properties.author = "Shailesh Upadhyay"
+    deck.prs.save(str(path))
