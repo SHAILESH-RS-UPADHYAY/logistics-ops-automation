@@ -47,6 +47,10 @@ class WorkItem:
     driver: str
     minutes: float
     share: float
+    # What the minutes cover, and what stays with a person after the automation.
+    basis: str
+    # The brief lists the area but does not say the check is made today, so Phase 0 confirms it.
+    to_confirm: bool = False
 
 
 @dataclass(frozen=True)
@@ -63,6 +67,7 @@ class Area:
     person: str
     phase: int
     lines: str
+    reason: str
 
     @property
     def score(self) -> int:
@@ -80,8 +85,14 @@ INPUTS: Final[tuple[Input, ...]] = (
         "Rates and calendar",
         ("aud_inr", "Rupees per Australian dollar", 61.088, "INR per AUD", ECB),
         ("usd_aud", "Australian dollars per US dollar", 1.5187, "AUD per USD", ECB),
-        ("working_days", "Working days in a month", 22, "days", ASSUMED),
-        ("shift_hours", "Paid hours in a working day", 8, "hours", ASSUMED),
+        (
+            "working_days",
+            "Working days in a month",
+            22,
+            "days",
+            "Assumption: weekdays only; weekend work would add volume and bring payback forward",
+        ),
+        ("shift_hours", "Paid hours in a working day", 8, "hours", "Assumption: one full shift"),
         (
             "server_hours",
             "Server hours in a month",
@@ -149,7 +160,13 @@ INPUTS: Final[tuple[Input, ...]] = (
             "people",
             "Assumption: design, labelling test data and acceptance testing",
         ),
-        ("support_fte", "Support after the build", 0.5, "people", ASSUMED),
+        (
+            "support_fte",
+            "Support after the build",
+            0.5,
+            "people",
+            "Assumption: fixes, new customer parsers and model checks in working hours",
+        ),
     ),
     *_inputs(
         "Hosting",
@@ -161,7 +178,13 @@ INPUTS: Final[tuple[Input, ...]] = (
             AZURE,
         ),
         ("database_hour", "PostgreSQL flexible server, D2ds v5", 0.3677, "AUD per hour", AZURE),
-        ("storage_month", "Disks, backups, file storage and logs", 80, "AUD per month", ASSUMED),
+        (
+            "storage_month",
+            "Disks, backups, file storage and logs",
+            80,
+            "AUD per month",
+            "Assumption: sized in Phase 0 from the POD images and emails kept",
+        ),
         (
             "cpu_model_server_hour",
             "Model server option, D8s v5, CPU only",
@@ -195,6 +218,13 @@ INPUTS: Final[tuple[Input, ...]] = (
             "measured in the PoC",
         ),
         (
+            "instruction_tokens",
+            "Instruction tokens in each booking call",
+            600,
+            "tokens",
+            "Assumption: part of the 2,600 above; the PoC's instructions are shorter",
+        ),
+        (
             "message_out",
             "Tokens returned per message",
             350,
@@ -208,28 +238,58 @@ INPUTS: Final[tuple[Input, ...]] = (
             "tokens",
             "Assumption: one photo of about 1,500 tokens plus instructions",
         ),
-        ("pod_out", "Tokens returned per POD", 150, "tokens", ASSUMED),
-        ("document_in", "Tokens sent per compliance document", 2500, "tokens", ASSUMED),
-        ("document_out", "Tokens returned per compliance document", 250, "tokens", ASSUMED),
+        ("pod_out", "Tokens returned per POD", 150, "tokens", "Assumption: five short fields"),
+        (
+            "document_in",
+            "Tokens sent per compliance document",
+            2500,
+            "tokens",
+            "Assumption: one scanned page as an image plus instructions",
+        ),
+        (
+            "document_out",
+            "Tokens returned per compliance document",
+            250,
+            "tokens",
+            "Assumption: holder, type, number and two dates",
+        ),
         (
             "fallback_share",
             "Messages and PODs passed on to the large model",
             0.10,
             "share",
-            ASSUMED,
+            "Assumption: logged per customer from the first day",
         ),
         ("notes_month", "Weekly management notes", 4.33, "notes per month", "One a week"),
-        ("note_in", "Tokens sent per note", 8000, "tokens", ASSUMED),
-        ("note_out", "Tokens returned per note", 1200, "tokens", ASSUMED),
+        (
+            "note_in",
+            "Tokens sent per note",
+            8000,
+            "tokens",
+            "Assumption: a week of totals from SQL as a table",
+        ),
+        ("note_out", "Tokens returned per note", 1200, "tokens", "Assumption: about one page"),
         (
             "agent_runs_month",
             "Exception investigations by the Phase 3 agent",
             87,
-            "runs per month",
+            "investigations per month",
             "Assumption: 20 a week in the pilot",
         ),
-        ("agent_in", "Tokens sent per investigation", 40_000, "tokens", ASSUMED),
-        ("agent_out", "Tokens returned per investigation", 3000, "tokens", ASSUMED),
+        (
+            "agent_in",
+            "Tokens sent per investigation",
+            40_000,
+            "tokens",
+            "Assumption: all turns of one investigation added up; measured in the pilot",
+        ),
+        (
+            "agent_out",
+            "Tokens returned per investigation",
+            3000,
+            "tokens",
+            "Assumption: tool calls and the write-up; measured in the pilot",
+        ),
     ),
     *_inputs(
         "Model prices",
@@ -244,6 +304,13 @@ INPUTS: Final[tuple[Input, ...]] = (
             "small_out",
             "Small model output, Claude Haiku 5.5",
             0.50,
+            "USD per million tokens",
+            PRICE_PAGE,
+        ),
+        (
+            "small_cache_read",
+            "Small model cached input, Claude Haiku 5.5",
+            0.01,
             "USD per million tokens",
             PRICE_PAGE,
         ),
@@ -281,7 +348,20 @@ INPUTS: Final[tuple[Input, ...]] = (
         ("live_phase1", "Phase 1 live from", 4, "month", "Roadmap, week 14"),
         ("live_phase2", "Phase 2 live from", 6, "month", "Roadmap, week 23"),
         ("live_phase3", "Phase 3 live from", 9, "month", "Roadmap, week 36"),
-        ("first_month_share", "Benefit in the first live month", 0.5, "share", ASSUMED),
+        (
+            "first_month_share",
+            "Benefit in the first live month",
+            0.5,
+            "share",
+            "Assumption: the team works both ways for part of the month",
+        ),
+        (
+            "benefit_lag",
+            "Months from go-live until the released hours are put to other work",
+            0,
+            "months",
+            "Assumption: none in the base case; three months in one what-if",
+        ),
     ),
     *_inputs(
         "Upside, not counted in payback",
@@ -307,24 +387,162 @@ INPUTS: Final[tuple[Input, ...]] = (
 )
 
 WORK: Final[tuple[WorkItem, ...]] = (
-    WorkItem("intake", "Booking intake", "B1 to B4", 1, "bookings", 5.0, 0.70),
-    WorkItem("pods", "POD reading, matching and chasing", "P1 to P4", 1, "deliveries", 1.5, 0.80),
-    WorkItem("temperature", "Temperature records", "R1, R3", 1, "reefer_runs", 8.0, 0.90),
-    WorkItem("watching", "Watching for exceptions", "O3, R2", 1, "watch_hours", 60, 0.60),
-    WorkItem("expiry", "Expiry register and reminders", "K2, K3", 1, "register_hours", 60, 0.80),
-    WorkItem("reconciliation", "Run reconciliation", "I1", 2, "runs", 6.0, 0.85),
-    WorkItem("charges", "Charge checks and unbilled work", "I2, I3", 2, "deliveries", 0.75, 0.75),
-    WorkItem("driver_hours", "Driver hours and attendance", "D1 to D3", 2, "drivers", 3.0, 0.80),
-    WorkItem("site_times", "Arrival, departure and waiting time", "L1, L2", 2, "runs", 2.0, 0.90),
-    WorkItem("driver_messages", "Run sheets and change messages", "O1", 2, "runs", 3.0, 0.80),
-    WorkItem("paperwork", "Paperwork checks", "O2", 2, "runs", 2.0, 0.70),
-    WorkItem("documents", "Compliance document entry", "K1", 2, "renewals", 10.0, 0.70),
-    WorkItem("dispatch_checks", "Pre-dispatch checks", "T2", 2, "runs", 1.5, 0.80),
-    WorkItem("planning", "Allocation and routing", "T1, T3", 3, "planner_hours", 60, 0.25),
-    WorkItem("reports", "Report building", "M1, M2", 3, "report_hours", 60, 0.80),
+    WorkItem(
+        "intake",
+        "Booking intake",
+        "B1 to B4",
+        1,
+        "bookings",
+        5.0,
+        0.70,
+        "Reading and keying one booking. Failed checks and new customers stay with a person",
+    ),
+    WorkItem(
+        "pods",
+        "POD reading, matching and chasing",
+        "P1 to P4",
+        1,
+        "deliveries",
+        1.5,
+        0.80,
+        "Opening, reading and attaching one POD. Unclear images stay with a person",
+    ),
+    WorkItem(
+        "temperature",
+        "Temperature records",
+        "R1, R3",
+        1,
+        "reefer_runs",
+        8.0,
+        0.90,
+        "Exporting one log and building the record. Reading the exceptions stays",
+        to_confirm=True,
+    ),
+    WorkItem(
+        "watching",
+        "Watching for exceptions",
+        "O3, R2",
+        1,
+        "watch_hours",
+        60,
+        0.60,
+        "Alerts replace watching the screens. Acting on each alert stays",
+    ),
+    WorkItem(
+        "expiry",
+        "Expiry register and reminders",
+        "K2, K3",
+        1,
+        "register_hours",
+        60,
+        0.80,
+        "The list and the reminders build themselves. Chasing renewals stays",
+    ),
+    WorkItem(
+        "reconciliation",
+        "Run reconciliation",
+        "I1",
+        2,
+        "runs",
+        6.0,
+        0.85,
+        "Matching a run to its PODs and invoice lines. Mismatches stay with accounts",
+    ),
+    WorkItem(
+        "charges",
+        "Charge checks and unbilled work",
+        "I2, I3",
+        2,
+        "deliveries",
+        0.75,
+        0.75,
+        "Checking one line against the rate card. A person approves every changed charge",
+        to_confirm=True,
+    ),
+    WorkItem(
+        "driver_hours",
+        "Driver hours and attendance",
+        "D1 to D3",
+        2,
+        "drivers",
+        3.0,
+        0.80,
+        "Adding up one driver's hours and comparing the roster. A supervisor resolves flags",
+    ),
+    WorkItem(
+        "site_times",
+        "Arrival, departure and waiting time",
+        "L1, L2",
+        2,
+        "runs",
+        2.0,
+        0.90,
+        "Noting a run's site times from calls and sheets. Charge lines are approved",
+    ),
+    WorkItem(
+        "driver_messages",
+        "Run sheets and change messages",
+        "O1",
+        2,
+        "runs",
+        3.0,
+        0.80,
+        "Sending one run sheet and its changes. Calls about exceptions stay",
+    ),
+    WorkItem(
+        "paperwork",
+        "Paperwork checks",
+        "O2",
+        2,
+        "runs",
+        2.0,
+        0.70,
+        "Checking one load's papers. Missing papers are still chased by a person",
+    ),
+    WorkItem(
+        "documents",
+        "Compliance document entry",
+        "K1",
+        2,
+        "renewals",
+        10.0,
+        0.70,
+        "Typing one licence or certificate. Every first capture is confirmed by a person",
+    ),
+    WorkItem(
+        "dispatch_checks",
+        "Pre-dispatch checks",
+        "T2",
+        2,
+        "runs",
+        1.5,
+        0.80,
+        "Checking one run against hours, licence and vehicle. Warnings stay with the allocator",
+        to_confirm=True,
+    ),
+    WorkItem(
+        "planning",
+        "Allocation and routing",
+        "T1, T3",
+        3,
+        "planner_hours",
+        60,
+        0.25,
+        "Allocators keep three quarters of the time to check and change every plan",
+    ),
+    WorkItem(
+        "reports",
+        "Report building",
+        "M1, M2",
+        3,
+        "report_hours",
+        60,
+        0.80,
+        "Exports and spreadsheets. Reading and questioning the pack stays",
+    ),
 )
-
-
+# Build weeks by phase, from the roadmap: weeks 1 to 2, 3 to 13, 14 to 22 and 23 to 35.
+PHASE_WEEKS: Final = {0: 2, 1: 11, 2: 9, 3: 13}
 TIERS: Final = ("rule", "solver", "small model", "large model")
 
 
@@ -347,6 +565,7 @@ def load_matrix() -> list[Area]:
             inputs=row["inputs"],
             person=row["person"],
             lines=row["lines"],
+            reason=row["reason"],
             **{key: int(row[key]) for key in numbers},
         )
         for row in rows
@@ -437,6 +656,12 @@ def build_month_aud(v: dict[str, float]) -> float:
     return team / v["aud_inr"]
 
 
+def build_by_phase(v: dict[str, float]) -> dict[int, float]:
+    """The build cost shared out by the weeks each phase takes on the roadmap."""
+    week = build_month_aud(v) * v["build_months"] / sum(PHASE_WEEKS.values())
+    return {phase: weeks * week for phase, weeks in PHASE_WEEKS.items()}
+
+
 # Cash flow
 
 
@@ -472,7 +697,9 @@ def cash_flow(
     months: list[Month] = []
     total = 0.0
     for number in range(1, HORIZON_MONTHS + 1):
-        benefit = sum(_live_share(number, v[f"live_phase{p}"], v) * full[p] for p in full)
+        benefit = sum(
+            _live_share(number, v[f"live_phase{p}"] + v["benefit_lag"], v) * full[p] for p in full
+        )
         cost = _cost_in_month(number, v)
         total += benefit - cost
         months.append(Month(number, cost, benefit, total))
@@ -486,25 +713,52 @@ def payback_month(months: list[Month]) -> int | None:
 # Scenarios
 
 
+ONE_INPUT: Final = "One input moves"
+SEVERAL: Final = "Two inputs move, or the timing moves"
+OTHER_PLAN: Final = "A different plan or valuation"
+
+
 @dataclass(frozen=True)
 class Scenario:
+    key: str
     name: str
+    group: str = ""
     volume: float = 1.0
     share: float = 1.0
     build: float = 1.0
     run: float = 1.0
     rate: float = 1.0
     onshore: bool = False
+    # Months by which the build and every go-live slip.
+    late: int = 0
+    # Months after go-live before the released hours are put to other work.
+    lag: int = 0
+    phases: int = 3
+    in_tenancy: bool = False
+    confirmed_only: bool = False
 
 
 SCENARIOS: Final[tuple[Scenario, ...]] = (
-    Scenario("Base case"),
-    Scenario("Volumes 20% lower", volume=0.8),
-    Scenario("Time saved 25% lower", share=0.75),
-    Scenario("Value of an hour 10% lower", rate=0.9),
-    Scenario("Running costs 15% higher", run=1.15),
-    Scenario("Build 30% dearer", build=1.3),
-    Scenario("Work done in Australia at award rates", onshore=True),
+    Scenario("base", "Base case"),
+    Scenario("volume", "Volumes 20% lower", ONE_INPUT, volume=0.8),
+    Scenario("share", "Time saved 25% lower", ONE_INPUT, share=0.75),
+    Scenario("rate", "Value of an hour 10% lower", ONE_INPUT, rate=0.9),
+    Scenario("run", "Running costs 15% higher", ONE_INPUT, run=1.15),
+    Scenario("build", "Build 30% dearer", ONE_INPUT, build=1.3),
+    Scenario("both", "Volumes 20% lower and time saved 25% lower", SEVERAL, volume=0.8, share=0.75),
+    Scenario("late", "The build and every go-live two months late", SEVERAL, late=2),
+    Scenario("lag", "Released hours put to other work three months late", SEVERAL, lag=3),
+    Scenario(
+        "unconfirmed", "Three checks found not to be done today", SEVERAL, confirmed_only=True
+    ),
+    Scenario("tenancy", "Small model on a GPU server in the tenancy", OTHER_PLAN, in_tenancy=True),
+    Scenario("two_phases", "Stop after Phase 2", OTHER_PLAN, phases=2),
+    Scenario(
+        "onshore",
+        "Hours valued at the Australian award rate plus on-costs",
+        OTHER_PLAN,
+        onshore=True,
+    ),
 )
 
 VOLUME_KEYS: Final = (
@@ -520,6 +774,8 @@ VOLUME_KEYS: Final = (
     "report_hours",
 )
 RUN_KEYS: Final = ("app_server_hour", "database_hour", "storage_month", "support_fte")
+TIMELINE_KEYS: Final = ("build_months", "infra_from", "live_phase1", "live_phase2", "live_phase3")
+LAST_PHASE: Final = 3
 
 
 def apply(
@@ -531,18 +787,40 @@ def apply(
     for key in RUN_KEYS:
         v[key] *= scenario.run
     v["team_month_inr"] *= scenario.build
-    work = tuple(replace(item, share=item.share * scenario.share) for item in WORK)
+    for key in TIMELINE_KEYS:
+        v[key] += scenario.late
+    v["benefit_lag"] += scenario.lag
+    if scenario.phases < LAST_PHASE:
+        # The build ends with Phase 2's shadow run, and the Phase 3 model work never starts.
+        v["build_months"] = v["live_phase2"] - 1
+        v["notes_month"] = v["agent_runs_month"] = 0
+    if scenario.in_tenancy:
+        # The GPU server runs beside the application server from the same month. No booking,
+        # POD or document goes to the API, so there is no fallback and no agent pilot. The
+        # weekly notes are written from totals and stay on the API.
+        v["app_server_hour"] += v["gpu_model_server_hour"]
+        v["small_in"] = v["small_out"] = v["fallback_share"] = v["agent_runs_month"] = 0
+    work = tuple(
+        replace(item, share=item.share * scenario.share)
+        for item in WORK
+        if item.phase <= scenario.phases and not (scenario.confirmed_only and item.to_confirm)
+    )
     rate = onshore_hour_aud(v) if scenario.onshore else offshore_hour_aud(v) * scenario.rate
     return v, work, rate
 
 
-def scenario_results(base: dict[str, float]) -> list[tuple[str, int | None, float]]:
+def scenario_results(base: dict[str, float]) -> list[tuple[Scenario, int | None, float]]:
     rows = []
     for scenario in SCENARIOS:
-        v, work, rate = apply(scenario, base)
-        months = cash_flow(v, work, rate)
-        rows.append((scenario.name, payback_month(months), months[-1].cumulative))
+        months = cash_flow(*apply(scenario, base))
+        rows.append((scenario, payback_month(months), months[-1].cumulative))
     return rows
+
+
+def benefit_floor(v: dict[str, float]) -> float:
+    """The share of the base-case benefit at which 24 months of benefit equal 24 months of cost."""
+    flow = cash_flow(v)
+    return sum(m.cost for m in flow) / sum(m.benefit for m in flow)
 
 
 def upside_month(v: dict[str, float]) -> dict[str, float]:
@@ -581,6 +859,12 @@ def indian(amount: float) -> str:
 def aud(amount: float, decimals: int = 0) -> str:
     sign = "−" if amount < 0 else ""
     return f"{sign}A${abs(amount):,.{decimals}f}"
+
+
+def about(amount: float) -> str:
+    """Two significant figures, for the text. Tables and the workbook keep the exact value."""
+    digits = len(f"{abs(amount):.0f}")
+    return f"{round(amount, 2 - digits):,.0f}"
 
 
 def inr(amount_aud: float, v: dict[str, float]) -> str:
@@ -634,12 +918,23 @@ def figures(v: dict[str, float]) -> dict[str, str]:
     build = build_month_aud(v) * v["build_months"]
     value = sum(phase_value_month(p, v, WORK, offshore_hour_aud(v)) for p in (1, 2, 3))
     onshore = cash_flow(v, WORK, onshore_hour_aud(v))
-    what_ifs = [p for name, p, _ in scenario_results(v)[1:-1] if p is not None]
+    results = scenario_results(v)
+    one_input = [p for s, p, _ in results if s.group == ONE_INPUT and p is not None]
+    by_phase = build_by_phase(v)
+    phase_value = {p: phase_value_month(p, v, WORK, offshore_hour_aud(v)) for p in (1, 2, 3)}
+    unconfirmed = [w for w in WORK if w.to_confirm]
+    routed = usd["small model"] + usd["large model, fallback"]
+    # The Batch API halves the price of the calls that can wait: the notes and the documents.
+    batch_saving = (
+        usd["weekly notes"]
+        + calls["documents"]
+        * call_usd(v["document_in"], v["document_out"], v["small_in"], v["small_out"])
+    ) / 2
+    cached_tokens = calls["messages"] * v["instruction_tokens"] / TOKENS_PER_MILLION
     upside = upside_month(v)
     hosting = self_hosting(v)
     tiers = {tier: sum(a.tier == tier for a in load_matrix()) for tier in TIERS}
     value_after_running = (value - sum(run.values())) / value
-    paybacks = {s.name: p for s, (_, p, _) in zip(SCENARIOS, scenario_results(v), strict=True)}
     f = {
         "aud_inr": f"{v['aud_inr']:.3f}",
         "usd_aud": f"{v['usd_aud']:.4f}",
@@ -676,7 +971,9 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "calls_pods": f"{calls['pods']:,.0f}",
         "calls_documents": f"{calls['documents']:,.0f}",
         "payback": str(payback_month(flow)),
-        "payback_range": f"{min(what_ifs)} to {max(what_ifs)}",
+        "payback_range": f"{min(one_input)} to {max(one_input)}",
+        "payback_margin": aud(next(m.cumulative for m in flow if m.cumulative >= 0)),
+        "benefit_floor": f"{benefit_floor(v):.0%}",
         "payback_onshore": str(payback_month(onshore)),
         "net_24": aud(flow[-1].cumulative),
         "net_24_inr": inr(flow[-1].cumulative, v),
@@ -710,8 +1007,41 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "fallback_share": f"{v['fallback_share']:.0%}",
         "agent_runs": f"{v['agent_runs_month']:g}",
         "value_kept": f"{value_after_running:.0%}",
-        "payback_share": str(paybacks["Time saved 25% lower"]),
+        "hours_today_about": f"{today:.0f}",
+        "hours_released_about": f"{released:.0f}",
+        "value_month_about": aud(float(about(value).replace(",", ""))),
+        "build_total_about": aud(float(about(build).replace(",", ""))),
+        "run_total_about": aud(float(about(sum(run.values())).replace(",", ""))),
+        "net_24_about": aud(float(about(flow[-1].cumulative).replace(",", ""))),
+        "deepest_about": aud(float(about(-deepest.cumulative).replace(",", ""))),
+        "run_models_usd_about": f"US${sum(usd.values()):.0f}",
+        "build_first_two": aud(by_phase[0] + by_phase[1] + by_phase[2]),
+        "build_first_two_inr": inr(by_phase[0] + by_phase[1] + by_phase[2], v),
+        "weeks_first_two": str(PHASE_WEEKS[0] + PHASE_WEEKS[1] + PHASE_WEEKS[2]),
+        "weeks_all": str(sum(PHASE_WEEKS.values())),
+        "hours_first_two": one_decimal(released_by_phase[1] + released_by_phase[2]),
+        "share_first_two": f"{(released_by_phase[1] + released_by_phase[2]) / released:.0%}",
+        "phase3_years": f"{by_phase[3] / phase_value[3] / 12:.0f}",
+        "unconfirmed_today": one_decimal(sum(hours_today(w, v) for w in unconfirmed)),
+        "unconfirmed_released": one_decimal(sum(hours_released(w, v) for w in unconfirmed)),
+        "usd_routed": f"US${routed:.2f}",
+        "message_in": f"{v['message_in']:,.0f}",
+        "gps_rows": f"{v['runs'] * 10 * 120:,.0f}",
+        "message_out": f"{v['message_out']:,.0f}",
+        "instruction_tokens": f"{v['instruction_tokens']:,.0f}",
+        "usd_batch_saving": f"US${batch_saving:.2f}",
+        "usd_all_large": f"US${usd['large model, fallback'] / v['fallback_share']:.2f}",
+        "usd_cache_saving": f"US${cached_tokens * (v['small_in'] - v['small_cache_read']):.2f}",
     }
+    for scenario, month, net in results:
+        if month is None:
+            raise ValueError(f"{scenario.name} is not paid back; reword the text that quotes it")
+        f[f"payback_{scenario.key}"] = str(month)
+        f[f"net_{scenario.key}"] = aud(net)
+    for p in (0, 1, 2, 3):
+        f[f"build_p{p}"] = aud(by_phase[p])
+    for p, amount in phase_value.items():
+        f[f"value_p{p}"] = aud(amount)
     for p, hours in released_by_phase.items():
         f[f"hours_p{p}"] = one_decimal(hours)
     return f
