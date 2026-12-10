@@ -1,0 +1,109 @@
+{
+  "seed": 20261211,
+  "the_day": {
+    "refrigerated_loads": 60,
+    "reefer_readings": 5892,
+    "door_openings_and_defrosts_that_must_stay_quiet": 246,
+    "runs": 150,
+    "deliveries": 1221,
+    "pods_received": 1188,
+    "invoice_lines": 1215
+  },
+  "rule_sets": [
+    {
+      "rules": "cold chain",
+      "milliseconds": 2.2,
+      "results": [
+        {
+          "check": "Loads above their limit for 10 minutes or more",
+          "planted": 8,
+          "found": 8,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Chilled loads below 0 °C for 10 minutes or more",
+          "planted": 2,
+          "found": 2,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Loads with a gap in their readings",
+          "planted": 4,
+          "found": 4,
+          "missed": [],
+          "not_planted": []
+        }
+      ]
+    },
+    {
+      "rules": "PODs",
+      "milliseconds": 5.4,
+      "results": [
+        {
+          "check": "PODs matched to their job",
+          "pods": 1188,
+          "matched_by_docket_number": 1103,
+          "no_docket_number_read": 55,
+          "of_those_matched_by_name_and_address": 41,
+          "of_those_sent_to_a_person": 14,
+          "matched_to_the_wrong_job": [],
+          "unreadable_and_sent_to_a_person": 30
+        },
+        {
+          "check": "Deliveries over 4 hours old with no POD matched",
+          "planted": 62,
+          "found": 62,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Docket numbers skipped in a driver's book",
+          "planted": 6,
+          "found": 6,
+          "missed": [],
+          "not_planted": []
+        }
+      ]
+    },
+    {
+      "rules": "invoices",
+      "milliseconds": 2.6,
+      "results": [
+        {
+          "check": "Delivered jobs with no POD",
+          "planted": 77,
+          "found": 77,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Jobs with a POD and no invoice line",
+          "planted": 9,
+          "found": 9,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Lines that differ from the rate card",
+          "planted": 19,
+          "found": 19,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Lines for a job not on any run",
+          "planted": 3,
+          "found": 3,
+          "missed": [],
+          "not_planted": []
+        },
+        {
+          "check": "Under-billed on this made-up day, A$",
+          "amount": "6720.91"
+        }
+      ]
+    }
+  ]
+}

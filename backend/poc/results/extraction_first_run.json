@@ -1,0 +1,1134 @@
+{
+  "run_at": "2026-12-10T21:09:05+00:00",
+  "ollama_version": "0.40.21",
+  "emails": 26,
+  "runs": [
+    {
+      "model": "qwen3:4b",
+      "on_cpu": false,
+      "share_of_model_on_gpu": 0.66,
+      "summary": {
+        "verdicts": {
+          "booked right": 14,
+          "held, as it should be": 8,
+          "booked, should have been held": 2,
+          "held, could have been booked": 1
+        },
+        "settled_by": {
+          "small model": 14,
+          "parser": 2,
+          "person": 9,
+          "duplicate rule": 1
+        },
+        "model_calls": 23,
+        "mean_tokens_in": 260,
+        "mean_tokens_out": 80,
+        "median_seconds": 3.04,
+        "slowest_seconds": 3.52,
+        "output_tokens_a_second": 26.5,
+        "usd_per_1000_calls_at_haiku_prices": 0.066
+      },
+      "emails": [
+        {
+          "id": "E01",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 276,
+          "tokens_out": 79,
+          "seconds": 2.83
+        },
+        {
+          "id": "E02",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E03",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 264,
+          "tokens_out": 78,
+          "seconds": 2.82
+        },
+        {
+          "id": "E04",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 249,
+          "tokens_out": 84,
+          "seconds": 3.04
+        },
+        {
+          "id": "E05",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 275,
+          "tokens_out": 89,
+          "seconds": 3.26
+        },
+        {
+          "id": "E06",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 273,
+          "tokens_out": 83,
+          "seconds": 3.07
+        },
+        {
+          "id": "E07",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 246,
+          "tokens_out": 74,
+          "seconds": 2.74
+        },
+        {
+          "id": "E08",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 268,
+          "tokens_out": 86,
+          "seconds": 3.19
+        },
+        {
+          "id": "E09",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data",
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 260,
+          "tokens_out": 74,
+          "seconds": 2.78
+        },
+        {
+          "id": "E10",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data"
+          ],
+          "tokens_in": 238,
+          "tokens_out": 67,
+          "seconds": 2.52
+        },
+        {
+          "id": "E11",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 252,
+          "tokens_out": 72,
+          "seconds": 2.78
+        },
+        {
+          "id": "E12",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: cancellation"
+          ],
+          "tokens_in": 246,
+          "tokens_out": 73,
+          "seconds": 2.8
+        },
+        {
+          "id": "E13",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: query"
+          ],
+          "tokens_in": 243,
+          "tokens_out": 68,
+          "seconds": 2.67
+        },
+        {
+          "id": "E14",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 265,
+          "tokens_out": 85,
+          "seconds": 3.26
+        },
+        {
+          "id": "E15",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "customer is not in master data"
+          ],
+          "tokens_in": 256,
+          "tokens_out": 79,
+          "seconds": 3.02
+        },
+        {
+          "id": "E16",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 253,
+          "tokens_out": 92,
+          "seconds": 3.52
+        },
+        {
+          "id": "E17",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E18",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 264,
+          "tokens_out": 78,
+          "seconds": 2.97
+        },
+        {
+          "id": "E19",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 293,
+          "tokens_out": 79,
+          "seconds": 3.05
+        },
+        {
+          "id": "E20",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 259,
+          "tokens_out": 86,
+          "seconds": 3.33
+        },
+        {
+          "id": "E21",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 257,
+          "tokens_out": 87,
+          "seconds": 3.31
+        },
+        {
+          "id": "E22",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 278,
+          "tokens_out": 86,
+          "seconds": 3.31
+        },
+        {
+          "id": "E23",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 272,
+          "tokens_out": 81,
+          "seconds": 3.12
+        },
+        {
+          "id": "E24",
+          "settled_by": "duplicate rule",
+          "copy_of": "E01"
+        },
+        {
+          "id": "E25",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "delivery suburb is missing or not in master data"
+          ],
+          "tokens_in": 250,
+          "tokens_out": 83,
+          "seconds": 3.22
+        },
+        {
+          "id": "E26",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery date is missing, unclear or in the past"
+          ],
+          "tokens_in": 245,
+          "tokens_out": 78,
+          "seconds": 2.98
+        }
+      ]
+    },
+    {
+      "model": "llama3.2",
+      "on_cpu": false,
+      "share_of_model_on_gpu": 0.8,
+      "summary": {
+        "verdicts": {
+          "booked right": 12,
+          "booked wrong": 3,
+          "held, as it should be": 9,
+          "booked, should have been held": 1
+        },
+        "settled_by": {
+          "small model": 14,
+          "parser": 2,
+          "person": 9,
+          "duplicate rule": 1
+        },
+        "model_calls": 23,
+        "mean_tokens_in": 264,
+        "mean_tokens_out": 80,
+        "median_seconds": 3.25,
+        "slowest_seconds": 3.66,
+        "output_tokens_a_second": 24.7,
+        "usd_per_1000_calls_at_haiku_prices": 0.066
+      },
+      "emails": [
+        {
+          "id": "E01",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 275,
+          "tokens_out": 76,
+          "seconds": 3.09
+        },
+        {
+          "id": "E02",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E03",
+          "settled_by": "small model",
+          "verdict": "booked wrong",
+          "detail": [
+            "pickup_suburb"
+          ],
+          "tokens_in": 267,
+          "tokens_out": 87,
+          "seconds": 3.5
+        },
+        {
+          "id": "E04",
+          "settled_by": "small model",
+          "verdict": "booked wrong",
+          "detail": [
+            "pickup_suburb"
+          ],
+          "tokens_in": 254,
+          "tokens_out": 83,
+          "seconds": 3.32
+        },
+        {
+          "id": "E05",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 278,
+          "tokens_out": 87,
+          "seconds": 3.52
+        },
+        {
+          "id": "E06",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 277,
+          "tokens_out": 83,
+          "seconds": 3.36
+        },
+        {
+          "id": "E07",
+          "settled_by": "small model",
+          "verdict": "booked wrong",
+          "detail": [
+            "pickup_suburb"
+          ],
+          "tokens_in": 251,
+          "tokens_out": 74,
+          "seconds": 2.96
+        },
+        {
+          "id": "E08",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 271,
+          "tokens_out": 82,
+          "seconds": 3.33
+        },
+        {
+          "id": "E09",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data",
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 263,
+          "tokens_out": 74,
+          "seconds": 3.01
+        },
+        {
+          "id": "E10",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data"
+          ],
+          "tokens_in": 246,
+          "tokens_out": 73,
+          "seconds": 2.94
+        },
+        {
+          "id": "E11",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "temperature class is missing or not one this customer ships"
+          ],
+          "tokens_in": 260,
+          "tokens_out": 73,
+          "seconds": 2.96
+        },
+        {
+          "id": "E12",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: cancellation"
+          ],
+          "tokens_in": 251,
+          "tokens_out": 73,
+          "seconds": 2.95
+        },
+        {
+          "id": "E13",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: query"
+          ],
+          "tokens_in": 250,
+          "tokens_out": 71,
+          "seconds": 2.86
+        },
+        {
+          "id": "E14",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 268,
+          "tokens_out": 81,
+          "seconds": 3.28
+        },
+        {
+          "id": "E15",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "customer is not in master data"
+          ],
+          "tokens_in": 263,
+          "tokens_out": 78,
+          "seconds": 3.18
+        },
+        {
+          "id": "E16",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 256,
+          "tokens_out": 83,
+          "seconds": 3.38
+        },
+        {
+          "id": "E17",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E18",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 269,
+          "tokens_out": 82,
+          "seconds": 3.34
+        },
+        {
+          "id": "E19",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 289,
+          "tokens_out": 76,
+          "seconds": 3.08
+        },
+        {
+          "id": "E20",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 264,
+          "tokens_out": 86,
+          "seconds": 3.49
+        },
+        {
+          "id": "E21",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 259,
+          "tokens_out": 84,
+          "seconds": 3.4
+        },
+        {
+          "id": "E22",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 281,
+          "tokens_out": 90,
+          "seconds": 3.66
+        },
+        {
+          "id": "E23",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 276,
+          "tokens_out": 80,
+          "seconds": 3.25
+        },
+        {
+          "id": "E24",
+          "settled_by": "duplicate rule",
+          "copy_of": "E01"
+        },
+        {
+          "id": "E25",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 256,
+          "tokens_out": 79,
+          "seconds": 3.21
+        },
+        {
+          "id": "E26",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery date is missing, unclear or in the past"
+          ],
+          "tokens_in": 248,
+          "tokens_out": 76,
+          "seconds": 3.07
+        }
+      ]
+    },
+    {
+      "model": "qwen3:0.6b",
+      "on_cpu": false,
+      "share_of_model_on_gpu": 1.0,
+      "summary": {
+        "verdicts": {
+          "booked right": 9,
+          "held, could have been booked": 5,
+          "booked wrong": 1,
+          "held, as it should be": 9,
+          "booked, should have been held": 1
+        },
+        "settled_by": {
+          "small model": 9,
+          "parser": 2,
+          "person": 14,
+          "duplicate rule": 1
+        },
+        "model_calls": 23,
+        "mean_tokens_in": 266,
+        "mean_tokens_out": 113,
+        "median_seconds": 0.81,
+        "slowest_seconds": 3.8,
+        "output_tokens_a_second": 107.8,
+        "usd_per_1000_calls_at_haiku_prices": 0.083
+      },
+      "emails": [
+        {
+          "id": "E01",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 282,
+          "tokens_out": 83,
+          "seconds": 0.8
+        },
+        {
+          "id": "E02",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E03",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 270,
+          "tokens_out": 94,
+          "seconds": 0.87
+        },
+        {
+          "id": "E04",
+          "settled_by": "small model",
+          "verdict": "booked wrong",
+          "detail": [
+            "pickup_suburb"
+          ],
+          "tokens_in": 255,
+          "tokens_out": 90,
+          "seconds": 0.82
+        },
+        {
+          "id": "E05",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 281,
+          "tokens_out": 89,
+          "seconds": 0.81
+        },
+        {
+          "id": "E06",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 279,
+          "tokens_out": 88,
+          "seconds": 0.8
+        },
+        {
+          "id": "E07",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "delivery suburb is missing or not in master data"
+          ],
+          "tokens_in": 252,
+          "tokens_out": 76,
+          "seconds": 0.72
+        },
+        {
+          "id": "E08",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 274,
+          "tokens_out": 90,
+          "seconds": 0.84
+        },
+        {
+          "id": "E09",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data",
+            "delivery date is missing, unclear or in the past"
+          ],
+          "tokens_in": 266,
+          "tokens_out": 83,
+          "seconds": 0.76
+        },
+        {
+          "id": "E10",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 244,
+          "tokens_out": 73,
+          "seconds": 0.65
+        },
+        {
+          "id": "E11",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "the model's answer did not fit the schema"
+          ],
+          "tokens_in": 258,
+          "tokens_out": 400,
+          "seconds": 3.75
+        },
+        {
+          "id": "E12",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: change"
+          ],
+          "tokens_in": 252,
+          "tokens_out": 77,
+          "seconds": 0.71
+        },
+        {
+          "id": "E13",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "the model's answer did not fit the schema"
+          ],
+          "tokens_in": 249,
+          "tokens_out": 400,
+          "seconds": 3.8
+        },
+        {
+          "id": "E14",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 271,
+          "tokens_out": 88,
+          "seconds": 0.83
+        },
+        {
+          "id": "E15",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "customer is not in master data"
+          ],
+          "tokens_in": 262,
+          "tokens_out": 98,
+          "seconds": 0.99
+        },
+        {
+          "id": "E16",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 259,
+          "tokens_out": 91,
+          "seconds": 0.83
+        },
+        {
+          "id": "E17",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E18",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 270,
+          "tokens_out": 86,
+          "seconds": 0.74
+        },
+        {
+          "id": "E19",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 299,
+          "tokens_out": 80,
+          "seconds": 0.74
+        },
+        {
+          "id": "E20",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "delivery date is missing, unclear or in the past"
+          ],
+          "tokens_in": 265,
+          "tokens_out": 87,
+          "seconds": 0.81
+        },
+        {
+          "id": "E21",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 263,
+          "tokens_out": 89,
+          "seconds": 0.82
+        },
+        {
+          "id": "E22",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 284,
+          "tokens_out": 95,
+          "seconds": 0.85
+        },
+        {
+          "id": "E23",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 278,
+          "tokens_out": 83,
+          "seconds": 0.73
+        },
+        {
+          "id": "E24",
+          "settled_by": "duplicate rule",
+          "copy_of": "E01"
+        },
+        {
+          "id": "E25",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 256,
+          "tokens_out": 85,
+          "seconds": 0.77
+        },
+        {
+          "id": "E26",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery date is missing, unclear or in the past"
+          ],
+          "tokens_in": 251,
+          "tokens_out": 81,
+          "seconds": 0.74
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b",
+      "on_cpu": true,
+      "share_of_model_on_gpu": 0.0,
+      "summary": {
+        "verdicts": {
+          "booked right": 14,
+          "held, as it should be": 8,
+          "booked, should have been held": 2,
+          "held, could have been booked": 1
+        },
+        "settled_by": {
+          "small model": 14,
+          "parser": 2,
+          "person": 9,
+          "duplicate rule": 1
+        },
+        "model_calls": 23,
+        "mean_tokens_in": 260,
+        "mean_tokens_out": 80,
+        "median_seconds": 5.59,
+        "slowest_seconds": 6.36,
+        "output_tokens_a_second": 14.5,
+        "usd_per_1000_calls_at_haiku_prices": 0.066
+      },
+      "emails": [
+        {
+          "id": "E01",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 276,
+          "tokens_out": 79,
+          "seconds": 5.23
+        },
+        {
+          "id": "E02",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E03",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 264,
+          "tokens_out": 78,
+          "seconds": 5.15
+        },
+        {
+          "id": "E04",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 249,
+          "tokens_out": 84,
+          "seconds": 5.59
+        },
+        {
+          "id": "E05",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 275,
+          "tokens_out": 90,
+          "seconds": 6.36
+        },
+        {
+          "id": "E06",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 273,
+          "tokens_out": 83,
+          "seconds": 5.89
+        },
+        {
+          "id": "E07",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 246,
+          "tokens_out": 74,
+          "seconds": 4.96
+        },
+        {
+          "id": "E08",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 268,
+          "tokens_out": 86,
+          "seconds": 6.0
+        },
+        {
+          "id": "E09",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data",
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 260,
+          "tokens_out": 74,
+          "seconds": 5.18
+        },
+        {
+          "id": "E10",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery suburb is missing or not in master data"
+          ],
+          "tokens_in": 238,
+          "tokens_out": 67,
+          "seconds": 4.41
+        },
+        {
+          "id": "E11",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 252,
+          "tokens_out": 69,
+          "seconds": 4.74
+        },
+        {
+          "id": "E12",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: cancellation"
+          ],
+          "tokens_in": 246,
+          "tokens_out": 73,
+          "seconds": 4.89
+        },
+        {
+          "id": "E13",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: query"
+          ],
+          "tokens_in": 243,
+          "tokens_out": 68,
+          "seconds": 4.58
+        },
+        {
+          "id": "E14",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 265,
+          "tokens_out": 85,
+          "seconds": 5.9
+        },
+        {
+          "id": "E15",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "customer is not in master data"
+          ],
+          "tokens_in": 256,
+          "tokens_out": 79,
+          "seconds": 5.5
+        },
+        {
+          "id": "E16",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "pallet count is missing or more than one vehicle carries"
+          ],
+          "tokens_in": 253,
+          "tokens_out": 88,
+          "seconds": 6.06
+        },
+        {
+          "id": "E17",
+          "settled_by": "parser",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "seconds": 0
+        },
+        {
+          "id": "E18",
+          "settled_by": "small model",
+          "verdict": "booked, should have been held",
+          "detail": [],
+          "tokens_in": 264,
+          "tokens_out": 78,
+          "seconds": 5.45
+        },
+        {
+          "id": "E19",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 293,
+          "tokens_out": 79,
+          "seconds": 5.87
+        },
+        {
+          "id": "E20",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 259,
+          "tokens_out": 86,
+          "seconds": 5.91
+        },
+        {
+          "id": "E21",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 257,
+          "tokens_out": 87,
+          "seconds": 5.92
+        },
+        {
+          "id": "E22",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "not one new booking: several bookings"
+          ],
+          "tokens_in": 278,
+          "tokens_out": 86,
+          "seconds": 6.18
+        },
+        {
+          "id": "E23",
+          "settled_by": "small model",
+          "verdict": "booked right",
+          "detail": [],
+          "tokens_in": 272,
+          "tokens_out": 81,
+          "seconds": 5.9
+        },
+        {
+          "id": "E24",
+          "settled_by": "duplicate rule",
+          "copy_of": "E01"
+        },
+        {
+          "id": "E25",
+          "settled_by": "person",
+          "verdict": "held, could have been booked",
+          "detail": [
+            "delivery suburb is missing or not in master data"
+          ],
+          "tokens_in": 250,
+          "tokens_out": 83,
+          "seconds": 5.6
+        },
+        {
+          "id": "E26",
+          "settled_by": "person",
+          "verdict": "held, as it should be",
+          "detail": [
+            "delivery date is missing, unclear or in the past"
+          ],
+          "tokens_in": 245,
+          "tokens_out": 78,
+          "seconds": 5.32
+        }
+      ]
+    }
+  ]
+}
