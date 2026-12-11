@@ -90,12 +90,17 @@ def find_gaps(
     interval: timedelta,
     margin: timedelta,
     until: datetime | None = None,
+    since: datetime | None = None,
 ) -> list[Gap]:
     """Stretches where the unit stayed silent for longer than its interval plus a margin.
 
-    `until` is the delivery time: a unit that stops reporting before it is a gap too.
+    `since` is the pickup time and `until` the delivery time: a unit that starts reporting
+    late, or stops before the delivery, has a gap too.
     """
-    gaps = [
+    gaps = []
+    if since is not None and readings and readings[0].at - since > interval + margin:
+        gaps.append(Gap(start=since, end=readings[0].at))
+    gaps += [
         Gap(start=earlier.at, end=later.at)
         for earlier, later in pairwise(readings)
         if later.at - earlier.at > interval + margin
@@ -112,6 +117,7 @@ def temperature_record(  # noqa: PLR0913 - each is a fact about the load, from t
     margin: timedelta,
     floor: float | None = None,
     delivered_at: datetime | None = None,
+    picked_up_at: datetime | None = None,
 ) -> TemperatureRecord:
     """What the customer gets with the POD: receipt, transit and delivery temperatures.
 
@@ -128,5 +134,5 @@ def temperature_record(  # noqa: PLR0913 - each is a fact about the load, from t
         coldest=min(temperatures),
         excursions=find_excursions(readings, limit),
         too_cold=[] if floor is None else find_excursions(readings, floor, colder=True),
-        gaps=find_gaps(readings, interval, margin, until=delivered_at),
+        gaps=find_gaps(readings, interval, margin, until=delivered_at, since=picked_up_at),
     )

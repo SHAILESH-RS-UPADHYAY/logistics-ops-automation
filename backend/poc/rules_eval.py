@@ -40,6 +40,8 @@ def cold_chain(day: Day) -> list[dict[str, Any]]:
             sample_day.INTERVAL,
             sample_day.MARGIN,
             CHILLED_FLOOR if load.chilled else None,
+            # Every sample load is picked up at START. The sample day has no delivery times.
+            picked_up_at=sample_day.START,
         )
         if record.excursions:
             warm.add(load.id)
