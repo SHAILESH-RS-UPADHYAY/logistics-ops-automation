@@ -115,10 +115,13 @@ def type_css(t: Theme) -> str:
 
 def document(height: float, title: str, desc: str, css: str, body: list[str]) -> str:
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height:g}" '
-        f'width="{WIDTH}" height="{height:g}" role="img" aria-labelledby="title desc">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 {WIDTH + 48} {height + 48:g}" '
+        f'width="{WIDTH + 48}" height="{height + 48:g}" role="img" aria-labelledby="title desc">'
         f'<title id="title">{html.escape(title)}</title>'
         f'<desc id="desc">{html.escape(desc)}</desc>'
+        # A light card of its own, so the figure reads the same on GitHub's dark page.
+        f'<rect x="-24" y="-24" width="{WIDTH + 48}" height="{height + 48:g}" rx="14" '
+        'fill="#fcfcfd" stroke="#d8dee6"/>'
         f"<style>{css}</style>{''.join(body)}</svg>\n"
     )
 
@@ -370,7 +373,7 @@ def numbers(t: Theme) -> str:
 
 # A recorded session against the service, typed out line by line
 
-TERM: Final = Theme("#e6edf3", "#8b949e", "#30363d", "#161b22", "#79b0ec", "#161b22")
+TERM: Final = Theme("#1c2430", "#566170", "#c3ccd6", "#f1f3f6", "#104880", "#f1f3f6")
 PAD: Final = 24
 LINE_H: Final = 22
 TOP: Final = 56
