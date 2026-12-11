@@ -761,7 +761,7 @@ Table: Inputs taken from a published source or from the roadmap
 
 {{table:prices}}
 
-## Appendix D. Hours by work item {.appendix .wide}
+## Appendix D. Hours by work item {.appendix .wide .roomy}
 
 Hours today are the volume a day times the minutes for each item. Hours released are hours today times the share
 released. The minutes and the shares are the author's assumptions. Phase 0 times the minutes on a sample of each item.
