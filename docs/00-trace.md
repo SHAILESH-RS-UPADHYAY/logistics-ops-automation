@@ -2,7 +2,7 @@
 
 Every line of the brief (`AI Task.pdf`, 2 pages) and where the submission answers it.
 
-- Report: `deliverables/Logistics-Automation_Report.pdf`, 26 pages.
+- Report: `deliverables/Logistics-Automation_Report.pdf`, 25 pages.
 - Deck: `deliverables/Logistics-Automation_Deck.pptx` and `.pdf`, 21 slides. Slides 1 to 15 are the main deck and 16 to 21 the
   backup slides.
 - Cost model: `deliverables/Logistics-Automation_Cost-Model.xlsx`, nine sheets.

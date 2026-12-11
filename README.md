@@ -35,20 +35,21 @@ The same email sent twice to the running service, recorded on the CPU just after
 
 Measured on 11 December 2026 on a laptop (i7-12700H, RTX 3050 Ti) with Ollama 0.40.21. The emails and the sample day
 were written for this test and contain no client data. The counts show that the code does what it was written to do
-on this data, and they are no forecast for a real inbox.
+on this data, and they are not a forecast for a real inbox.
 
 Booking emails: 26 in the set, of which 15 should be booked, 10 need a person and 1 is a duplicate. Four were settled
 with no model call. The other 22 averaged 260 tokens in and 80 out.
 
 | Model | Runs on | Booked right | Booked wrong | Held, could have been booked | Held, as it should be | Median seconds |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| qwen3:4b | GPU | 15 | 0 | 0 | 10 | 3.0 |
-| llama3.2 | GPU | 11 | 0 | 4 | 10 | 3.2 |
-| qwen3:0.6b | GPU | 8 | 0 | 7 | 10 | 0.8 |
+| qwen3:4b | GPU (66% of the model) | 15 | 0 | 0 | 10 | 3.0 |
+| llama3.2 | GPU (80%) | 11 | 0 | 4 | 10 | 3.2 |
+| qwen3:0.6b | GPU (all) | 8 | 0 | 7 | 10 | 0.8 |
 | qwen3:4b | CPU | 15 | 0 | 0 | 10 | 5.8 |
 
-The first run is kept in `backend/poc/results/extraction_first_run.json`. In it qwen3:4b booked two emails that
-should have gone to a person, and llama3.2 repeated the delivery suburb as the pickup suburb in three. Steps 3 and 6
+The first run is kept in `backend/poc/results/extraction_first_run.json`. In it the three models booked eight emails
+wrongly between them, among them two that qwen3:4b should have held and three where llama3.2 repeated the delivery
+suburb as the pickup suburb. Steps 3 and 6
 above gained the rules that now hold those emails.
 
 At the list price of Claude Haiku 5.5, calls of this size would cost US$0.066 per 1,000. No API model was called in
@@ -58,8 +59,8 @@ The same 26 emails were run on qwen3:4b with the instructions in clipped wording
 from 260 to 179 tokens a call, and one email that asked for two deliveries was booked as a single booking. The
 instructions stay in full sentences.
 
-The same pipeline runs as a web service in Docker, with the app in one container and Ollama in another and the model
-kept in memory between emails. The 26 emails were sent to it over HTTP, once with the model on the CPU alone and once
+The same pipeline runs as a web service in Docker, with the app in one container and Ollama in another. The model stays
+in memory between emails. The 26 emails were sent to it over HTTP, once with the model on the CPU alone and once
 with the GPU added (`poc/results/deployed_cpu.json` and `deployed.json`).
 
 | Measure | CPU only | With the GPU |
@@ -89,7 +90,7 @@ took 10 milliseconds together.
 | Lines that differ from the rate card | 19 | 19 |
 | Lines for a job not on any run | 3 | 3 |
 
-Of 1,188 PODs, 1,103 matched their job by docket number. Of the 55 with no docket number read, 41 were matched by
+Of 1,188 PODs, 1,103 matched their job by docket number. Of the 55 with no readable docket number and a smudged name, 41 were matched by
 name and address and 14 went to a person. The other 30 were unreadable and also went to a person. None was matched
 to the wrong job.
 
@@ -98,7 +99,8 @@ printed docket form with the receiver's name in a typeface and a scribbled signa
 and JPEG compression. A thumb covers the docket number where the sample day has none readable. RapidOCR 3.10.1 with
 the PP-OCRv6 tiny models read them on the CPU. It read the docket number on all 1,103 clear photos, the 55 with a
 covered number matched the right job on name and address, and the 30 blurred ones went to a person. None was matched
-to the wrong job. A photo took a median of 0.83 seconds, 16.8 minutes for the whole day.
+to the wrong job. The photos print the name clearly; on the sample day it was smudged, which is why 14 went to a
+person there. A photo took a median of 0.83 seconds, 16.8 minutes for the whole day.
 
 ## Run it
 
@@ -119,7 +121,8 @@ uv run python -m poc.extraction_eval qwen3:4b qwen3:4b@cpu
 A model name ending in `@cpu` is run with every layer on the CPU. The runner unloads the model before each run and
 stops if the model did not land on the device asked for. RapidOCR downloads its models on first use.
 
-To run it as a service, with the model in its own container (needs Docker; this starts it on the CPU):
+To run it as a service, with the model in its own container (needs Docker; this starts it on the CPU), from the
+repository root:
 
 ```sh
 docker compose up -d
@@ -165,7 +168,7 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 | `backend/app/main.py` | The web service: `POST /bookings/read` and a health check |
 | `backend/tests/` | One test for each rule and each failure case |
 | `backend/poc/` | Test emails with their answer key, the sample day, the runners and their results |
-| `backend/Dockerfile`, `compose.yaml`, `compose.gpu.yaml` | The service image, and the stack with Ollama on the CPU or the GPU |
+| `backend/Dockerfile`, and `compose.yaml` and `compose.gpu.yaml` in the root | The service image, and the stack with Ollama on the CPU or the GPU |
 | `docs/` | Sources for the report, the cost model and the deck, and `00-trace.md`, which maps the brief to the answers |
 | `deliverables/` | The built report (PDF), cost model (XLSX) and deck (PPTX and PDF) |
 
