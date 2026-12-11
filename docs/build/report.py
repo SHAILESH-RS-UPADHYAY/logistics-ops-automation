@@ -8,6 +8,7 @@ heading, the second fills in the contents page.
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
@@ -19,7 +20,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final
 
 import markdown
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 from pypdf.generic import Destination
 
 import charts
@@ -556,7 +557,7 @@ def poc_extraction_table() -> str:
     header = (
         "",
         "Model",
-        "Runs on",
+        "On",
         "Booked right",
         "Booked wrong",
         "Held, could have been booked",
@@ -612,14 +613,16 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
         "poc_no_model": str(len(emails) - gpu["summary"]["model_calls"]),
         "poc_tokens_in": str(gpu["summary"]["mean_tokens_in"]),
         "poc_tokens_out": str(gpu["summary"]["mean_tokens_out"]),
-        "poc_seconds_gpu": f"{gpu['summary']['median_seconds']:.1f}",
-        "poc_seconds_cpu": f"{cpu['summary']['median_seconds']:.1f}",
+        "poc_seconds_gpu": f"{gpu['summary']['median_seconds']:.2f}",
+        "poc_seconds_cpu": f"{cpu['summary']['median_seconds']:.2f}",
         "poc_tokens_a_second_cpu": f"{cpu['summary']['output_tokens_a_second']:.0f}",
         "poc_gpu_share": f"{gpu['share_of_model_on_gpu']:.0%}",
         "poc_usd_per_1000": f"US${gpu['summary']['usd_per_1000_calls_at_haiku_prices']:.3f}",
         "poc_server_items": model.about(server_items),
         "poc_server_item_aud": f"A${hosting['cpu'] / server_items:.4f}",
-        "poc_api_item_aud": f"A${hosting['api_aud'] / hosting['items']:.4f}",
+        "poc_api_item_aud": (
+            f"A${gpu['summary']['usd_per_1000_calls_at_haiku_prices'] / 1000 * v['usd_aud']:.4f}"
+        ),
         "poc_gpu_server_items": model.about(gpu_items),
         "poc_gpu_item_aud": f"A${hosting['gpu'] / gpu_items:.4f}",
         "poc_emails_less_repeat": str(len(emails) - sum("duplicate_of" in e for e in emails)),
@@ -700,7 +703,7 @@ def _deployed_figures() -> dict[str, str]:
             f"{summary['median_seconds_with_a_model_call']:.1f}"
         )
         found[f"poc_deployed_{device}_ms"] = f"{summary['median_milliseconds_without']:.1f}"
-        found[f"poc_deployed_{device}_cold"] = f"{summary['first_request_seconds_after_start']:.0f}"
+        found[f"poc_deployed_{device}_cold"] = f"{summary['first_request_seconds_after_start']:.1f}"
     return found
 
 
@@ -775,6 +778,22 @@ def fill(text: str, values: dict[str, str]) -> str:
     return re.sub(r"\{\{([a-z0-9_:-]+)\}\}", lambda m: values[m.group(1)], text)
 
 
+def pod_samples() -> str:
+    """Three drawn POD photos side by side, as the OCR test read them."""
+    parts = []
+    for i, name in enumerate(("clear", "covered", "unreadable")):
+        photo = (POC / "results" / "pod_samples" / f"{name}.jpg").read_bytes()
+        data = base64.b64encode(photo).decode("ascii")
+        parts.append(
+            f'<image x="{i * 220}" y="0" width="200" height="260" '
+            f'preserveAspectRatio="xMidYMid meet" href="data:image/jpeg;base64,{data}"/>'
+        )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" '
+        f'aria-label="Three drawn POD photos">{"".join(parts)}</svg>'
+    )
+
+
 def number_captions(body: str) -> str:
     """Numbers tables and figures in order, then swaps each @t-name or @f-name for its number."""
     count = {"table": 0, "figure": 0}
@@ -783,6 +802,7 @@ def number_captions(body: str) -> str:
         name: path.read_text(encoding="utf-8")
         for name, path in charts.write_all(WORK_DIR / "figures").items()
     }
+    svgs["pod-samples"] = pod_samples()
 
     def table_caption(match: re.Match[str]) -> str:
         count["table"] += 1
@@ -970,3 +990,9 @@ def build(pdf: Path) -> None:
     missing = [h.label for h in headings if h.label not in pages]
     if missing:
         raise SystemExit(f"Headings with no page in the PDF outline: {missing}")
+    # Edge leaves the author empty and names itself as the creator.
+    writer = PdfWriter(clone_from=pdf)
+    writer.add_metadata(
+        {"/Title": meta["title"], "/Author": "Shailesh Upadhyay", "/Creator": "", "/Producer": ""}
+    )
+    writer.write(pdf)

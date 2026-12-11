@@ -6,6 +6,7 @@ the report and the workbook. PowerPoint itself embeds the fonts and exports the 
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from itertools import groupby
 from typing import TYPE_CHECKING, Any, Final
 
@@ -154,6 +155,7 @@ class Deck:
         line = slide.shapes.add_connector(
             MSO_CONNECTOR.STRAIGHT, *(Inches(n) for n in (*start, *end))
         )
+        line.shadow.inherit = False
         line.line.color.rgb = INK_2
         line.line.width = Pt(1)
         ln = line.line._get_or_add_ln()
@@ -318,9 +320,9 @@ class Deck:
             f"releases {f['hours_p3']} hours a day, so it is decided at week "
             f"{f['weeks_first_two']}, on the time Phase 1 saved in its first live month and on "
             f"Phase 2's shadow run. Use plain code for {f['tier_no_model']} of the 30 areas and a "
-            f"model for the {f['tier_model']} that read free text or images. The hours are valued "
+            f"model for the other {f['tier_model']}: four read free text or images and one writes the weekly note. The hours are valued "
             f"at the cost of a back-office person in India, {f['offshore_hour']} an hour, which is "
-            "the harder test. At the Australian award rate for a clerk the full plan pays back in "
+            "the lower of the two rates. At the Australian award rate for a clerk the full plan pays back in "
             f"month {f['payback_onshore']}. The volumes behind these figures are assumptions, and "
             "Phase 0, a two-week time study, replaces those it can time before the build phases "
             "start.",
@@ -336,8 +338,8 @@ class Deck:
                 f"invoices. Decide planning and reporting at week {f['weeks_first_two']}.",
                 f"Use plain code where the work follows a rule. Of the 30 areas, {f['tier_rule']} "
                 f"are rules and {report.words(int(f['tier_solver']))} are solver jobs. A language "
-                f"model is needed in {report.words(int(f['tier_model']))} areas, where the input is "
-                "free text or an image.",
+                f"model is needed in {report.words(int(f['tier_model']))} areas: four read free "
+                "text or images, and one writes the weekly note.",
                 "A person approves any booking that fails a check, each changed charge and each "
                 "vehicle plan. A run that breaks a legal limit is refused.",
             ],
@@ -349,9 +351,10 @@ class Deck:
             (
                 f"Hours released a day, of about {f['hours_today_about']} today",
                 f"About {f['hours_first_two_about']}",
-                f"About {f['hours_released_about']} ({f['share_released']})",
+                f"About {f['hours_released_about']}",
             ),
             ("Build cost", f["build_first_two"], f["build_total"]),
+            ("Build cost in rupees", f["build_first_two_inr"], f["build_total_inr"]),
             ("Running cost a month once live", f["run_two_phases"], f["run_total"]),
             ("Of which model calls", f["run_models_two_phases"], f["run_models"]),
             ("Payback", f"Month {f['payback_two_phases']}", f"Month {f['payback']}"),
@@ -371,7 +374,7 @@ class Deck:
             rows,
             size=14,
             numeric=(1, 2),
-            row_height=0.52,
+            row_height=0.46,
         )
 
     def grid(self) -> None:
@@ -380,7 +383,7 @@ class Deck:
             "Phase 1 takes P4, missing POD detection, the only area to score 25, and six of the "
             "nine areas that score 20. Each area is scored from 1 to 5 on value and on ease, and "
             "the priority is value times ease. Value weighs the hours and the money at stake, and "
-            "ease weighs how structured the input is and whether the systems have an API. T2 "
+            "ease weighs how structured the input is and whether the data already sits in one system. T2 "
             "waits for the driver hours that Phase 2 records, and I1 and I3 wait for Phase 1's "
             "PODs matched to jobs. Allocation and route optimisation score lowest: they need clean "
             "history, and the allocators have to trust the suggestions first.",
@@ -676,7 +679,7 @@ class Deck:
             "when code fixes the order of its steps, and an agent when the model chooses its own "
             "steps, and it advises starting with the simplest option that works. Investigating an "
             "unclear exception has no fixed steps: what a person looks at next depends on what each "
-            "screen shows. That is the one place an agent fits. The pilot gets read-only tools and "
+            "screen shows, so an agent fits there. The pilot gets read-only tools and "
             "writes up what it found for the person handling the exception. At "
             f"{f['agent_runs']} investigations a month it costs {f['usd_agent']} in model calls.",
             "Source: Anthropic, Building effective agents, December 2024 (report, section 4.3). "
@@ -741,10 +744,10 @@ class Deck:
 
     def stack(self) -> None:
         slide = self.slide(
-            "Everything runs in the company's Azure tenancy except the model API and a geocoding "
-            "fallback",
-            "The tenancy is in Australia East, so the data stays under the company's own sign-in "
-            "and backups. The design assumes the company is on Microsoft 365 and Azure, and it runs "
+            "The application, the database and the files run in the company's Azure tenancy",
+            "The tenancy is in Australia East, under the company's own sign-in and backups. Three "
+            "things go outside it: model calls, addresses that the geocoding fallback places, and "
+            "run sheets sent through the SMS gateway. The design assumes the company is on Microsoft 365 and Azure, and it runs "
             "the same way on AWS or Google Cloud. The last column lists the alternative that was turned down for each choice. "
             "PostgreSQL holds the "
             "operations data, the geofences and the job state, so there is one database to back "
@@ -775,7 +778,13 @@ class Deck:
                 "MIT",
                 "Temporal (own cluster); n8n (licence)",
             ),
-            ("Rules", "Python functions with pytest", "Our code", "A rules engine"),
+            ("Rules", "Python functions with pytest", "Our code; pytest is MIT", "A rules engine"),
+            (
+                "Geocoding",
+                "Nominatim, self-hosted; an API as fallback",
+                "GPL-3.0; commercial",
+                "A geocoding API for every address",
+            ),
             ("Schemas, matching", "Pydantic, RapidFuzz", "MIT", "Parsing free-text answers"),
             (
                 "Documents",
@@ -822,7 +831,7 @@ class Deck:
             ("Layer", "Choice", "Licence", "Turned down"),
             rows,
             size=12,
-            row_height=0.37,
+            row_height=0.34,
         )
 
     def models(self) -> None:
@@ -830,7 +839,7 @@ class Deck:
         usd = model.model_usd_month(self.v)
         hosting = model.self_hosting(self.v)
         slide = self.slide(
-            f"Hosting the small model in the tenancy would cost {f['cpu_ratio']} times the API calls it replaces",
+            f"Hosting the small model in the tenancy would cost {f['cpu_ratio']} to {f['gpu_ratio']} times the API calls it replaces",
             f"Model calls cost {f['run_models_usd']} a month, and the fallback is the largest "
             f"line: it assumes {f['fallback_share']} of messages and PODs go on to "
             f"the large model, and that tenth costs {f['usd_fallback']}, twice what the small model "
@@ -903,7 +912,7 @@ class Deck:
     def tokens(self) -> None:
         f = self.f
         slide = self.slide(
-            f"Token use stays low because {f['tier_no_model']} of the 30 areas make no model call",
+            "Token use stays low: rules need no model, and a model call sends clean text and gets JSON back",
             "Sending each message and POD to the small model first, with a tenth "
             f"going on to the large one, costs {f['usd_routed']} a month against "
             f"{f['usd_all_large']} if the large model read everything. The input is cleaned and the "
@@ -911,7 +920,7 @@ class Deck:
             "tokens on both models. Caching and the Batch API are worth cents at this volume: "
             f"{f['usd_cache_saving']} and {f['usd_batch_saving']} a month. The caveman skill makes "
             "the model answer in clipped words; its own "
-            "tests put that 3% shorter than a plain instruction to be concise. The proxy trims tool "
+            "tests put that 3% shorter than a plain instruction to be concise. The project's proxy trims tool "
             "output before the model reads it, and on its own benchmark, 32 tasks run once each, "
             "sessions cost 42.9% less. Our extraction calls gain little from either, because the "
             "input is already cleaned and the answer is short JSON. The agent pilot is the one "
@@ -981,15 +990,19 @@ class Deck:
             "eight-hour day. The brief also "
             "asks for accuracy and visibility. Each gets a measure on the right, with a starting "
             "value from Phase 0 or the shadow run, counted again after go-live.",
-            "Source: cost model, work items sheet (report, Appendix D). Assumption: volumes, minutes "
+            "Source: cost model, sheet Hours (report, Appendix D). Assumption: volumes, minutes "
             "per item and the share released, measured in Phase 0 and again in each phase's first "
             "live month.",
         )
         items = sorted(model.WORK, key=lambda w: model.hours_released(w, self.v))
         data = CategoryChartData()
         data.categories = [w.label for w in items]
-        data.add_series("Released", [round(model.hours_released(w, self.v), 1) for w in items])
-        data.add_series("Today", [round(model.hours_today(w, self.v), 1) for w in items])
+        data.add_series(
+            "Released", [float(model.one_decimal(model.hours_released(w, self.v))) for w in items]
+        )
+        data.add_series(
+            "Today", [float(model.one_decimal(model.hours_today(w, self.v))) for w in items]
+        )
         chart = self.chart(
             slide, XL_CHART_TYPE.BAR_CLUSTERED, (LEFT, TOP - 0.2, 7.3, 5.0), data, size=10
         )
@@ -1043,7 +1056,7 @@ class Deck:
             f"{late['lag']}. "
             f"Two things are left out of payback: waiting time never billed and deliveries never "
             f"invoiced. On assumed rates they are worth {f['upside_total']} a month.",
-            f"Source: cost model (XLSX), cash flow and what-if sheets. Hours valued at "
+            f"Source: cost model (XLSX), sheets Cash flow and Scenarios. Hours valued at "
             f"{f['offshore_hour']} ({f['offshore_hour_inr']}), the cost of a back-office person in "
             "India. Build team and rates are assumptions (report, Appendix B).",
         )
@@ -1113,7 +1126,7 @@ class Deck:
         live_week = charts.ROADMAP[1][4]
         slide = self.slide(
             "A build phase goes live only after two weeks of running beside the team",
-            "The shadow run is the test. For two weeks the system works beside the team on live "
+            "Each phase is tested by a shadow run: for two weeks the system works beside the team on live "
             "work, its output is compared with what the team did, and the phase goes live only "
             "when the agreed accuracy is met. Phase 0 is two weeks of discovery and a time "
             "study that replaces the assumed volumes it can time. Phase 1 is intake, PODs and the "
@@ -1149,6 +1162,7 @@ class Deck:
                 MSO_CONNECTOR.STRAIGHT,
                 *(Inches(n) for n in (x0 + week * scale, y0 - 0.05, x0 + week * scale, bottom)),
             )
+            tick.shadow.inherit = False
             tick.line.color.rgb = GRID
             tick.line.width = Pt(0.75)
             self.text(
@@ -1205,6 +1219,7 @@ class Deck:
                         for n in (x0 + (live - 1) * scale, y + 0.19, x0 + weeks * scale, y + 0.19)
                     ),
                 )
+                run.shadow.inherit = False
                 run.line.color.rgb = PHASE[phase]
                 run.line.width = Pt(2)
                 decided = f". Go-ahead decided at week {build[0] - 1}"
@@ -1232,7 +1247,7 @@ class Deck:
             "code works and say nothing yet about the client's mail. "
             f"The rules read one day of {f['poc_readings']} reefer readings and "
             f"{f['poc_deliveries']} deliveries in {f['poc_rules_ms']} milliseconds and found "
-            f"{f['poc_faults_found']} of {f['poc_faults']} planted faults, and "
+            f"{f['poc_faults_found_of']} planted faults, and "
             f"{f['poc_false_alarms_words']} of the {f['poc_quiet']} door openings and defrosts "
             f"that must stay quiet raised an alert. Of {f['poc_pods']} PODs, "
             f"{f['poc_pods_by_docket']} matched by docket number and {f['poc_pods_by_name']} by "
@@ -1249,7 +1264,7 @@ class Deck:
             "models hold more mail for a person. The same pipeline runs as a service in Docker, on "
             "the CPU alone or with the GPU, with the same outcome. An open OCR model read a drawn "
             "photo of each POD in the sample day on the CPU.",
-            "Source: backend/poc/results in the repository, runs of 11 December 2026 on an "
+            "Source: backend/poc/results in the repository, runs of 10 and 11 December 2026 on an "
             "RTX 3050 Ti laptop with Ollama and RapidOCR (report, section 10). Test data written "
             "for this task; no client data.",
         )
@@ -1290,27 +1305,33 @@ class Deck:
         )
         self.text(
             slide,
-            (LEFT, TOP + 2.9, FULL, 1.6),
+            (LEFT, TOP + 2.9, FULL - 1.6, 1.6),
             [
-                f"Rules: {f['poc_faults_found_of']} planted faults found, "
-                f"{false_alarms}, {f['poc_rules_ms']} ms for the day. PODs: "
-                f"{f['poc_pods_by_docket']} of {f['poc_pods']} matched by docket number, "
-                f"{f['poc_pods_by_name']} by name, {f['poc_pods_wrong_words']} to the wrong job.",
-                f"Booking emails: {f['poc_emails']}, one of them a repeat, so the table counts "
+                f"The rules found {f['poc_faults_found_of']} planted faults with {false_alarms}, "
+                f"in {f['poc_rules_ms']} ms for the day. Of {f['poc_pods']} PODs, "
+                f"{f['poc_pods_by_docket']} matched by docket number and {f['poc_pods_by_name']} "
+                f"by name, {f['poc_pods_wrong_words']} to the wrong job.",
+                f"One of the {f['poc_emails']} booking emails is a repeat, so the table counts "
                 f"{f['poc_emails_less_repeat']}. No model call was needed for {f['poc_no_model']} "
                 f"of the {f['poc_emails']}. The rest averaged {f['poc_tokens_in']} tokens in and "
                 f"{f['poc_tokens_out']} out, {f['poc_usd_per_1000']} per 1,000 calls at Haiku 5.5 "
                 "prices.",
-                f"In Docker on the CPU alone: the same outcome, {f['poc_deployed_cpu_seconds']} s "
-                f"for an email that needed the model. OCR on {f['poc_ocr_photos']} drawn POD "
-                f"photos: {f['poc_ocr_clear_read_of']} clear docket numbers read, "
-                f"{f['poc_ocr_wrong_words']} to the wrong job, {f['poc_ocr_seconds']} s a "
-                "photo.",
+                f"In Docker on the CPU alone the outcome was the same, at "
+                f"{f['poc_deployed_cpu_seconds']} s for an email that needed the model. OCR read "
+                f"{f['poc_ocr_clear_read_of']} clear docket numbers on {f['poc_ocr_photos']} drawn "
+                f"POD photos (one is shown at the right), {f['poc_ocr_wrong_words']} to the wrong "
+                f"job, at {f['poc_ocr_seconds']} s a photo.",
             ],
             size=13,
             font=SERIF,
             colour=INK_2,
             after=10,
+        )
+        slide.shapes.add_picture(
+            str(report.POC / "results" / "pod_samples" / "clear.jpg"),
+            Inches(LEFT + FULL - 1.35),
+            Inches(TOP + 2.9),
+            height=Inches(1.7),
         )
 
     def risks(self) -> None:
@@ -1327,8 +1348,8 @@ class Deck:
             "A person who schedules a driver's work is a party in the chain of responsibility "
             "under the Heavy Vehicle National Law, so the constraint checks test every suggested "
             "plan against the driver's hours and licence before an allocator sees it, and a plan "
-            "that breaks a legal limit is refused with no override. The slide shows five of the "
-            "fourteen risks, and the report has them all.",
+            "that breaks a legal limit is refused with no override. The slide shows the main "
+            "risks, and the report has all fourteen.",
             "Sources: Privacy Act 1988, APP 8.1 and section 16C; Heavy Vehicle National Law, sections 5 "
             "and 26C; Fatigue Management National Regulation, Schedule 1; AFGC Food Cold Chain "
             "Logistics Guidelines 2017 (report, section 11).",
@@ -1471,7 +1492,7 @@ class Deck:
             (
                 "3 Extract",
                 "Parser for known formats; model fills a fixed JSON schema",
-                "Parser, small model, large model once",
+                "Parser, small model",
             ),
             (
                 "4 Validate",
@@ -1481,7 +1502,7 @@ class Deck:
             (
                 "5 Create or queue",
                 "Created in the TMS, or held in the review queue",
-                "Rule; a person for exceptions",
+                "Rule, large model once, a person for exceptions",
             ),
             ("6 Log", "Decision, model, tokens and cost", "Rule"),
         ]
@@ -1489,7 +1510,8 @@ class Deck:
         w = (FULL - gap * (len(steps) - 1)) / len(steps)
         for i, (name, what, who) in enumerate(steps):
             x = LEFT + i * (w + gap)
-            self.block(slide, (x, TOP, w, 1.55), [[(name, True)], what], size=12)
+            step = self.block(slide, (x, TOP, w, 1.55), [[(name, True)], what], size=12)
+            step.text_frame.vertical_anchor = MSO_ANCHOR.TOP
             self.text(slide, (x, TOP + 1.62, w, 0.5), [who], size=11, colour=INK_2)
             if i:
                 self.arrow(slide, (x - gap + 0.02, TOP + 0.78), (x - 0.02, TOP + 0.78))
@@ -1584,7 +1606,7 @@ class Deck:
             "and the cost model holds each one in its own cell so it can be "
             "changed. The report lists all of them in Appendix B and the full table of fifteen "
             "work items in Appendix D.",
-            "Source: cost model (XLSX), inputs sheet (report, Appendices B and D).",
+            "Source: cost model (XLSX), sheets Inputs and Hours (report, Appendices B and D).",
         )
         top = sorted(model.WORK, key=lambda w: model.hours_today(w, self.v), reverse=True)[:8]
         volumes = {i.key: i for i in model.INPUTS}
@@ -1628,10 +1650,10 @@ class Deck:
 
     def repos(self) -> None:
         slide = self.slide(
-            "A4. Twelve open-source projects the design uses or weighed",
+            "A4. The design runs on maintained open-source projects; the twelve largest of 23 are shown",
             "All twelve had a push in December 2026. Stars and last push are as the GitHub API "
             "reported them on 11 December 2026, and the licence is the API's, or the LICENSE "
-            "file's where the API names none. Three need a note. LiteLLM and Langfuse are MIT outside their enterprise folders. "
+            "file's where the API names none. LiteLLM and Langfuse are MIT outside their enterprise folders, and "
             "Metabase is AGPL-3.0 outside its enterprise folder, and Superset is the Apache-2.0 "
             "alternative if the AGPL is a concern.",
             "Source: GitHub REST API, repository records, 11 December 2026 (report, Appendix E).",
@@ -1798,4 +1820,6 @@ def build(path: Path) -> None:
         "Automating the back office of a transport and logistics operation"
     )
     deck.prs.core_properties.author = "Shailesh Upadhyay"
+    deck.prs.core_properties.comments = ""
+    deck.prs.core_properties.created = datetime.now(UTC)
     deck.prs.save(str(path))

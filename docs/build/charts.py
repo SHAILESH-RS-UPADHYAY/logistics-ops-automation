@@ -313,7 +313,7 @@ def roadmap() -> str:
             10.5,
             f'rx="3" fill="{SURFACE}" stroke="{INK_2}" stroke-width="1.5"',
         ),
-        text(label_w + 112, 16, "Shadow run beside the current process"),
+        text(label_w + 112, 16, "Shadow run beside the team"),
         line(label_w + 368, 12, label_w + 392, 12, f'stroke="{INK_2}" stroke-width="2"'),
         text(label_w + 398, 16, "Live"),
     ]

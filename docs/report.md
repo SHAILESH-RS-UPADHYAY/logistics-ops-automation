@@ -21,8 +21,8 @@ reporting, is decided at week {{weeks_first_two}}, on the time Phase 1 saved in 
 shadow run.
 
 Plain code does the work wherever the work follows a rule. Of the 30 areas in the brief [[brief]], {{tier_rule}} are
-rules and {{tier_solver}} are solver jobs. A language model is needed in {{tier_model}} areas, where the input is free
-text or an image. A person approves any booking that fails a check, each changed charge and each vehicle plan, and a
+rules and {{tier_solver}} are solver jobs. A language model is needed in {{tier_model}} areas: four read free
+text or images, and one writes the weekly note. A person approves any booking that fails a check, each changed charge and each vehicle plan, and a
 run that breaks a legal limit is refused with no override.
 
 Table: The case in figures. Every input is an assumption until Phase 0 measures it
@@ -30,7 +30,7 @@ Table: The case in figures. Every input is an assumption until Phase 0 measures 
 
 | Measure | Phases 0 to 2, committed now | All three phases |
 | --- | --- | --- |
-| Hours released a working day, of about {{hours_today_about}} spent on the ten functions today | About {{hours_first_two_about}}, the work of {{people_first_two}} people on an 8-hour day | About {{hours_released_about}} ({{share_released}}), the work of {{people_released}} people |
+| Hours released a working day, of about {{hours_today_about}} spent on the ten functions today | About {{hours_first_two_about}}, the work of about {{people_first_two}} people on an 8-hour day | About {{hours_released_about}} ({{share_released}}), the work of about {{people_released}} people |
 | Value of the released hours a month | About {{value_first_two_about}} ({{value_first_two_inr}}) | About {{value_month_about}} ({{value_month_inr}}) |
 | Build cost | About {{build_first_two_about}} ({{build_first_two_inr}}) over {{weeks_first_two}} weeks | About {{build_total_about}} ({{build_total_inr}}) over {{weeks_all}} weeks |
 | Running cost a month once live | About {{run_two_phases_about}} ({{run_two_phases_inr}}), of which model calls {{run_models_two_phases}} | About {{run_total_about}} ({{run_total_inr}}), of which model calls {{run_models}} |
@@ -39,8 +39,7 @@ Table: The case in figures. Every input is an assumption until Phase 0 measures 
 | Net after 24 months | About {{net_two_phases_about}} ({{net_two_phases_inr}}) | About {{net_24_about}} ({{net_24_inr}}) |
 
 The hours are valued at the cost of a back-office person in India, {{backoffice_month_inr}} a month or {{offshore_hour}}
-an hour (an assumption, section 2). That is the lower of the two rates in the cost model and the harder test for
-payback. On it the full plan clears zero in month {{payback}} by only {{payback_margin}}, and it breaks even inside 24
+an hour (an assumption, section 2). That is the lower of the two rates in the cost model, so payback is slowest on it. On it the full plan clears zero in month {{payback}} by only {{payback_margin}}, and it breaks even inside 24
 months as long as {{benefit_floor}} of the base-case benefit arrives (section 8). Valued at the Australian award rate
 for a clerk plus 30% on-costs, the same plan pays back in month {{payback_onshore}}. The payback assumes that whoever
 pays for the build keeps the saving (section 8).
@@ -73,8 +72,9 @@ call drivers, watch screens, plan runs, match PODs to jobs, reconcile runs and c
 work into ten functions with 30 areas of automation, and this report scores and answers all 30 in the matrix (section 3
 and Appendix A).
 
-It names no country, no back office and no builder, so @t-who sets out what this report assumes, for Phase 0 to
-confirm line by line.
+It puts the author inside the company as its AI engineer, and it names no country and no back office. This report
+assumes the back office and the build team both sit with SLIC in India, and @t-who sets out each assumption for
+Phase 0 to confirm line by line.
 
 Table: Who and where, as assumed in this report
 {: #t-who}
@@ -140,8 +140,8 @@ of the intake, POD and cold-chain work. The other three are in Phase 2. Constrai
 that D1 to D3 record in the same phase. Run reconciliation (I1) and missing invoices (I3) need Phase 1's PODs matched
 to jobs.
 
-Dependencies, and in one case the size of Phase 1, move other areas out of the order of their scores. OCR (P1) and sequence validation (P3) score 12 and
-sit in Phase 1, because missing POD detection (P4) needs both. Shift analysis (D3) and dwell-time analysis (L2) score
+Dependencies, and in one case the size of Phase 1, move other areas out of the order of their scores. OCR (P1) scores 12 and sits in Phase 1 because document matching (P2) and missing POD detection (P4) need the
+fields it reads. Sequence validation (P3) sits there too, because it runs on the same POD fields. Shift analysis (D3) and dwell-time analysis (L2) score
 16 and charge validation (I2) 15, and they wait for Phase 2, which captures the driver hours, site visits and rate
 cards they need. Reports (M1) score 16 and wait for Phase 3, because the weekly pack needs the data of both earlier
 phases. Each phase still publishes the counts for its own measures (section 7) to the reporting tool when it goes live.
@@ -168,7 +168,7 @@ already worked out. Of the other 25 areas, {{tier_rule}} are arithmetic, lookups
 expiry dates, geofences, dwell time, docket sequences, rate cards and fatigue limits, and {{tier_solver}} are solver
 jobs.
 
-## Architecture {.page}
+## Architecture
 
 Data comes in through one adapter for each source system and lands in one PostgreSQL database, with files in a blob
 store. A job runner that keeps its state in the same database schedules the work and retries what fails. Rules, solvers
@@ -264,8 +264,8 @@ third.
 ## Technology stack
 
 The design assumes the company uses Microsoft 365 and Azure. The application, the database and the file store run in
-the company's own Azure tenancy in Australia East, under its sign-in, backup and security controls. Model calls are the
-exception. On the base plan {{calls_messages}} booking messages, {{calls_pods}} POD photos and {{calls_documents}}
+the company's own Azure tenancy in Australia East, under its sign-in, backup and security controls. Model calls, and the addresses sent to the geocoding fallback, are the
+exceptions. On the base plan {{calls_messages}} booking messages, {{calls_pods}} POD photos and {{calls_documents}}
 documents a month go to a hosted model API outside the tenancy. On Anthropic's own API, inference runs in the United
 States or in any available region, with no Australian option, and data at rest is held in the United States
 [[residency]]. Section 11 treats that as an overseas
@@ -281,7 +281,7 @@ Table: Recommended stack, with the alternatives turned down
 | Store | PostgreSQL with PostGIS, as Azure Database for PostgreSQL flexible server | PostgreSQL, GPL-2.0 (PostGIS) | One store for operations data, geofences and job state, with managed backups | A separate time-series database. One GPS position every 30 seconds over a 10-hour run (an assumption) is about {{gps_rows}} rows a day, which partitioned PostgreSQL tables hold |
 | File store | Azure Blob Storage in Australia East | Azure service | Raw emails, POD images and documents, with lifecycle rules that delete on schedule | Files kept in the database, which swell every backup |
 | Durable jobs | DBOS Transact | MIT | Workflows, timers and retries kept in the same PostgreSQL, so nothing extra is hosted | Temporal needs a cluster of its own. n8n is under the Sustainable Use License, which is not open source |
-| Rules | Plain Python functions, tested with pytest | MIT (pytest) | A rule is a function with tests. Limit values sit in tables the operations team can read | A rules engine, which adds a language to learn and is harder to test |
+| Rules | Plain Python functions, tested with pytest | Our code; pytest is MIT | A rule is a function with tests. Limit values sit in tables the operations team can read | A rules engine, which adds a language to learn and is harder to test |
 | Schemas | Pydantic | MIT | A model answer is checked against a typed schema before use | Parsing free-text answers |
 | Matching | RapidFuzz | MIT | POD-to-job and name matching with a score threshold | Exact matching alone, which sends every misspelt name to a person |
 | Geocoding | Nominatim on OpenStreetMap data, self-hosted | GPL-3.0 | Site and delivery addresses to coordinates for geofences (L1) and routes (T3), with no charge for a lookup | A geocoding API charged per request, kept as the fallback for addresses Nominatim cannot place |
@@ -315,7 +315,7 @@ that tenth costs {{usd_fallback}} a month, twice the {{usd_small}} spent on the 
 log records the fallback rate for each customer from the first day, so it can be watched and brought down.
 
 Sending each item to the small model first saves the most money. If every message and POD went to the large model, the
-bill would be {{usd_all_large}} a month. Small first, with a {{fallback_share}} fallback, costs {{usd_routed}}. The
+bill would be {{usd_all_large}} a month. Small first for the same items, with a {{fallback_share}} fallback, costs {{usd_routed}}. The
 Hybrid LLM paper studies this kind of routing. It picks one model for each query by its predicted difficulty and
 reports up to 40% fewer calls to the large model with no drop in response quality [[hybrid]]. The design here is a
 cascade, small first and large on a failed check, because code can check an extraction answer. The paper's 40% was
@@ -340,7 +340,7 @@ and batching them saves {{usd_batch_saving}} a month. Neither saving is in @t-ca
 
 The `caveman` project [[caveman]] has a skill that makes the model write in clipped words and a proxy that trims tool
 output before the model reads it. On the project's own benchmark, 32 tasks run once each, sessions through the proxy
-cost 42.9% less. The agent pilot, at {{usd_agent}} a month, is the one place here where that could matter, and the
+cost 42.9% less. The agent pilot, at {{usd_agent}} a month, is where that could matter, and the
 pilot measures it before it is kept. The proof of concept tried clipped wording on the booking instructions. On the
 {{poc_emails}} test emails with Qwen3-4B, the input fell from {{poc_tokens_in}} to {{poc_clipped_in}} tokens a call
 ({{poc_clipped_cut}} fewer, {{poc_full_usd}} to {{poc_clipped_usd}} per 1,000 calls at Haiku 5.5 prices), and
@@ -357,11 +357,11 @@ On cost alone (@t-hosting), a CPU server matches the API at about {{cpu_break_ev
 that many. The proof of concept read a short booking email in {{poc_seconds_cpu}} seconds on a laptop CPU, and in
 {{poc_seconds_gpu}} seconds with {{poc_gpu_share}} of the model on the laptop's 4 GB GPU. Working day and night at the
 CPU speed, a server reads about {{poc_server_items}} such emails a month, at {{poc_server_item_aud}} each against
-{{poc_api_item_aud}} on the API. A GPU server at the laptop GPU's speed reads about {{poc_gpu_server_items}}, at
+about {{poc_api_item_aud}} for the same short email on the API. A GPU server at the laptop GPU's speed reads about {{poc_gpu_server_items}}, at
 {{poc_gpu_item_aud}} each. These are single requests on a laptop. A server that reads several emails at once may do
 better, which was not measured, so Phase 0 times the chosen server on real mail before the choice is final.
 
-Self-hosting is therefore a decision about data. For data that may not leave the tenancy, the open model reads every
+Self-hosting is therefore a decision about data: for data that may not leave the tenancy, the open model reads every
 message, POD and document on a GPU server. There is no large-model fallback, so what the small model fails goes to a
 person, and there is no agent pilot. The weekly notes are written from totals that hold no personal information, and
 they can stay on the API. That path adds {{gpu_server}} a month for the server and moves payback to month
@@ -413,7 +413,7 @@ Table: Payback month and net after 24 months under each what-if, for the full pl
 {{table:scenarios}}
 
 Volumes, time saved and the value of an hour all scale one number, the monthly benefit, so the single what-ifs differ
-only by the size of the cut. The harder test is two of them together. With volumes 20% lower and time saved 25% lower,
+only by the size of the cut. Two of them together cut deeper: with volumes 20% lower and time saved 25% lower,
 payback moves to month {{payback_both}} and the net after 24 months is {{net_both}}. The plan breaks even inside 24
 months as long as {{benefit_floor}} of the base-case benefit arrives. The plan stopped after Phase 2 pays back in months
 {{payback_range_two_phases}} when one input moves and in month {{payback_both_two}} when both fall, and it breaks even
@@ -534,7 +534,7 @@ and @t-roadmap). Before week 1 the company provides:
 Table: What each phase delivers
 {: #t-roadmap}
 
-| Phase | Weeks | Areas | Released a day | Goes live when |
+| Phase | Weeks | Areas | Hours a day | Goes live when |
 | --- | --- | --- | ---: | --- |
 | 0 Discovery and time study | {{weeks_p0}} | None | | Access is in place, the sample data is collected and the minutes for each item are timed |
 | 1 Intake, PODs, cold chain | {{weeks_p1}} | {{areas_p1}} ({{count_p1}} areas) | {{hours_p1}} hours | Booking fields on the shadow-run bookings match what the team keyed, at the agreed rate. A replay of past reefer logs with known excursions raises every one, with false alarms under the agreed limit |
@@ -582,7 +582,8 @@ Table: What happened to the {{poc_emails_less_repeat}} test emails left after th
 
 {{table:poc-extraction}}
 
-The first run showed three faults. With Qwen3-4B the pipeline booked {{poc_first_qwen_booked_should_have_been_held_words}}
+The first run showed three faults, and it held one good booking because the suburb was written with the state
+after it. With Qwen3-4B the pipeline booked {{poc_first_qwen_booked_should_have_been_held_words}}
 emails that should have gone to a person. One read "Date TBC, will confirm Monday", and the model gave Monday as the
 delivery day. The other asked to add pallets to a run already booked. The model called it a new booking to Dandenong,
 and loose name matching accepted that as Dandenong South. Llama 3.2 3B filled in a pickup suburb that
@@ -623,7 +624,7 @@ Table: The test emails read through the service in Docker
 | Seconds for the first request after the containers start | {{poc_deployed_cpu_cold}} | {{poc_deployed_gpu_cold}} |
 
 Both runs gave the outcome of the run with the new rules, and the repeat was answered as a duplicate. The first request
-loads the model, which is why the model then stays in memory. If the model server does not answer, the email waits for
+loads the model, which is why the model then stays in memory. Why the load took longer with the GPU was not looked into. If the model server does not answer, the email waits for
 a person and the service still replies, and a test covers that case.
 
 ### Rules over a sample day
@@ -658,6 +659,8 @@ has a docket number that cannot be read, a thumb covers it, and the unreadable P
 running PaddleOCR's PP-OCRv6 tiny models on ONNX Runtime on the laptop CPU, read each photo. Code took the docket
 number, consignee and address from the text, and the matching above did the rest.
 
+![Three of the drawn POD photos: a clear one, one with the docket number covered, and one blurred past reading. A program drew them, and no real POD was used.](figure:pod-samples)
+
 It read the docket number on {{poc_ocr_clear_read_of}} clear photos, and {{poc_ocr_covered_matched_of}} with a covered
 number matched the right job on name and address. The drawn photos print the name and address clearly. On the sample
 day above they were smudged, which is why {{poc_pods_to_person}} of those PODs went to a person there. The
@@ -676,7 +679,7 @@ Table: Risks and how each is controlled
 
 | Risk | What could go wrong | Control | Owner |
 | --- | --- | --- | --- |
-| Personal information sent overseas | Booking emails and PODs carry names, addresses and signatures. Under APP 8.1 the company must take reasonable steps to ensure an overseas recipient does not breach the Australian Privacy Principles, and under section 16C the recipient's acts can be treated as its own [[privacy]]. Two disclosures arise: staff in India read the records, and model inference runs outside Australia [[residency]] | Data is stored in Australia East. The company's agreement with its back office already has to cover APP 8.1, and the build team works under the same terms. Before any sample data is shared, the company decides for each kind of data between the hosted API under contract terms and the self-hosted model (section 6). Text sent to a model leaves out the fields it does not need. Nothing can be removed from a POD image, so for PODs the choice is all or nothing | Privacy officer |
+| Personal information sent overseas | Booking emails and PODs carry names, addresses and signatures. Under APP 8.1 the company must take reasonable steps to ensure an overseas recipient does not breach the Australian Privacy Principles, and under section 16C the recipient's acts can be treated as its own [[privacy]]. Staff in India read the records, model inference runs outside Australia [[residency]], and addresses go to the geocoding fallback and run sheets to the SMS gateway | Data is stored in Australia East. The company's agreement with its back office already has to cover APP 8.1, and the build team works under the same terms. Before any sample data is shared, the company decides for each kind of data between the hosted API under contract terms and the self-hosted model (section 6). Text sent to a model leaves out the fields it does not need. Nothing can be removed from a POD image, so for PODs the choice is all or nothing | Privacy officer |
 | Decisions about people made by a program | From 10 December 2026, APP 1.7 to 1.9 require the privacy policy to name the kinds of personal information used, and the kinds of decisions made, when a computer program makes a decision, or does something substantially and directly related to making it, that could reasonably be expected to significantly affect a person's rights or interests [[privacy]]. Attendance flags (D2), shift analysis (D3), expiry blocks (K3) and constraint checks (T2) act on drivers. Section 7B(3) exempts an employer's acts on its own employees' records, which may cover employed drivers, but owner-drivers and subcontractors are not employees | The privacy policy is updated before Phase 2 goes live to list these decisions and the information they use, and Phase 0 settles with the privacy officer which drivers it covers. A D2 flag changes nothing until a supervisor resolves it. Legal blocks (K3, T2) apply at once, and the supervisor is told | Privacy officer |
 | Security and retention of the data | APP 11.1 requires reasonable steps to protect personal information from misuse, interference and loss, and from unauthorised access, modification or disclosure. APP 11.2 requires reasonable steps to destroy or de-identify it once it is no longer needed for any permitted purpose [[privacy]] | The company's own sign-in, service accounts with the least access they need, secrets in a key vault, a log of every read and decision, and a retention period for each kind of raw item, enforced by a storage rule | IT manager |
 | Chain of responsibility | Under the Heavy Vehicle National Law a person who schedules the transport of goods by a heavy vehicle, or the work and rest times of its driver, is a scheduler and a party in the chain of responsibility (section 5). Each party must ensure, so far as is reasonably practicable, the safety of its transport activities (section 26C) [[hvnl]]. An allocation tool that ignored driver hours could encourage a breach | The constraint checks (T2) test every suggested plan before it is shown. A plan that breaks a legal limit is refused, and the refusal cannot be overridden. A commercial warning, such as a missed delivery window, can be overridden with a logged reason. The allocator accepts each plan | Operations manager |
@@ -710,7 +713,9 @@ Table: Why each area scores as it does
 ## Appendix B. Assumptions {.appendix}
 
 Every figure in @t-assumptions is an assumption, and Phase 0 measures the volumes first. The minutes for each work item
-and the share of them released are assumptions too, and they are listed in Appendix D.
+and the share of them released are assumptions too, and they are listed in Appendix D. Three more sit in the text:
+2 minutes to confirm a booking the system filled in (section 8), one GPS position every 30 seconds over a 10-hour
+run (Table 8), and a development environment and a night dispatcher that the company already has (section 8).
 
 Table: Assumed inputs to the cost model
 {: #t-assumptions}
@@ -748,7 +753,7 @@ Table: Repositories, licences and what each does here
 
 {{table:repos}}
 
-## Appendix F. Agent pilot: tools, skills and limits {.appendix .page}
+## Appendix F. Agent pilot: tools, skills and limits {.appendix}
 
 The agent reaches the company's systems through Model Context Protocol (MCP) servers [[mcp]]. An MCP server publishes a
 set of named tools, and the harness decides which of them the agent may call. Only the pilot uses these servers. They
