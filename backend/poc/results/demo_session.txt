@@ -1,0 +1,6 @@
+$ cat email.json
+{"sender": "orders@bigskybakeries.example", "received": "2026-12-11", "body": "Please send 6 pallets ambient from Wetherill Park to Blacktown on Monday. PO 4410"}
+$ curl -s -X POST http://127.0.0.1:8000/bookings/read -H "content-type: application/json" -d @email.json
+{"booking":{"customer":"Big Sky Bakeries","pickup_suburb":"Wetherill Park","delivery_suburb":"Blacktown","delivery_date":"2026-12-14","pallets":6,"temperature_class":"ambient","reference":"4410"},"settled_by":"small model","failed_checks":[],"usage":[{"model":"qwen3:4b","tokens_in":244,"tokens_out":79,"seconds":12.329591162}]}
+$ curl -s -X POST http://127.0.0.1:8000/bookings/read -H "content-type: application/json" -d @email.json
+{"booking":null,"settled_by":"duplicate","failed_checks":[],"usage":[]}
