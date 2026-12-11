@@ -213,10 +213,12 @@ def read_me(wb: Workbook) -> None:
     )
     lines = [
         "What it does: hours released by each automation, build cost, running cost and payback.",
-        "How to use it: change the blue cells on Inputs. Every other number is a formula.",
+        "How to use it: change the blue cells. Volumes, rates and prices are on Inputs, minutes",
+        "and shares on Hours, scores on Matrix, what-ifs on Scenarios. The rest are formulas.",
         "Start with the yellow cells: the client's own volumes and SLIC's own people costs.",
         "Colours: blue text is an input, black text is a formula, green text reads another sheet.",
         "Money: A$ is the main currency. Rupees use the rate on Inputs (ECB, 10 Dec 2026).",
+        "A$ amounts group their digits the way the computer that opens the file is set up.",
         "Sources: every input names its source. Inputs marked Assumption are estimates.",
         "Phase 0, the first two weeks of the project, replaces them with measured figures.",
         "Hours: each work item shows what its minutes cover and whether Phase 0 must confirm it.",
@@ -364,7 +366,7 @@ def hours(wb: Workbook) -> None:
     _title(
         ws,
         "Hours released",
-        "Share of time removed is net of the time people still spend reviewing.",
+        "Share removed is net of review time. Minutes and shares are assumptions until Phase 0.",
     )
     _style_header(ws, 4, HOURS_COLUMNS)
     units = {item.key: item.unit for item in model.INPUTS}
@@ -688,7 +690,7 @@ def cash_flow(wb: Workbook) -> None:
 
 
 SCENARIO_COLUMNS: Final = [
-    Column("What-if", 52),
+    Column("What-if", 80),
     Column("Volumes ×", 13),
     Column("Time saved ×", 13),
     Column("Value of an hour ×", 13),
@@ -704,7 +706,7 @@ SCENARIO_COLUMNS: Final = [
     Column("Net after 24 months", 15),
 ]
 WORKED_COLUMNS: Final = [
-    Column("What-if", 52),
+    Column("What-if", 80),
     Column("Benefit ×", 13),
     Column("Build months", 13),
     Column("Phase 1 value a month", 13),
@@ -813,7 +815,7 @@ def upside(wb: Workbook) -> None:
     _title(
         ws,
         "Upside, not counted in the payback",
-        "Every input here is an assumption until Phase 0 "
+        "Its inputs are on the Inputs sheet, and each is an assumption until Phase 0 "
         "measures it from three months of runs and invoices.",
     )
     columns = [Column("Line", 40), Column("A$ per month", 16), Column("Worked out as", 96)]
@@ -844,6 +846,8 @@ def upside(wb: Workbook) -> None:
 
 def write(path: Path) -> None:
     wb = Workbook()
+    wb.properties.creator = "Shailesh Upadhyay"
+    wb.properties.title = "Logistics operations automation: cost model"
     for sheet in (
         read_me,
         inputs,

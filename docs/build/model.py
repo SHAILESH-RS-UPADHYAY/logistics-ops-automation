@@ -739,7 +739,7 @@ def payback_month(months: list[Month]) -> int | None:
 
 
 ONE_INPUT: Final = "One input moves"
-SEVERAL: Final = "Two inputs move, or the timing moves"
+SEVERAL: Final = "More than one input moves, or the timing moves"
 OTHER_PLAN: Final = "A different plan or valuation"
 
 
@@ -960,7 +960,11 @@ def figures(v: dict[str, float]) -> dict[str, str]:
     by_phase = build_by_phase(v)
     phase_value = {p: phase_value_month(p, v, WORK, offshore_hour_aud(v)) for p in (1, 2, 3)}
     unconfirmed = [w for w in WORK if w.to_confirm]
-    routed = usd["small model"] + usd["large model, fallback"]
+    documents = model_calls_month(v)["documents"] * call_usd(
+        v["document_in"], v["document_out"], v["small_in"], v["small_out"]
+    )
+    # Messages and PODs only, to compare with sending those same items to the large model.
+    routed = usd["small model"] - documents + usd["large model, fallback"]
     # The Batch API halves the price of the calls that can wait: the notes and the documents.
     batch_saving = (
         usd["weekly notes"]
@@ -986,7 +990,7 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "hours_today": one_decimal(today),
         "hours_released": one_decimal(released),
         "share_released": f"{released / today:.0%}",
-        "people_released": one_decimal(released / v["shift_hours"]),
+        "people_released": f"{released / v['shift_hours']:.0f}",
         "offshore_hour": aud(offshore_hour_aud(v), 2),
         "offshore_hour_inr": inr(offshore_hour_aud(v), v),
         "onshore_hour": aud(onshore_hour_aud(v), 2),
@@ -1081,8 +1085,8 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "usd_batch_saving": f"US${batch_saving:.2f}",
         "usd_all_large": f"US${usd['large model, fallback'] / v['fallback_share']:.2f}",
         "usd_cache_saving": f"US${cached_tokens * (v['small_in'] - v['small_cache_read']):.2f}",
-        "people_first_two": one_decimal(
-            (released_by_phase[1] + released_by_phase[2]) / v["shift_hours"]
+        "people_first_two": (
+            f"{(released_by_phase[1] + released_by_phase[2]) / v['shift_hours']:.0f}"
         ),
         "value_first_two_about": aud(float(about(two_value).replace(",", ""))),
         "value_first_two_inr": inr(two_value, v),
