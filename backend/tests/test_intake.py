@@ -62,3 +62,15 @@ def test_the_same_words_from_another_sender_are_not_a_duplicate() -> None:
     first = fingerprint("leanne@harbourfresh.example", REQUEST)
 
     assert fingerprint("tom@bigskybakeries.example", REQUEST) != first
+
+
+def test_a_copy_forwarded_by_the_same_sender_has_the_same_fingerprint() -> None:
+    request = "Please book 4 pallets chilled to Eastern Creek on Friday.\nPO 77001"
+    forwarded = (
+        "---------- Forwarded message ---------\nFrom: orders@harbourfresh.com.au\n"
+        "Sent: Thursday\nTo: bookings@example.com\nSubject: Booking\n\n" + request
+    )
+
+    assert fingerprint("orders@harbourfresh.com.au", forwarded) == fingerprint(
+        "orders@harbourfresh.com.au", request
+    )

@@ -3,6 +3,7 @@ from datetime import date
 import pytest
 
 from app.bookings import (
+    REASONS,
     Customer,
     Draft,
     MasterData,
@@ -177,3 +178,34 @@ def test_a_delivery_to_the_pickup_suburb_goes_to_a_person() -> None:
 
     assert booking is None
     assert failed == ["pickup and delivery are the same suburb"]
+
+
+@pytest.mark.parametrize(
+    ("written", "meant"),
+    [
+        ("day after tomorrow", date(2026, 12, 13)),
+        ("next Friday", date(2026, 12, 18)),
+        ("Thurs", date(2026, 12, 17)),
+    ],
+)
+def test_more_ways_of_naming_a_day(written: str, meant: date) -> None:
+    assert resolve_day(written, received=FRIDAY) == meant
+
+
+@pytest.mark.parametrize("written", ["next month", "end of the month", "Monday fortnight"])
+def test_a_phrase_no_rule_resolves_goes_to_a_person(written: str) -> None:
+    assert resolve_day(written, received=FRIDAY) is None
+
+
+def test_a_stated_pickup_that_is_not_in_master_data_is_not_replaced_by_the_depot() -> None:
+    booking, failed = to_booking(draft(pickup_suburb="Nowhere Flats"), FRIDAY, MASTER)
+
+    assert booking is None
+    assert failed == [REASONS["pickup_suburb"]]
+
+
+@pytest.mark.parametrize("written", ["77001", "PO-77001", "po77001"])
+def test_an_open_booking_is_found_however_the_reference_is_written(written: str) -> None:
+    booking, _ = to_booking(draft(reference=written, delivery_day="14/12"), FRIDAY, MASTER)
+
+    assert booking is None

@@ -111,3 +111,12 @@ def test_time_below_the_floor_makes_the_record_non_compliant() -> None:
     assert record.excursions == []
     assert record.too_cold == [Excursion(at(5), at(20), -1.9)]
     assert not record.compliant
+
+
+def test_a_unit_that_stops_reporting_before_delivery_is_not_compliant() -> None:
+    record = temperature_record(
+        log(3.0, 3.1, 3.2), CHILLED_LIMIT, FIVE_MINUTES, MARGIN, delivered_at=at(60)
+    )
+
+    assert record.gaps == [Gap(start=at(10), end=at(60))]
+    assert not record.compliant

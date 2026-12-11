@@ -85,21 +85,33 @@ def _excursion(past: list[Reading], end: datetime, colder: bool) -> Excursion:
     return Excursion(start=past[0].at, end=end, worst_celsius=worst)
 
 
-def find_gaps(readings: Sequence[Reading], interval: timedelta, margin: timedelta) -> list[Gap]:
-    """Stretches where the unit stayed silent for longer than its interval plus a margin."""
-    return [
+def find_gaps(
+    readings: Sequence[Reading],
+    interval: timedelta,
+    margin: timedelta,
+    until: datetime | None = None,
+) -> list[Gap]:
+    """Stretches where the unit stayed silent for longer than its interval plus a margin.
+
+    `until` is the delivery time: a unit that stops reporting before it is a gap too.
+    """
+    gaps = [
         Gap(start=earlier.at, end=later.at)
         for earlier, later in pairwise(readings)
         if later.at - earlier.at > interval + margin
     ]
+    if until is not None and readings and until - readings[-1].at > interval + margin:
+        gaps.append(Gap(start=readings[-1].at, end=until))
+    return gaps
 
 
-def temperature_record(
+def temperature_record(  # noqa: PLR0913 - each is a fact about the load, from the TMS
     readings: Sequence[Reading],
     limit: float,
     interval: timedelta,
     margin: timedelta,
     floor: float | None = None,
+    delivered_at: datetime | None = None,
 ) -> TemperatureRecord:
     """What the customer gets with the POD: receipt, transit and delivery temperatures.
 
@@ -107,6 +119,7 @@ def temperature_record(
     """
     if not readings:
         raise ValueError("a load with no readings has no temperature record")
+    readings = sorted(readings, key=lambda r: r.at)
     temperatures = [r.celsius for r in readings]
     return TemperatureRecord(
         at_receipt=temperatures[0],
@@ -115,5 +128,5 @@ def temperature_record(
         coldest=min(temperatures),
         excursions=find_excursions(readings, limit),
         too_cold=[] if floor is None else find_excursions(readings, floor, colder=True),
-        gaps=find_gaps(readings, interval, margin),
+        gaps=find_gaps(readings, interval, margin, until=delivered_at),
     )

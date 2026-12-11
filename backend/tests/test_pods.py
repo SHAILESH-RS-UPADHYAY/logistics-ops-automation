@@ -91,3 +91,14 @@ def test_ocr_lines_with_no_docket_number_still_give_the_name_and_address() -> No
 
 def test_ocr_lines_with_nothing_readable_give_an_empty_pod() -> None:
     assert pod_from_ocr(["Deliver to:"]) == Pod(None, "", "")
+
+
+def test_a_pod_with_no_address_read_goes_to_a_person() -> None:
+    assert match_pod(Pod(None, "Big Sky Bakeries", ""), DELIVERIES) is None
+
+
+def test_two_drops_that_fit_a_pod_equally_go_to_a_person() -> None:
+    twin = delivery("J-5105", 104775, "Big Sky Bakeries", "3 Station St, Blacktown NSW", 4)
+    pod = Pod(None, "Big Sky Bakeries", "3 Station St Blacktown NSW")
+
+    assert match_pod(pod, [*DELIVERIES, twin]) is None

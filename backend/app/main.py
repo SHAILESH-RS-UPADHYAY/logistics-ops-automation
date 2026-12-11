@@ -8,6 +8,7 @@ import logging
 import os
 from datetime import date
 from functools import partial
+from threading import Lock
 from typing import Annotated, Literal
 
 import httpx2 as httpx
@@ -61,12 +62,18 @@ def read(
     # Repeats are kept in memory and lost on restart. The full build keeps them in the database.
     seen: set[str] = request.app.state.seen
     key = fingerprint(email.sender, email.body)
-    if key in seen:
-        return Reading(booking=None, settled_by="duplicate", failed_checks=[], usage=[])
-    seen.add(key)
+    # Requests run on a thread pool, so the check and the add must happen together.
+    with request.app.state.seen_lock:
+        if key in seen:
+            return Reading(booking=None, settled_by="duplicate", failed_checks=[], usage=[])
+        seen.add(key)
     try:
         outcome = read_booking(email.sender, email.body, email.received, MASTER, small)
-    except httpx.HTTPError:
+    except Exception as error:
+        # An email that was never read must not be answered "duplicate" when it is sent again.
+        if not isinstance(error, httpx.HTTPError):
+            seen.discard(key)
+            raise
         # The model server is down or slow. The email waits for a person and the service answers.
         logger.exception("The model server did not answer for an email from %s", email.sender)
         return Reading(
@@ -87,6 +94,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title="Logistics Ops Automation")
     app.state.ollama = httpx.Client(base_url=OLLAMA_URL, timeout=120)
     app.state.seen = set()
+    app.state.seen_lock = Lock()
     app.include_router(router)
     return app
 

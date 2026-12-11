@@ -78,6 +78,9 @@ class Outcome:
 Reader = Callable[[str, str], tuple[Draft | None, Usage]]
 
 
+_NOT_NEW = re.compile(r"\b(cancel\w*|amend\w*|change\w*|instead of|update\w*)\b", re.IGNORECASE)
+
+
 def parse_order_form(text: str) -> Draft | None:
     """Reads the "Field: value" order form some customers send. None for any other email."""
     found = {}
@@ -85,6 +88,9 @@ def parse_order_form(text: str) -> Draft | None:
         line = re.search(rf"^{label} *: *(.+)$", text, re.IGNORECASE | re.MULTILINE)
         found[name] = line[1].strip() if line else None
     if not (found["customer"] and found["delivery_suburb"] and found["pallets"]):
+        return None
+    # The form has no field for the kind, so a cancellation or change in it goes to the model.
+    if _NOT_NEW.search(text):
         return None
     if found["temperature_class"]:
         found["temperature_class"] = found["temperature_class"].casefold()

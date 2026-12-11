@@ -18,11 +18,18 @@ NAME_THRESHOLD = 85.0
 BOOKING_HORIZON = timedelta(days=90)
 DAYS_IN_WEEK = 7
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+# Longest first, so "day after tomorrow" is not read as "tomorrow".
+RELATIVE_DAYS = {"day after tomorrow": 2, "tomorrow": 1, "today": 0}
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 
 _NUMERIC_DAY = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{4}))?\b")
 _NAMED_MONTH = re.compile(r"\b(\d{1,2})(?:st|[nr]d|th)?(?: of)? ([a-z]{3})[a-z]*\b")
-_WEEKDAY = re.compile(rf"\b({'|'.join(WEEKDAYS)})[a-z]*\b")
+# The day name in full or cut short, so "month" or "sunny" is never read as a day.
+_WEEKDAY = re.compile(
+    r"\b(next )?(mon|tue|wed|thu|fri|sat|sun)(?:day|s|sday|e|es|nesday|ur|urs|rs|rsday|urday)?\b"
+)
+# Phrasings no rule here resolves safely, so they go to a person.
+_UNCLEAR = re.compile(r"fortnight|month|week|after next|end of")
 _STATE = re.compile(r"[\s,]+(nsw|vic|qld|sa|wa|tas|nt|act)$", re.IGNORECASE)
 
 
@@ -86,10 +93,11 @@ def resolve_day(text: str, received: date) -> date | None:
     Returns None for anything else, such as "same as last week".
     """
     words = text.casefold()
-    if "today" in words:
-        return received
-    if "tomorrow" in words:
-        return received + timedelta(days=1)
+    if _UNCLEAR.search(words):
+        return None
+    for phrase, days in RELATIVE_DAYS.items():
+        if phrase in words:
+            return received + timedelta(days=days)
     numeric = _NUMERIC_DAY.search(words)
     if numeric:
         year = int(numeric[3]) if numeric[3] else None
@@ -99,7 +107,10 @@ def resolve_day(text: str, received: date) -> date | None:
         return _on_or_after(received, int(named[1]), MONTHS.index(named[2]) + 1, None)
     weekday = _WEEKDAY.search(words)
     if weekday:
-        ahead = (WEEKDAYS.index(weekday[1]) - received.weekday()) % DAYS_IN_WEEK
+        ahead = (WEEKDAYS.index(weekday[2]) - received.weekday()) % DAYS_IN_WEEK
+        # "Next Friday" written on a Friday means the Friday a week on.
+        if weekday[1] and ahead == 0:
+            ahead = DAYS_IN_WEEK
         return received + timedelta(days=ahead)
     return None
 
@@ -140,9 +151,15 @@ def to_booking(
     # A model that finds no pickup in the email sometimes repeats the delivery suburb.
     if booking.pickup_suburb == booking.delivery_suburb:
         return None, ["pickup and delivery are the same suburb"]
-    if (booking.customer, booking.reference or "", booking.delivery_date) in master.open_bookings:
+    open_bookings = {(c, order_number(r), d) for c, r, d in master.open_bookings}
+    if (booking.customer, order_number(booking.reference), booking.delivery_date) in open_bookings:
         return None, ["an open booking has the same customer, reference and date"]
     return booking, []
+
+
+def order_number(reference: str | None) -> str:
+    """ "PO 77001", "77001" and "po-77001" are the same order number."""
+    return re.sub(r"[^A-Z0-9]", "", (reference or "").upper()).removeprefix("PO")
 
 
 def resolve_fields(draft: Draft, received: date, master: MasterData) -> dict[str, object]:
@@ -152,8 +169,10 @@ def resolve_fields(draft: Draft, received: date, master: MasterData) -> dict[str
     day = resolve_day(draft.delivery_day or "", received)
     return {
         "customer": customer,
+        # The depot fills in only a pickup the email leaves out; a stated one must be known.
         "pickup_suburb": _suburb(draft.pickup_suburb, master)
-        or (account.depot_suburb if account else None),
+        if draft.pickup_suburb
+        else (account.depot_suburb if account else None),
         "delivery_suburb": _suburb(draft.delivery_suburb, master),
         "delivery_date": day if day and received <= day <= received + BOOKING_HORIZON else None,
         "pallets": draft.pallets

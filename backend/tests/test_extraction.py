@@ -236,3 +236,7 @@ def test_an_email_that_says_a_detail_is_to_be_confirmed_never_reaches_a_model() 
     assert seen == []
     assert outcome.settled_by is Tier.PERSON
     assert outcome.failed_checks == ["the email says a detail is still to be confirmed"]
+
+
+def test_a_cancellation_in_the_order_form_layout_goes_to_the_model() -> None:
+    assert parse_order_form("Please cancel this order.\n" + ORDER_FORM) is None
