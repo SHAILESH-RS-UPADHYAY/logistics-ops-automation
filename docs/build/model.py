@@ -992,6 +992,8 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "share_released": f"{released / today:.0%}",
         "people_released": f"{released / v['shift_hours']:.0f}",
         "offshore_hour": aud(offshore_hour_aud(v), 2),
+        "cost_today_month": aud(today * v["working_days"] * offshore_hour_aud(v)),
+        "cost_today_month_inr": inr(today * v["working_days"] * offshore_hour_aud(v), v),
         "offshore_hour_inr": inr(offshore_hour_aud(v), v),
         "onshore_hour": aud(onshore_hour_aud(v), 2),
         "value_month": aud(value),
