@@ -2,6 +2,8 @@ from datetime import date
 from functools import partial
 from types import SimpleNamespace
 
+import httpx2 as httpx
+import pytest
 from fastapi.testclient import TestClient
 
 from app.bookings import Draft, Kind, TemperatureClass
@@ -72,3 +74,24 @@ def test_the_real_reader_calls_ollama_with_the_configured_model() -> None:
 
     assert isinstance(reader, partial)
     assert reader.args[1] == "qwen3:4b"
+
+
+def silent_reader(_sender: str, _text: str) -> tuple[Draft | None, Usage]:
+    raise httpx.ConnectError("connection refused")
+
+
+def test_an_email_waits_for_a_person_when_the_model_server_is_down(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    app = create_app()
+    app.dependency_overrides[small_reader] = lambda: silent_reader
+
+    response = TestClient(app).post("/bookings/read", json=EMAIL)
+
+    assert response.json() == {
+        "booking": None,
+        "settled_by": "person",
+        "failed_checks": ["the model server did not answer"],
+        "usage": [],
+    }
+    assert "did not answer" in caplog.text

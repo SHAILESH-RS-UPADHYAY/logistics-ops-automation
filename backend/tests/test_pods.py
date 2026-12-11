@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from app.pods import Delivery, Pod, docket_gaps, match_pod, missing_pods
+from app.pods import Delivery, Pod, docket_gaps, match_pod, missing_pods, pod_from_ocr
 
 NOW = datetime(2026, 12, 11, 16, 0, tzinfo=UTC)
 
@@ -65,3 +65,29 @@ def test_a_docket_number_that_is_on_no_delivery_falls_back_to_the_address() -> N
     pod = Pod(999999, "Big Sky Bakeries", "3 Station Street Blacktown NSW")
 
     assert match_pod(pod, DELIVERIES) == DELIVERIES[1]
+
+
+def test_ocr_lines_give_the_docket_number_with_misread_digits_fixed() -> None:
+    lines = [
+        "PROOF OF DELIVERY",
+        "No.1O4S72",
+        "Consignee: Big Sky Bakeries",
+        "Deliver to:",
+        "3 Station St",
+    ]
+
+    assert pod_from_ocr(lines) == Pod(104572, "Big Sky Bakeries", "3 Station St")
+
+
+def test_ocr_lines_with_no_docket_number_still_give_the_name_and_address() -> None:
+    lines = [
+        "PROOF OF DELIVERY",
+        "Consignee Kestrel Pharma",
+        "Deliver to: 88 Lytton Rd, Hemmant QLD",
+    ]
+
+    assert pod_from_ocr(lines) == Pod(None, "Kestrel Pharma", "88 Lytton Rd, Hemmant QLD")
+
+
+def test_ocr_lines_with_nothing_readable_give_an_empty_pod() -> None:
+    assert pod_from_ocr(["Deliver to:"]) == Pod(None, "", "")

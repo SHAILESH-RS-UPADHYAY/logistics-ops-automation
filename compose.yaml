@@ -1,5 +1,6 @@
-# The booking service and the open model it calls. `docker compose up -d`, then pull the model
-# once: `docker compose exec ollama ollama pull qwen3:4b`.
+# The booking service and the open model it calls, on the CPU: `docker compose up -d`, then pull
+# the model once: `docker compose exec ollama ollama pull qwen3:4b`. On a machine with an NVIDIA GPU,
+# add the override: `docker compose -f compose.yaml -f compose.gpu.yaml up -d`.
 services:
   ollama:
     image: ollama/ollama:0.40.21
@@ -10,7 +11,6 @@ services:
       OLLAMA_NO_CLOUD: "1"
     volumes:
       - ollama:/root/.ollama
-    gpus: all
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 10s

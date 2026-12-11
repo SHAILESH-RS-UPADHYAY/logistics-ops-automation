@@ -1,0 +1,5 @@
+# Puts the model on the NVIDIA GPU. Use it on top of compose.yaml:
+# docker compose -f compose.yaml -f compose.gpu.yaml up -d
+services:
+  ollama:
+    gpus: all

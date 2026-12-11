@@ -4,6 +4,7 @@ POST /bookings/read takes one booking email and returns the booking, or the chec
 so a person can pick it up. The model is served by Ollama at OLLAMA_URL.
 """
 
+import logging
 import os
 from datetime import date
 from functools import partial
@@ -24,6 +25,7 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("BOOKING_MODEL", "qwen3:4b")
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 class Health(BaseModel):
@@ -62,7 +64,17 @@ def read(
     if key in seen:
         return Reading(booking=None, settled_by="duplicate", failed_checks=[], usage=[])
     seen.add(key)
-    outcome = read_booking(email.sender, email.body, email.received, MASTER, small)
+    try:
+        outcome = read_booking(email.sender, email.body, email.received, MASTER, small)
+    except httpx.HTTPError:
+        # The model server is down or slow. The email waits for a person and the service answers.
+        logger.exception("The model server did not answer for an email from %s", email.sender)
+        return Reading(
+            booking=None,
+            settled_by="person",
+            failed_checks=["the model server did not answer"],
+            usage=[],
+        )
     return Reading(
         booking=outcome.booking,
         settled_by=outcome.settled_by,
