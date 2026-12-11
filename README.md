@@ -6,13 +6,14 @@ four of its checks on test data. It was written for a take-home task. The report
 
 <img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
 
-<img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median in the Docker service on a laptop GPU, 190 of 190 planted faults found, and all 1,103 clear POD photos read.">
+<img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median in the Docker service on a laptop GPU, 69 of 69 planted faults found, and all 1,103 clear POD photos read.">
 
 ## What happens to one booking
 
 1. The email body is cut where a quoted reply, a signature or a legal footer starts.
-2. The sender and the cleaned text are hashed. An email seen before is skipped, so a resend or a forwarded copy does
-   not become a second booking.
+2. The sender and the cleaned text are hashed. An email seen before is skipped, so a resend, or a copy the same sender
+   forwards, does not become a second booking. A copy forwarded by a colleague has another sender. The PoC books it
+   again; the full build catches it by checking each new booking against the open ones in the TMS.
 3. An email that says a detail is still to be confirmed goes to a person before any model is called.
 4. A parser reads the "Field: value" order form that some customers send.
 5. Any other email goes to a small model, which copies what the email says into a fixed JSON schema. A larger model
@@ -67,25 +68,26 @@ with the GPU added (`poc/results/deployed_cpu.json` and `deployed.json`).
 Both runs answered the repeat as a duplicate. In the GPU run Ollama held 82% of the model on the GPU and the rest on
 the CPU (`deployed_ollama_ps.txt`).
 
-Rules over one sample day (60 refrigerated loads, 150 runs, 1,221 deliveries, 5,892 reefer readings): 190 faults were
-planted and all 190 were found. The 246 door openings and defrosts in the day raised no alert. The three rule sets
-took 10 milliseconds together.
+Rules over one sample day (60 refrigerated loads, 150 runs, 1,221 deliveries, 5,892 reefer readings): 69 faults were
+planted on purpose and all 69 were found. The 246 door openings and defrosts in the day raised no alert, though each
+was planted as a single five-minute reading, so none could reach the ten-minute allowance. The three rule sets
+took 16 milliseconds together.
 
 | Check | Planted | Found |
 | --- | ---: | ---: |
 | Loads above their limit for 10 minutes or more | 8 | 8 |
 | Chilled loads below 0 °C for 10 minutes or more | 2 | 2 |
 | Loads with a gap in their readings | 4 | 4 |
-| Deliveries over 4 hours old with no POD matched | 62 | 62 |
+| PODs held back, chased after 4 hours | 18 | 18 |
 | Docket numbers skipped in a driver's book | 6 | 6 |
-| Delivered jobs with no POD | 77 | 77 |
 | Jobs with a POD and no invoice line | 9 | 9 |
 | Lines that differ from the rate card | 19 | 19 |
 | Lines for a job not on any run | 3 | 3 |
 
 Of 1,188 PODs, 1,103 matched their job by docket number. Of the 55 with no readable docket number and a smudged
 name, 41 were matched by name and address and 14 went to a person. The other 30 were unreadable and also went to a person. None was matched
-to the wrong job.
+to the wrong job. The 44 sent to a person were also chased as overdue, and the 77 jobs with no matched POD were held
+back from invoicing. Nobody planted those, so the table leaves them out.
 
 The POD reading was tested on photos as well (`poc/pod_ocr_eval.py`). A program drew one for each of the 1,188 PODs: a
 printed docket form with the receiver's name in a typeface and a scribbled signature, then tilt, uneven light, blur
@@ -170,7 +172,7 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 | Decision | Why | Turned down |
 | --- | --- | --- |
 | The cold-chain, POD and invoice checks are plain functions | They are arithmetic and comparisons, and each has a test | A model call for each check, which would spend tokens on every one of 5,892 readings and could not be tested row by row |
-| The model copies what the email says, and code works out the date | "Next Tuesday" is resolved against the day the email arrived, in a function with tests | Asking the model for the date itself |
+| The model copies what the email says, and code works out the date | "Next Friday" is resolved against the day the email arrived, in a function with tests | Asking the model for the date itself |
 | The faults in the first run were fixed with checks in code | A check in code applies to every model | Rewording the prompt, which would have to be tested again on each model |
 | A parser reads the order form before any model | The form has fixed labels, so no tokens are spent. Two of the 26 emails were settled this way | Sending every email to the model |
 | The open model is Qwen3 | Its licence is Apache-2.0 | Qwen2.5-3B, whose licence is non-commercial |

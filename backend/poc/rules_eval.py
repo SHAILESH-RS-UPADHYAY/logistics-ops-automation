@@ -89,11 +89,10 @@ def pods(day: Day) -> tuple[list[dict[str, Any]], set[str]]:
             "matched_to_the_wrong_job": sorted(wrong),
             "unreadable_and_sent_to_a_person": len(to_a_person & day.pods_unreadable),
         },
-        compare(
-            "Deliveries over 4 hours old with no POD matched",
-            day.pods_overdue | to_a_person,
-            overdue,
-        ),
+        # Only the PODs held back on purpose are planted faults. A POD the matcher sent to a
+        # person is chased as overdue too, and is counted on its own so the total stays honest.
+        compare("PODs held back, chased after 4 hours", day.pods_overdue, overdue - to_a_person)
+        | {"also_chased_because_sent_to_a_person": len(overdue & to_a_person - day.pods_overdue)},
         compare("Docket numbers skipped in a driver's book", day.skipped_dockets, gaps),
     ]
     return results, matched
@@ -110,7 +109,12 @@ def invoices(day: Day, with_pod: set[str]) -> list[dict[str, Any]]:
     )
     no_pod = {job.id for job in day.jobs} - with_pod
     return [
-        compare("Delivered jobs with no POD", no_pod, found[Problem.NO_POD]),
+        # Not a planted fault: every job without a matched POD is held back, by construction.
+        {
+            "check": "Delivered jobs held back from invoicing with no POD matched",
+            "held_back": len(found[Problem.NO_POD]),
+            "same_as_jobs_with_no_pod_matched": found[Problem.NO_POD] == no_pod,
+        },
         compare(
             "Jobs with a POD and no invoice line", day.not_invoiced, found[Problem.NOT_INVOICED]
         ),
