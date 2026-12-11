@@ -37,27 +37,28 @@ WORK_DIR: Final = Path(tempfile.gettempdir()) / "slic-report"
 # Each row: the repository, its licence, stars and last push as the GitHub API reported them on
 # 11 Dec 2026, and its job in this design.
 REPOS: Final = (
-    ("ollama/ollama", "MIT", 189_855, "10 Dec 2026", "Serves the self-hosted model"),
-    ("fastapi/fastapi", "MIT", 105_334, "10 Dec 2026", "Operations screen and its API"),
-    ("PaddlePaddle/PaddleOCR", "Apache-2.0", 94_155, "3 Dec 2026", "OCR for scanned licences"),
-    ("apache/superset", "Apache-2.0", 75_877, "10 Dec 2026", "Reporting, if AGPL is ruled out"),
-    ("docling-project/docling", "MIT", 71_803, "10 Dec 2026", "PDFs and spreadsheets to text"),
-    ("BerriAI/litellm", "MIT, except enterprise folder", 64_909, "10 Dec 2026", "Model gateway"),
+    ("ollama/ollama", "MIT", 189_861, "10 Dec 2026", "Serves the self-hosted model"),
+    ("fastapi/fastapi", "MIT", 105_335, "10 Dec 2026", "Operations screen and its API"),
+    ("PaddlePaddle/PaddleOCR", "Apache-2.0", 94_160, "3 Dec 2026", "The OCR models RapidOCR runs"),
+    ("apache/superset", "Apache-2.0", 75_876, "10 Dec 2026", "Reporting, if AGPL is ruled out"),
+    ("docling-project/docling", "MIT", 71_808, "10 Dec 2026", "PDFs and spreadsheets to text"),
+    ("BerriAI/litellm", "MIT, except enterprise folder", 64_918, "10 Dec 2026", "Model gateway"),
     ("metabase/metabase", "AGPL-3.0, except enterprise", 50_874, "10 Dec 2026", "Reporting"),
-    ("microsoft/playwright-mcp", "Apache-2.0", 40_882, "10 Dec 2026", "Left out of the pilot"),
-    ("langfuse/langfuse", "MIT, except ee folders", 38_472, "10 Dec 2026", "Model traces"),
-    ("pydantic/pydantic", "MIT", 29_937, "10 Dec 2026", "Schemas for model answers"),
-    ("PrefectHQ/fastmcp", "Apache-2.0", 28_937, "10 Dec 2026", "MCP servers for the agent"),
-    ("encode/httpx", "BSD-3-Clause", 16_077, "26 Nov 2026", "API calls in the adapters"),
-    ("google/or-tools", "Apache-2.0", 14_534, "10 Dec 2026", "Allocation solver"),
+    ("microsoft/playwright-mcp", "Apache-2.0", 40_886, "10 Dec 2026", "Left out of the pilot"),
+    ("langfuse/langfuse", "MIT, except ee folders", 38_475, "10 Dec 2026", "Model traces"),
+    ("pydantic/pydantic", "MIT", 29_942, "10 Dec 2026", "Schemas for model answers"),
+    ("PrefectHQ/fastmcp", "Apache-2.0", 28_938, "10 Dec 2026", "MCP servers for the agent"),
+    ("google/or-tools", "Apache-2.0", 14_535, "10 Dec 2026", "Allocation solver"),
     ("jd/tenacity", "Apache-2.0", 8_847, "1 Dec 2026", "Retries with backoff"),
-    ("anthropics/claude-agent-sdk-python", "MIT", 8_768, "10 Dec 2026", "Agent harness, pilot"),
+    ("RapidAI/RapidOCR", "Apache-2.0", 8_772, "10 Dec 2026", "OCR for PODs and licences"),
+    ("anthropics/claude-agent-sdk-python", "MIT", 8_769, "10 Dec 2026", "Agent harness, pilot"),
     ("Project-OSRM/osrm-backend", "BSD-2-Clause", 8_282, "9 Dec 2026", "Road times"),
     ("osm-search/Nominatim", "GPL-3.0", 4_590, "10 Dec 2026", "Geocoding sites and addresses"),
     ("rapidfuzz/RapidFuzz", "MIT", 4_245, "10 Dec 2026", "POD-to-job matching"),
     ("postgis/postgis", "GPL-2.0", 2_277, "10 Dec 2026", "Sites and geofences"),
     ("VROOM-Project/vroom", "BSD-2-Clause", 1_943, "10 Dec 2026", "Route optimisation"),
     ("dbos-inc/dbos-transact-py", "MIT", 1_738, "10 Dec 2026", "Durable jobs in PostgreSQL"),
+    ("pydantic/httpx2", "BSD-3-Clause", 1_720, "10 Dec 2026", "API calls in the adapters"),
     ("docling-project/docling-mcp", "MIT", 812, "8 Dec 2026", "Documents as an MCP tool"),
 )
 
@@ -478,6 +479,27 @@ def poc_json(name: str) -> Any:
     return json.loads((POC / name).read_text(encoding="utf-8"))
 
 
+def words(count: int) -> str:
+    """A small count as running text writes it."""
+    return NUMBER_WORDS[count] if count < len(NUMBER_WORDS) else f"{count:,}"
+
+
+NUMBER_WORDS: Final = (
+    "none",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+)
+# Short names for the per-model counts the text quotes.
+MODEL_KEYS: Final = {"qwen3:4b": "qwen", "llama3.2": "llama", "qwen3:0.6b": "tiny"}
+
+
 def _run(results: Any, model_name: str, *, on_cpu: bool) -> Any:
     return next(r for r in results["runs"] if r["model"] == model_name and r["on_cpu"] == on_cpu)
 
@@ -543,8 +565,10 @@ def poc_rules_table() -> str:
 
 def poc_figures(v: dict[str, float]) -> dict[str, str]:
     emails = poc_json("bookings.json")
-    first = _run(poc_json("results/extraction_first_run.json"), PILOT_MODEL, on_cpu=False)
+    first_results = poc_json("results/extraction_first_run.json")
+    first = _run(first_results, PILOT_MODEL, on_cpu=False)
     after = poc_json("results/extraction.json")
+    ocr = poc_json("results/pod_ocr.json")
     gpu, cpu = (_run(after, PILOT_MODEL, on_cpu=flag) for flag in (False, True))
     rules = poc_json("results/rules.json")
     styles = poc_json("results/prompt_styles.json")["styles"]
@@ -554,6 +578,7 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
     pods = checks["PODs matched to their job"]
     hosting = model.self_hosting(v)
     server_items = SECONDS_IN_MONTH / cpu["summary"]["median_seconds"]
+    gpu_items = SECONDS_IN_MONTH / gpu["summary"]["median_seconds"]
     found = {
         "poc_emails": str(len(emails)),
         "poc_to_book": str(sum("expect" in e for e in emails)),
@@ -572,6 +597,19 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
         "poc_server_items": model.about(server_items),
         "poc_server_item_aud": f"A${hosting['cpu'] / server_items:.4f}",
         "poc_api_item_aud": f"A${hosting['api_aud'] / hosting['items']:.4f}",
+        "poc_gpu_server_items": model.about(gpu_items),
+        "poc_gpu_item_aud": f"A${hosting['gpu'] / gpu_items:.4f}",
+        "poc_emails_less_repeat": str(len(emails) - sum("duplicate_of" in e for e in emails)),
+        "poc_ocr_photos": f"{ocr['photos']:,}",
+        "poc_ocr_clear": f"{ocr['by_kind']['clear']['photos']:,}",
+        "poc_ocr_clear_read": f"{ocr['by_kind']['clear']['docket_read'].get('right', 0):,}",
+        "poc_ocr_covered": str(ocr["by_kind"]["covered"]["photos"]),
+        "poc_ocr_covered_matched": str(ocr["by_kind"]["covered"]["matched"].get("right job", 0)),
+        "poc_ocr_unreadable": str(ocr["by_kind"]["unreadable"]["photos"]),
+        "poc_ocr_to_person": str(ocr["matched"].get("to a person", 0)),
+        "poc_ocr_wrong_words": words(len(ocr["wrong"])),
+        "poc_ocr_seconds": f"{ocr['median_seconds_a_photo']:.1f}",
+        "poc_ocr_minutes": f"{ocr['total_minutes']:.0f}",
         "poc_readings": f"{day['reefer_readings']:,}",
         "poc_loads": str(day["refrigerated_loads"]),
         "poc_quiet": str(day["door_openings_and_defrosts_that_must_stay_quiet"]),
@@ -599,6 +637,41 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
         for verdict in VERDICTS:
             key = verdict.replace(",", "").replace(" ", "_")
             found[f"poc_{name}_{key}"] = str(run["summary"]["verdicts"].get(verdict, 0))
+    found |= _model_counts(first_results, after) | _deployed_figures()
+    for key in ("poc_false_alarms", "poc_pods_wrong", "poc_duplicates", "poc_clipped_wrong"):
+        found[f"{key}_words"] = words(int(found[key]))
+    return found
+
+
+def _model_counts(first_results: Any, after: Any) -> dict[str, str]:
+    """Each model's counts on the GPU in both runs, written out for the running text."""
+    found = {}
+    for name, results in (("first", first_results), ("after", after)):
+        for run in results["runs"]:
+            if run["on_cpu"]:
+                continue
+            short = f"poc_{name}_{MODEL_KEYS[run['model']]}"
+            for verdict in VERDICTS:
+                key = verdict.replace(",", "").replace(" ", "_")
+                found[f"{short}_{key}_words"] = words(run["summary"]["verdicts"].get(verdict, 0))
+            found[f"{short}_seconds"] = f"{run['summary']['median_seconds']:.1f}"
+    return found
+
+
+def _deployed_figures() -> dict[str, str]:
+    """The service in Docker, read over HTTP: once with the model on the GPU, once on the CPU."""
+    found = {}
+    for device, name in (("gpu", "deployed"), ("cpu", "deployed_cpu")):
+        summary = poc_json(f"results/{name}.json")["summary"]
+        found[f"poc_deployed_{device}_booked"] = str(summary["verdicts"].get("booked right", 0))
+        found[f"poc_deployed_{device}_held"] = str(
+            summary["verdicts"].get("held, as it should be", 0)
+        )
+        found[f"poc_deployed_{device}_seconds"] = (
+            f"{summary['median_seconds_with_a_model_call']:.1f}"
+        )
+        found[f"poc_deployed_{device}_ms"] = f"{summary['median_milliseconds_without']:.1f}"
+        found[f"poc_deployed_{device}_cold"] = f"{summary['first_request_seconds_after_start']:.0f}"
     return found
 
 
@@ -780,7 +853,7 @@ def cover(meta: dict[str, str]) -> str:
         f"<dt>Prepared by</dt><dd>{esc(meta['prepared_by'])}</dd>"
         f"<dt>Date</dt><dd>{esc(meta['date'])}</dd>"
         '<p class="note">Volumes, times and rates marked as assumptions are listed in Appendix B. '
-        "The Phase 0 time study and the proof of concept replace them with measured numbers.</p>"
+        "The Phase 0 time study replaces them with measured numbers.</p>"
         "</dl></div>"
     )
 

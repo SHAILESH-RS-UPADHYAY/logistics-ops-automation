@@ -625,16 +625,22 @@ def _live_share(month: str, live: str) -> str:
     return f"IF({month}<{live},0,IF({month}={live},first_month_share,1))"
 
 
+def _build_share(month: str, months: str) -> str:
+    """Excel for how much of a month the build team works; the last build month can be a part."""
+    return f"MAX(0,MIN(1,{months}-({month}-1)))"
+
+
 def _flow_row(r: int, first: bool) -> list[tuple[str, str]]:
     m = f"$A{r}"
+    share = _build_share(m, "build_months")
     return [
         ("A", "1" if first else f"=A{r - 1}+1"),
-        ("B", f"=IF({m}<=build_months,build_team_month,0)"),
-        ("C", f"=IF({m}<=build_months,build_expert_month,0)"),
+        ("B", f"=build_team_month*{share}"),
+        ("C", f"=build_expert_month*{share}"),
         ("D", f"=IF({m}>=infra_from,infra_month,0)"),
         ("E", f"=IF({m}>=live_phase1,model_var_aud,0)"),
         ("F", f"=IF({m}>=live_phase1,model_fixed_aud,0)"),
-        ("G", f"=IF({m}>build_months,support_month,0)"),
+        ("G", f"=support_month*(1-{share})"),
         ("H", f"=SUM(B{r}:G{r})"),
         *[
             (col, f"={_live_share(m, f'(live_phase{p}+benefit_lag)')}*phase{p}_value")
@@ -700,7 +706,7 @@ SCENARIO_COLUMNS: Final = [
 WORKED_COLUMNS: Final = [
     Column("What-if", 52),
     Column("Benefit ×", 13),
-    Column("Build ends in month", 13),
+    Column("Build months", 13),
     Column("Phase 1 value a month", 13),
     Column("Phase 2 value a month", 13),
     Column("Phase 3 value a month", 13),
@@ -747,7 +753,12 @@ def scenarios(wb: Workbook) -> None:
             _put(ws, f"{col}{r}", value, fmt, colour=INPUT_BLUE)
         _put(ws, f"A{w}", f"=A{r}")
         _put(ws, f"B{w}", f"=B{r}*C{r}*IF(G{r}=1,onshore_hour/offshore_hour,D{r})", "0.00")
-        _put(ws, f"C{w}", f"=IF(J{r}<3,live_phase2+H{r}-1,build_months+H{r})", FLAG)
+        _put(
+            ws,
+            f"C{w}",
+            f"=IF(J{r}<3,build_months*build_weeks_two_phases/build_weeks,build_months)+H{r}",
+            "0.00",
+        )
         for col, p in (("D", 1), ("E", 2), ("F", 3)):
             worth = f"B{w}*IF(L{r}=1,phase{p}_confirmed,phase{p}_value)"
             _put(ws, f"{col}{w}", f"=IF(J{r}<{p},0,{worth})", AUD)
@@ -783,8 +794,9 @@ def _grid_column(ws: Worksheet, i: int, r: int, w: int, grid_head: int) -> None:
             f"{_live_share(m, f'(live_phase{p}+benefit_lag+$H${r}+$I${r})')}*${value}${w}"
             for p, value in ((1, "D"), (2, "E"), (3, "F"))
         )
+        share = _build_share(m, f"$C${w}")
         cost = (
-            f"IF({m}<=$C${w},$G${w},$H${w})"
+            f"$G${w}*{share}+$H${w}*(1-{share})"
             f"+IF({m}>=infra_from+$H${r},$I${w},0)"
             f"+IF({m}>=live_phase1+$H${r},$J${w},0)"
         )
