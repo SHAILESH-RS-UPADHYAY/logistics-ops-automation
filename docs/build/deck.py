@@ -1112,9 +1112,10 @@ class Deck:
             slide,
             (8.0, TOP + 4.0, WIDTH - LEFT - 8.0, 0.9),
             [
-                f"Stopped after Phase 2: lowest point {f['deepest_two_phases']} in month "
-                f"{f['deepest_month_two_phases']}. All three phases: {f['deepest']} in month "
-                f"{f['deepest_month']}, running cost {f['run_total']} a month."
+                f"All three phases clear zero in month {f['payback']} by {f['payback_margin']}. "
+                f"A build 30% over budget pays back in month {late['build']}. Lowest point: "
+                f"{f['deepest']} in month {f['deepest_month']}, or {f['deepest_two_phases']} "
+                "if stopped after Phase 2."
             ],
             size=13,
             font=SERIF,
@@ -1241,8 +1242,8 @@ class Deck:
         alarms = int(f["poc_false_alarms"])
         false_alarms = "no false alarms" if alarms == 0 else f"{alarms:,} false alarms"
         slide = self.slide(
-            f"A 4B open model on a laptop booked all {f['poc_to_book']} good test emails once "
-            "rules tuned on the same emails were added",
+            f"A 4B open model on a laptop booked {f['poc_to_book']} of {f['poc_to_book']} good "
+            f"test emails and held all {f['poc_for_a_person']} that needed a person",
             "The proof of concept ran on test data written for it, so the counts show that the "
             "code works and say nothing yet about the client's mail. "
             f"The rules read one day of {f['poc_readings']} reefer readings and "
@@ -1307,6 +1308,7 @@ class Deck:
             slide,
             (LEFT, TOP + 2.9, FULL - 1.6, 1.6),
             [
+                "The booking rules that fixed the first run were written on these same emails.",
                 f"The rules found {f['poc_faults_found_of']} planted faults with {false_alarms}, "
                 f"in {f['poc_rules_ms']} ms for the day. Of {f['poc_pods']} PODs, "
                 f"{f['poc_pods_by_docket']} matched by docket number and {f['poc_pods_by_name']} "
