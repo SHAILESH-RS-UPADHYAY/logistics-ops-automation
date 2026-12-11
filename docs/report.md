@@ -296,7 +296,7 @@ Table: Recommended stack, with the alternatives turned down
 | Monitoring and logging | Azure Monitor with a heartbeat checked from outside the platform. Model calls logged in our own tables, and in Langfuse when full traces are needed | Azure service. MIT (Langfuse), except its enterprise folders | A stopped platform raises an alarm of its own (section 11). Tokens and cost are on record for each call from the first day | A tracing product on day one, before there is anything to trace |
 | Agent harness and tools | Claude Agent SDK in a container, MCP servers built with FastMCP, docling-mcp for documents | MIT, Apache-2.0, MIT | The harness runs the loop and enforces the tool list, and one protocol serves every tool (Appendix F) | A hosted agent service, which would read records outside the tenancy. The archived reference Postgres MCP server, whose read-only mode could be bypassed [[datadog]] |
 
-## Model choice and token use
+## Model choice and token use {.page}
 
 The model calls in @t-calls follow from the volumes in section 2, once all phases are live, and the prices are
 Anthropic's list prices on 11 December 2026 [[pricing]].
