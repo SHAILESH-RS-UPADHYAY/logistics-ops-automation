@@ -349,6 +349,24 @@ pilot measures it before it is kept. The proof of concept tried clipped wording 
 {{poc_clipped_wrong_words}} email that asked for two deliveries became a single booking. The saving is cents a month,
 so the instructions stay in full sentences.
 
+Six other projects were read on 11 December 2026 for the same purpose. None was installed or measured here, and each
+figure in @t-tools is the project's own.
+
+Table: Other tools read for token use and for the agent pilot
+{: #t-tools}
+
+| Tool | What it does | Its own figure | Where it could fit | What holds it back |
+| --- | --- | --- | --- | --- |
+| Headroom [[headroom]] | A local proxy that compresses tool output, logs and files before the model reads them, and keeps the originals | 21 to 57% fewer input tokens on four agent scenarios | The agent pilot, tested beside the caveman proxy | Its scenarios are coding and server work, and the pilot's bill is small |
+| rtk [[rtk]] | A program that filters shell command output for coding agents | Up to 90% less command output | The engineers' own coding sessions | The pilot has no shell, and less output is not the same cut in cost |
+| TOON [[toon]] | A compact text format for rows of JSON in a prompt | 42.6% fewer tokens than JSON on its benchmark | What the pilot's tools return: reefer readings, stops, invoice lines | Its README says CSV is smaller for flat tables |
+| Instructor [[instructor]] | Returns a validated object and retries with the validation error | None quoted | The self-hosted path, which has no large model to fall back on | The proof of concept already gives Ollama the schema, so only the retry is new |
+| ms-365-mcp-server [[msgraph]] | An MCP server for Outlook, Excel and OneDrive with a read-only mode | None quoted | Lets the agent read the mail thread behind a late run | A community project, and customer mail would then go to the hosted model |
+| MCP Toolbox for Databases [[toolbox]] | A database MCP server whose tools are named queries in a file | None quoted | The pilot's PostgreSQL server, with named queries in place of one SELECT tool | One more service to host, and the read-only role is still needed |
+
+Two were turned down. RouteLLM has had no commit since August 2024. A cache that matches similar prompts, such as
+GPTCache, is unsafe for bookings, because two emails can differ only in the date.
+
 Table: Self-hosting the small model, against the API
 {: #t-hosting}
 
@@ -814,27 +832,33 @@ and it does no arithmetic of its own on temperatures, docket numbers or charges.
 
 ## Sources {.appendix .sources}
 
-- [[brief]]: SLIC, "AI Engineer Task: Logistics Operations Automation", 2 pages, the brief for this work.
-- [[slic]]: SLIC (Saileela Infotech Consultancy), company website, read 10 December 2026. https://slic.net.in
-- [[uipath]]: UiPath, Automation Hub user guide, "Detailed assessment algorithm", read 11 December 2026. https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm
-- [[privacy]]: Privacy Act 1988 (Cth), section 16C and Schedule 1, Australian Privacy Principles 1.7 to 1.9, 8.1, 11.1 and 11.2, and section 7B(3). Read in Compilation No. 104 [C2026C00227], in force from 4 June 2026, the latest on the Federal Register of Legislation on 11 December 2026. APP 1.7 to 1.9 come from the Privacy and Other Legislation Amendment Act 2024, Schedule 1, Part 15, items 87 and 88, which commenced on 10 December 2026 and was not yet in a compilation on 11 December. https://www.legislation.gov.au/C2004A03712/latest/text and https://www.legislation.gov.au/C2024A00128/asmade/text
+- [[afgc]]: Australian Food and Grocery Council, Australian Food Cold Chain Logistics Guidelines 2017, pages 10, 13, 14, 28 and 48, read 11 December 2026. https://afgc.org.au/wp-content/uploads/2024/10/Australian-Cold-Chain-Guidelines-2017.pdf
 - [[agents]]: Anthropic, "Building effective agents", 19 December 2024, read 11 December 2026. https://www.anthropic.com/research/building-effective-agents
 - [[agentsdk]]: Anthropic, Claude Agent SDK documentation, pages on custom tools and skills, read 11 December 2026. https://code.claude.com/docs/en/agent-sdk
-- [[residency]]: Anthropic, Claude API documentation, "Data residency", read 11 December 2026. https://platform.claude.com/docs/en/manage-claude/data-residency
-- [[qwen]]: Qwen, model cards for Qwen3-4B-Thinking-2507 and Qwen3-VL-4B-Instruct on Hugging Face, both under Apache-2.0, read 11 December 2026. https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507 and https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
-- [[datadog]]: S. Mola, Datadog Security Labs, "MCP vulnerability case study: SQL injection in the Postgres MCP server", 21 August 2025. https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server/
-- [[pricing]]: Anthropic, Claude API pricing, read 11 December 2026. https://platform.claude.com/docs/en/about-claude/pricing
-- [[hybrid]]: D. Ding and others, "Hybrid LLM: cost-efficient and quality-aware query routing", 2024. https://arxiv.org/abs/2404.14618
-- [[thinking]]: Anthropic, Claude API documentation, "Adaptive thinking", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking
+- [[award]]: Fair Work Commission, Clerks Private Sector Award 2020 [MA000002], clause 16.1, rates from 1 July 2026, read 10 December 2026. https://awards.fairwork.gov.au/MA000002.html
+- [[azure]]: Microsoft, Azure retail prices API, Australia East, pay as you go, Linux, read 11 December 2026. https://prices.azure.com/api/retail/prices
+- [[brief]]: SLIC, "AI Engineer Task: Logistics Operations Automation", 2 pages, the brief for this work.
 - [[caching]]: Anthropic, Claude API documentation, "Prompt caching", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 - [[caveman]]: J. Brussee, caveman, README read 11 December 2026. https://github.com/JuliusBrussee/caveman
+- [[datadog]]: S. Mola, Datadog Security Labs, "MCP vulnerability case study: SQL injection in the Postgres MCP server", 21 August 2025. https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server/
 - [[ecb]]: European Central Bank, euro reference rates for 10 December 2026, read on 11 December 2026 through https://api.frankfurter.dev
-- [[azure]]: Microsoft, Azure retail prices API, Australia East, pay as you go, Linux, read 11 December 2026. https://prices.azure.com/api/retail/prices
-- [[award]]: Fair Work Commission, Clerks Private Sector Award 2020 [MA000002], clause 16.1, rates from 1 July 2026, read 10 December 2026. https://awards.fairwork.gov.au/MA000002.html
-- [[hvnl]]: Heavy Vehicle National Law (Queensland), sections 5 and 26C, reprint current from 1 August 2026, read 10 December 2026. https://www.legislation.qld.gov.au/view/html/inforce/current/act-2012-hvnlq
 - [[fatigue]]: Heavy Vehicle (Fatigue Management) National Regulation, Schedule 1, Table 1, reprint current from 1 August 2026, read 10 December 2026. https://www.legislation.qld.gov.au/view/html/inforce/current/sl-2013-0078
-- [[afgc]]: Australian Food and Grocery Council, Australian Food Cold Chain Logistics Guidelines 2017, pages 10, 13, 14, 28 and 48, read 11 December 2026. https://afgc.org.au/wp-content/uploads/2024/10/Australian-Cold-Chain-Guidelines-2017.pdf
 - [[github]]: GitHub REST API, repository records, read 11 December 2026. https://docs.github.com/en/rest/repos/repos
+- [[headroom]]: Headroom Labs, headroom, README read 11 December 2026. https://github.com/headroomlabs-ai/headroom
+- [[hvnl]]: Heavy Vehicle National Law (Queensland), sections 5 and 26C, reprint current from 1 August 2026, read 10 December 2026. https://www.legislation.qld.gov.au/view/html/inforce/current/act-2012-hvnlq
+- [[hybrid]]: D. Ding and others, "Hybrid LLM: cost-efficient and quality-aware query routing", 2024. https://arxiv.org/abs/2404.14618
+- [[instructor]]: 567 Labs, instructor, README read 11 December 2026. https://github.com/567-labs/instructor
 - [[mcp]]: Model Context Protocol specification, revision 2026-07-28, read 11 December 2026. https://modelcontextprotocol.io/specification/latest
+- [[msgraph]]: Softeria, ms-365-mcp-server, README read 11 December 2026. https://github.com/Softeria/ms-365-mcp-server
 - [[postgres]]: PostgreSQL documentation, "Row security policies" and "CREATE VIEW", read 11 December 2026. https://www.postgresql.org/docs/current/ddl-rowsecurity.html and https://www.postgresql.org/docs/current/sql-createview.html
+- [[pricing]]: Anthropic, Claude API pricing, read 11 December 2026. https://platform.claude.com/docs/en/about-claude/pricing
+- [[privacy]]: Privacy Act 1988 (Cth), section 16C and Schedule 1, Australian Privacy Principles 1.7 to 1.9, 8.1, 11.1 and 11.2, and section 7B(3). Read in Compilation No. 104 [C2026C00227], in force from 4 June 2026, the latest on the Federal Register of Legislation on 11 December 2026. APP 1.7 to 1.9 come from the Privacy and Other Legislation Amendment Act 2024, Schedule 1, Part 15, items 87 and 88, which commenced on 10 December 2026 and was not yet in a compilation on 11 December. https://www.legislation.gov.au/C2004A03712/latest/text and https://www.legislation.gov.au/C2024A00128/asmade/text
+- [[qwen]]: Qwen, model cards for Qwen3-4B-Thinking-2507 and Qwen3-VL-4B-Instruct on Hugging Face, both under Apache-2.0, read 11 December 2026. https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507 and https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
+- [[residency]]: Anthropic, Claude API documentation, "Data residency", read 11 December 2026. https://platform.claude.com/docs/en/manage-claude/data-residency
+- [[rtk]]: rtk-ai, rtk, README read 11 December 2026. https://github.com/rtk-ai/rtk
 - [[skills]]: Agent Skills specification, read 11 December 2026. https://agentskills.io/specification
+- [[slic]]: SLIC (Saileela Infotech Consultancy), company website, read 10 December 2026. https://slic.net.in
+- [[thinking]]: Anthropic, Claude API documentation, "Adaptive thinking", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking
+- [[toolbox]]: Google, MCP Toolbox for Databases, README read 11 December 2026. https://github.com/googleapis/mcp-toolbox
+- [[toon]]: TOON format, toon, README read 11 December 2026. https://github.com/toon-format/toon
+- [[uipath]]: UiPath, Automation Hub user guide, "Detailed assessment algorithm", read 11 December 2026. https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm
