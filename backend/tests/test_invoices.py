@@ -70,3 +70,12 @@ def test_a_job_invoiced_twice_is_listed() -> None:
     assert reconcile([job("J-1")], ["J-1"], [line, line], CARDS) == [
         Mismatch("J-1", Problem.INVOICED_TWICE, invoiced=Decimal("452.38"))
     ]
+
+
+def test_a_customer_with_no_rate_card_is_listed_and_the_run_still_checked() -> None:
+    stranger = Job("J-2", "Nobody Pty Ltd", 4, 10)
+    lines = [InvoiceLine("J-2", Decimal("99.00"))]
+
+    assert reconcile([stranger], ["J-2"], lines, CARDS) == [
+        Mismatch("J-2", Problem.NO_RATE_CARD, invoiced=Decimal("99.00"))
+    ]

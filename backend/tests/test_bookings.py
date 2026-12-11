@@ -58,7 +58,19 @@ def test_the_day_a_customer_writes_becomes_a_date(written: str, meant: date) -> 
     assert resolve_day(written, received=FRIDAY) == meant
 
 
-@pytest.mark.parametrize("written", ["same as last week", "ASAP", "31/02", "15 Smarch", ""])
+@pytest.mark.parametrize(
+    "written",
+    [
+        "same as last week",
+        "ASAP",
+        "31/02",
+        "15 Smarch",
+        "",
+        "Friday (not tomorrow)",
+        "today or tomorrow",
+        "Monday or Tuesday",
+    ],
+)
 def test_a_day_that_cannot_be_worked_out_is_left_for_a_person(written: str) -> None:
     assert resolve_day(written, received=FRIDAY) is None
 
@@ -209,3 +221,7 @@ def test_an_open_booking_is_found_however_the_reference_is_written(written: str)
     booking, _ = to_booking(draft(reference=written, delivery_day="14/12"), FRIDAY, MASTER)
 
     assert booking is None
+
+
+def test_29_february_in_the_year_after_a_leap_year_goes_to_a_person() -> None:
+    assert resolve_day("29/2", received=date(2028, 3, 1)) is None

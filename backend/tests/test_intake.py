@@ -74,3 +74,9 @@ def test_a_copy_forwarded_by_the_same_sender_has_the_same_fingerprint() -> None:
     assert fingerprint("orders@harbourfresh.com.au", forwarded) == fingerprint(
         "orders@harbourfresh.com.au", request
     )
+
+
+def test_date_to_and_from_lines_with_no_forward_marker_are_kept() -> None:
+    body = "Date: Mon 14 Dec\nTo: Eastern Creek\nFrom: Wetherill Park\nPallets: 4\n"
+
+    assert clean(body) == body.strip()
