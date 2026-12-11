@@ -6,6 +6,8 @@ so a person can pick it up. The model is served by Ollama at OLLAMA_URL.
 
 import logging
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import date
 from functools import partial
 from threading import Lock
@@ -94,9 +96,15 @@ def read(
     )
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    with httpx.Client(base_url=OLLAMA_URL, timeout=120) as ollama:
+        app.state.ollama = ollama
+        yield
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="Logistics Ops Automation")
-    app.state.ollama = httpx.Client(base_url=OLLAMA_URL, timeout=120)
+    app = FastAPI(title="Logistics Ops Automation", lifespan=lifespan)
     app.state.seen = set()
     app.state.seen_lock = Lock()
     app.include_router(router)

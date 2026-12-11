@@ -201,6 +201,10 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 - There is no TMS or telematics adapter, no database and no operations screen. The service keeps the emails it has
   seen in memory, so a restart forgets them. TMS timeouts and retries are designed in the report (section 4.2) and
   not built here.
+- The service reads the text of an email. A booking that arrives as a scanned PDF or a fax is not read here. The
+  report (section 4.2) sends it through OCR first and then to a person.
+- A sender whose domain is not in master data is matched to a customer by the name in the email. In production that
+  email would be held for a person until the sender is on file.
 - No API model was called. The cost per call is worked out from the measured token counts and list prices.
 - The larger second reader is supported in code and was not used in the measured runs.
 - The volumes behind the cost model are assumptions. The report's roadmap starts with two weeks of discovery that

@@ -120,3 +120,12 @@ def test_a_unit_that_stops_reporting_before_delivery_is_not_compliant() -> None:
 
     assert record.gaps == [Gap(start=at(10), end=at(60))]
     assert not record.compliant
+
+
+def test_a_unit_that_starts_reporting_late_after_pickup_has_a_gap() -> None:
+    record = temperature_record(
+        log(3.0, 3.1, 3.2), CHILLED_LIMIT, FIVE_MINUTES, MARGIN, picked_up_at=at(-30)
+    )
+
+    assert record.gaps == [Gap(start=at(-30), end=at(0))]
+    assert not record.compliant

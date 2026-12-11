@@ -68,12 +68,15 @@ def test_an_unconfirmed_detail_goes_to_a_person() -> None:
 
 
 def test_the_real_reader_calls_ollama_with_the_configured_model() -> None:
-    request = SimpleNamespace(app=create_app())
+    app = create_app()
 
-    reader = small_reader(request)  # type: ignore[arg-type]
+    with TestClient(app):
+        reader = small_reader(SimpleNamespace(app=app))  # type: ignore[arg-type]
+        assert not app.state.ollama.is_closed
 
     assert isinstance(reader, partial)
     assert reader.args[1] == "qwen3:4b"
+    assert app.state.ollama.is_closed
 
 
 def silent_reader(_sender: str, _text: str) -> tuple[Draft | None, Usage]:
