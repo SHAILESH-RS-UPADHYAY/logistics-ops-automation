@@ -37,6 +37,7 @@ class Problem(StrEnum):
     WRONG_CHARGE = "invoice line differs from the rate card"
     NO_SUCH_JOB = "invoice line for a job that is not on the run"
     INVOICED_TWICE = "more than one invoice line for the job"
+    NO_RATE_CARD = "customer has no rate card"
 
 
 @dataclass(frozen=True)
@@ -73,7 +74,11 @@ def reconcile(
             invoiced[line.job] = line.amount
     for job in delivered:
         amount = invoiced.pop(job.id, None)
-        expected = price(job, cards[job.customer])
+        card = cards.get(job.customer)
+        if card is None:
+            mismatches.append(Mismatch(job.id, Problem.NO_RATE_CARD, invoiced=amount))
+            continue
+        expected = price(job, card)
         if job.id not in with_pod:
             mismatches.append(Mismatch(job.id, Problem.NO_POD))
         elif amount is None:

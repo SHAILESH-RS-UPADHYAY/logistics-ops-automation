@@ -13,10 +13,10 @@ from typing import Annotated, Literal
 
 import httpx2 as httpx
 from fastapi import APIRouter, Depends, FastAPI, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.bookings import Booking
-from app.extraction import Reader, Usage, ask_ollama, read_booking
+from app.extraction import Reader, Tier, Usage, ask_ollama, read_booking
 from app.intake import fingerprint
 
 # Sample master data until the TMS adapter exists; the adapter replaces this import.
@@ -34,14 +34,14 @@ class Health(BaseModel):
 
 
 class Email(BaseModel):
-    sender: str
-    body: str
+    sender: str = Field(min_length=1, max_length=320)
+    body: str = Field(min_length=1, max_length=20_000)
     received: date
 
 
 class Reading(BaseModel):
     booking: Booking | None
-    settled_by: str
+    settled_by: Tier | Literal["duplicate"]
     failed_checks: list[str]
     usage: list[Usage]
 
@@ -76,10 +76,14 @@ def read(
             raise
         # The model server is down or slow. The email waits for a person and the service answers.
         logger.exception("The model server did not answer for an email from %s", email.sender)
+        if isinstance(error, httpx.HTTPStatusError):
+            failed = f"the model server answered with status {error.response.status_code}"
+        else:
+            failed = "the model server did not answer"
         return Reading(
             booking=None,
-            settled_by="person",
-            failed_checks=["the model server did not answer"],
+            settled_by=Tier.PERSON,
+            failed_checks=[failed],
             usage=[],
         )
     return Reading(

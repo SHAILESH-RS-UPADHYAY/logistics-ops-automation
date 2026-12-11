@@ -13,7 +13,7 @@ _TAIL = re.compile(
 )
 # The header block a mail client puts at the top of a forwarded email.
 _FORWARD_HEADER = re.compile(
-    r"\A\s*(?:-+ ?Forwarded message ?-+\s*\n)?(?:(?:From|Sent|Date|To|Cc|Subject): .*\n)+",
+    r"\A\s*-+ ?Forwarded message ?-+\s*\n(?:(?:From|Sent|Date|To|Cc|Subject): .*\n)+",
     re.IGNORECASE,
 )
 _TAG = re.compile(r"<[^>]+>")

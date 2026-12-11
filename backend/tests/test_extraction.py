@@ -240,3 +240,10 @@ def test_an_email_that_says_a_detail_is_to_be_confirmed_never_reaches_a_model() 
 
 def test_a_cancellation_in_the_order_form_layout_goes_to_the_model() -> None:
     assert parse_order_form("Please cancel this order.\n" + ORDER_FORM) is None
+
+
+@pytest.mark.parametrize(
+    "opening", ["REVISED ORDER", "We no longer need the Monday run.", "Send this instead."]
+)
+def test_a_revision_in_the_order_form_layout_goes_to_the_model(opening: str) -> None:
+    assert parse_order_form(opening + "\n" + ORDER_FORM) is None

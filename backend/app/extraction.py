@@ -78,7 +78,9 @@ class Outcome:
 Reader = Callable[[str, str], tuple[Draft | None, Usage]]
 
 
-_NOT_NEW = re.compile(r"\b(cancel\w*|amend\w*|change\w*|instead of|update\w*)\b", re.IGNORECASE)
+_NOT_NEW = re.compile(
+    r"\b(cancel\w*|amend\w*|change\w*|instead|update\w*|revis\w*|no longer)\b", re.IGNORECASE
+)
 
 
 def parse_order_form(text: str) -> Draft | None:

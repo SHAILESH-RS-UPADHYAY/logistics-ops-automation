@@ -109,3 +109,23 @@ def test_an_email_that_failed_to_be_read_is_read_again_when_resent() -> None:
     assert api.post("/bookings/read", json=EMAIL).status_code == 500
     app.dependency_overrides[small_reader] = lambda: fixed_reader
     assert api.post("/bookings/read", json=EMAIL).json()["settled_by"] == "small model"
+
+
+def refusing_reader(_sender: str, _text: str) -> tuple[Draft | None, Usage]:
+    request = httpx.Request("POST", "http://ollama/api/chat")
+    response = httpx.Response(503, request=request)
+    raise httpx.HTTPStatusError("busy", request=request, response=response)
+
+
+def test_a_model_server_error_status_is_named_for_the_person() -> None:
+    app = create_app()
+    app.dependency_overrides[small_reader] = lambda: refusing_reader
+
+    reading = TestClient(app).post("/bookings/read", json=EMAIL).json()
+
+    assert reading["failed_checks"] == ["the model server answered with status 503"]
+
+
+@pytest.mark.parametrize("body", ["", "x" * 20_001])
+def test_an_empty_or_oversized_body_is_refused(body: str) -> None:
+    assert client().post("/bookings/read", json=EMAIL | {"body": body}).status_code == 422

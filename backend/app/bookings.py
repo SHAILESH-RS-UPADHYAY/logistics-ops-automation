@@ -29,7 +29,8 @@ _WEEKDAY = re.compile(
     r"\b(next )?(mon|tue|wed|thu|fri|sat|sun)(?:day|s|sday|e|es|nesday|ur|urs|rs|rsday|urday)?\b"
 )
 # Phrasings no rule here resolves safely, so they go to a person.
-_UNCLEAR = re.compile(r"fortnight|month|week|after next|end of")
+_UNCLEAR = re.compile(r"fortnight|month|week|after next|end of|\bnot\b")
+_DAY_PHRASE = re.compile(r"\b(?:day after tomorrow|tomorrow|today)\b")
 _STATE = re.compile(r"[\s,]+(nsw|vic|qld|sa|wa|tas|nt|act)$", re.IGNORECASE)
 
 
@@ -93,7 +94,9 @@ def resolve_day(text: str, received: date) -> date | None:
     Returns None for anything else, such as "same as last week".
     """
     words = text.casefold()
-    if _UNCLEAR.search(words):
+    # "Today or tomorrow" names two days, and choosing one is a guess.
+    named_days = len(_DAY_PHRASE.findall(words)) + len(_WEEKDAY.findall(words))
+    if _UNCLEAR.search(words) or named_days > 1:
         return None
     for phrase, days in RELATIVE_DAYS.items():
         if phrase in words:
@@ -118,10 +121,11 @@ def resolve_day(text: str, received: date) -> date | None:
 def _on_or_after(received: date, day: int, month: int, year: int | None) -> date | None:
     try:
         wanted = date(year or received.year, month, day)
+        if year is None and wanted < received:
+            # Inside the try: 29 Feb has no date in the year after a leap year.
+            wanted = wanted.replace(year=received.year + 1)
     except ValueError:
         return None
-    if year is None and wanted < received:
-        return wanted.replace(year=received.year + 1)
     return wanted
 
 
