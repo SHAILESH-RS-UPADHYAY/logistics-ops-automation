@@ -18,7 +18,7 @@ from app.bookings import Booking
 from app.extraction import Reader, Usage, ask_ollama, read_booking
 from app.intake import fingerprint
 
-# ponytail: sample master data until the TMS adapter exists; the adapter replaces this import.
+# Sample master data until the TMS adapter exists; the adapter replaces this import.
 from poc.master import MASTER
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
@@ -58,7 +58,7 @@ async def healthz() -> Health:
 def read(
     email: Email, request: Request, small: Annotated[Reader, Depends(small_reader)]
 ) -> Reading:
-    # ponytail: repeats are remembered in memory and lost on restart; the database keeps them later.
+    # Repeats are kept in memory and lost on restart. The full build keeps them in the database.
     seen: set[str] = request.app.state.seen
     key = fingerprint(email.sender, email.body)
     if key in seen:
