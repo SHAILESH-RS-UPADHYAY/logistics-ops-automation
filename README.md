@@ -4,10 +4,22 @@ A proposal for automating the back office of a transport and logistics operation
 four of its checks on test data. It was written for a take-home task. The report, the cost model and the deck are in
 `deliverables/`.
 
-The operations screen the proposal describes can be opened in a browser:
-https://shailesh-rs-upadhyay.github.io/logistics-ops-automation/frontend/
-It runs on made-up sample data and is not connected to the booking service. Approve and reject work, the
-settings move, and the button at the top right switches between light and dark.
+### Try the operations screen
+
+<p align="center">
+  <a href="https://shailesh-rs-upadhyay.github.io/logistics-ops-automation/frontend/">
+    <img src="docs/readme/screen.png" width="860" alt="The operations screen: today's bookings, runs, PODs and invoices, the path one booking takes, and who did the work">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://shailesh-rs-upadhyay.github.io/logistics-ops-automation/frontend/"><b>Open the screen in a browser</b></a>
+  <br>
+  <sub>Nothing to install. Made-up sample data, not connected to the booking service.</sub>
+</p>
+
+Approve and reject work on the Approvals page, with undo. The settings move, and the button at the top right
+switches between light and dark.
 
 <img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
 
