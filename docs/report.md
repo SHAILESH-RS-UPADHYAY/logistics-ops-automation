@@ -209,7 +209,7 @@ Table: What happens to one booking email
 | 2 | Sender and subject rules label the message as a booking, several bookings, a change, a cancellation or a query. The small model labels what the rules cannot. An email that says a detail is still to be confirmed goes to a person without a model call | Rule, then small model |
 | 3 | A known customer's spreadsheet, order form or EDI file goes through a parser written for that customer. Free text and PDFs go to the small model, which copies the fields into a fixed booking schema. The model copies and code works out the rest: the date from "Friday", the customer from the sender's address, the pickup from the customer's depot | Parser, small model |
 | 4 | The booking is checked against master data: the account, a known suburb and address, the service, a temperature class the customer ships, vehicle capacity, the delivery window, a pickup that differs from the delivery, and no open booking with the same customer, reference and date | Rule |
-| 5 | An answer that fails a check goes to the large model once. A booking that passes every check is created in the TMS through its API. One that still fails waits in the review queue with the failed check named. In a customer's first weeks a person confirms every booking, until the measured accuracy for that customer meets the agreed level (section 7). The level proposed for Phase 0 to agree: 50 of that customer's emails checked by a person, with all seven checked fields right on at least 49 | Rule, large model, and a person for exceptions |
+| 5 | An answer that fails a check goes to the large model once. A booking that passes every check is created in the TMS through its API. One that still fails waits in the review queue with the failed check named. In a customer's first weeks a person confirms every booking, until the measured accuracy for that customer meets the agreed level (section 7). The proposed level, to agree in Phase 0, is 50 of that customer's emails checked by a person with every checked field right on at least 49 | Rule, large model, and a person for exceptions |
 | 6 | The decision log records each step with the model used, the tokens and the cost | Rule |
 
 A change or a cancellation is matched to its open booking by customer and reference and always goes to a person, who
@@ -405,7 +405,7 @@ in its own cell with its source, and the figures in this report are checked agai
 The base case pays back in month {{payback}}, by a margin of {{payback_margin}}. The lowest point is {{deepest}}
 ({{deepest_inr}}) in month {{deepest_month}}, the end of the build, which is the cash needed before the system pays for
 itself. The running cost is covered once {{break_even_hours}} hours a day are released, against {{hours_released}} in
-the base case. Doing nothing costs money too: the {{hours_today}} hours spent today cost about {{cost_today_month}}
+the base case. The {{hours_today}} hours spent on this work today cost about {{cost_today_month}}
 ({{cost_today_month_inr}}) a month at {{offshore_hour}} an hour. @f-cash-flow shows the 24 months and @t-scenarios the what-ifs.
 
 ![Cumulative cash flow over 24 months. The band is the range of the five what-ifs that move one input. The dashed line is volumes 20% lower with time saved 25% lower.](figure:cash-flow)
@@ -425,7 +425,7 @@ inside 24 months on {{benefit_floor_two_phases}} of its benefit. Its lowest poin
 
 Timing moves payback as far as any single input. A two-month slip in the build and in each go-live moves it to month
 {{payback_late}}. The roadmap carries no slip allowance and the build cost no contingency line, so this row stands in
-for both. The row with team rates 30% higher stands in for a build that runs over its budget, and it moves
+for both. The row with team rates 30% higher stands in for a build that runs over its budget. It raises the support line of the running cost as well, and it moves
 payback to month {{payback_build}}. If the released hours are put to other work three months after each go-live, payback is month
 {{payback_lag}}.
 
@@ -559,8 +559,8 @@ work. Items that cannot be timed in those two weeks keep their assumed minutes a
 too, with {{count_p1}} areas and the operations screen to build in nine weeks, and the two-month slip in section 8
 prices a late finish.
 
-The build team trains the back office and the allocators on the operations screen during each phase's shadow run,
-using that week's live work. The week is proposed in the phase plan and agreed in Phase 0. Each area, and
+The build team trains the back office and the allocators on the operations screen during each phase's two-week shadow run,
+using the live work of those weeks. The training days are proposed in the phase plan and agreed in Phase 0. Each area, and
 straight-through booking for each customer, has an off switch on the operations screen. The back-office lead owns the
 switches. With an area switched off, its work goes back to the team and is done as it is today.
 
@@ -568,11 +568,11 @@ switches. With an area switched off, its work goes back to the team and is done 
 
 The proof of concept was built on 10 and 11 December 2026 and runs on a laptop: an Intel i7-12700H, 16 GB of memory
 and an RTX 3050 Ti with 4 GB. Its code, tests, sample data and result files are in the repository under `backend/`. It
-does not call a hosted model, because no client data was available and no paid API key was used. Nor does it connect to a TMS or a telematics platform, and the POD photos it reads are drawn by a
-program, not taken by drivers. All of the sample data is made up, so the results show how the pipeline behaves, and
-accuracy on real mail is first measured in Phase 1's shadow run.
-The first check proposed for Phase 0 runs the same {{poc_emails}} emails, and a held-out set of 200 real booking emails
-(a proposed size, to agree in Phase 0), through Haiku 5.5 with the Sonnet 5.5 fallback.
+does not call a hosted model, because no paid API key was used for this task. Nor does it connect to a TMS or a telematics platform, and the POD photos it reads are drawn by a
+program, not taken by drivers. All of the sample data is made up, so the results show how the pipeline behaves and say nothing about accuracy on real mail.
+The first check proposed for Phase 0 runs the same {{poc_emails}} emails, and 200 past booking emails that no rule was
+written on (a proposed size, to agree in Phase 0), through Haiku 5.5 with the Sonnet 5.5 fallback. Phase 1's shadow
+run then measures accuracy on live mail.
 
 ### Booking emails through a parser, then an open model
 

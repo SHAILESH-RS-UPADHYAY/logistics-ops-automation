@@ -1113,9 +1113,10 @@ class Deck:
             (8.0, TOP + 4.0, WIDTH - LEFT - 8.0, 0.9),
             [
                 f"All three phases clear zero in month {f['payback']} by {f['payback_margin']}. "
-                f"A build 30% over budget pays back in month {late['build']}. Lowest point: "
+                f"With team rates 30% higher, the stand-in for a build over budget, payback is month "
+                f"{late['build']}. The lowest point is "
                 f"{f['deepest']} in month {f['deepest_month']}, or {f['deepest_two_phases']} "
-                "if stopped after Phase 2."
+                f"in month {f['deepest_month_two_phases']} if stopped after Phase 2."
             ],
             size=13,
             font=SERIF,
