@@ -1,5 +1,6 @@
 """Proof-of-delivery checks: docket gaps, deliveries with no POD, and POD-to-job matching."""
 
+import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -11,6 +12,12 @@ POD_GRACE = timedelta(hours=4)
 
 # Below this similarity a person picks the job. Assumption, to be tuned on real PODs.
 MATCH_THRESHOLD = 85.0
+
+# The docket number as the sample form prints it ("No. 104233"). Assumption, set from real
+# dockets in Phase 0.
+DOCKET = re.compile(r"\bN[oO0]\.?\s*([0-9OoIlSB]{6})\b")
+# Inside a number, OCR reads O for 0, I or l for 1, S for 5 and B for 8.
+DIGITS = str.maketrans("OoIlSB", "001158")
 
 
 @dataclass(frozen=True)
@@ -70,3 +77,22 @@ def match_pod(
         score_cutoff=threshold,
     )
     return deliveries[best[2]] if best else None
+
+
+def pod_from_ocr(lines: Sequence[str]) -> Pod:
+    """The fields that matching needs, from the lines of text OCR found on a POD photo."""
+    docket = DOCKET.search("\n".join(lines))
+    return Pod(
+        int(docket[1].translate(DIGITS)) if docket else None,
+        _field("Consignee", lines),
+        _field("Deliver to", lines),
+    )
+
+
+def _field(label: str, lines: Sequence[str]) -> str:
+    for i, line in enumerate(lines):
+        if line.casefold().startswith(label.casefold()):
+            value = line[len(label) :].lstrip(" :;.")
+            # OCR sometimes returns a label and its value as two lines.
+            return value or (lines[i + 1] if i + 1 < len(lines) else "")
+    return ""

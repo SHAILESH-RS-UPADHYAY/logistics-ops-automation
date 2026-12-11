@@ -1,0 +1,41 @@
+{
+  "run_at": "2026-12-10T23:07:51+00:00",
+  "ocr": "RapidOCR 3.10.1, PP-OCRv6 tiny detection and recognition, ONNX Runtime on the CPU",
+  "photos": 1188,
+  "by_kind": {
+    "clear": {
+      "photos": 1103,
+      "docket_read": {
+        "right": 1103
+      },
+      "matched": {
+        "right job": 1103
+      }
+    },
+    "covered": {
+      "photos": 55,
+      "docket_read": {
+        "not read": 55
+      },
+      "matched": {
+        "right job": 55
+      }
+    },
+    "unreadable": {
+      "photos": 30,
+      "docket_read": {
+        "not read": 30
+      },
+      "matched": {
+        "to a person": 30
+      }
+    }
+  },
+  "matched": {
+    "right job": 1158,
+    "to a person": 30
+  },
+  "median_seconds_a_photo": 0.83,
+  "total_minutes": 16.8,
+  "wrong": []
+}

@@ -1,7 +1,8 @@
 """Sends the 26 sample emails to the running service and records the answers and their timings.
 
 Start the stack first from the repository root:  docker compose up -d
-Then run from backend/:  uv run python -m poc.deployed_eval
+Then run from backend/:  uv run python -m poc.deployed_eval cpu
+With the GPU override (compose.gpu.yaml) in use, pass gpu instead.
 
 This measures the deployed path end to end: HTTP into the app container, the rules, the call to
 the model in the Ollama container, and the answer back. The service remembers emails it has
@@ -11,6 +12,7 @@ seen, so restart it (`docker compose restart app`) before a second run.
 import json
 import logging
 import statistics
+import sys
 import time
 from collections import Counter
 from datetime import UTC, datetime
@@ -25,7 +27,7 @@ from poc.extraction_eval import HERE, verdict
 SERVICE = "http://127.0.0.1:8000"
 
 
-def main() -> None:
+def main(device: str) -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx2").setLevel(logging.WARNING)
     emails = json.loads((HERE / "bookings.json").read_text(encoding="utf-8"))
@@ -70,7 +72,7 @@ def main() -> None:
     called = [r for r in rows if r.get("tokens_in")]
     results = {
         "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "path": "HTTP to the app container, which calls Ollama in its own container on the GPU",
+        "path": f"HTTP to the app container, which calls Ollama in its own container ({device})",
         "emails": len(emails),
         "summary": {
             "verdicts": dict(Counter(r["verdict"] for r in rows if "verdict" in r)),
@@ -86,10 +88,11 @@ def main() -> None:
         },
         "emails_read": rows,
     }
-    out = HERE / "results" / "deployed.json"
+    # The GPU run came first and kept the plain name.
+    out = HERE / "results" / ("deployed.json" if device == "gpu" else f"deployed_{device}.json")
     out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     logging.info("%s", results["summary"])
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "cpu")
