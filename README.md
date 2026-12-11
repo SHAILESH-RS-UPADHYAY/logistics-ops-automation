@@ -4,6 +4,11 @@ A proposal for automating the back office of a transport and logistics operation
 four of its checks on test data. It was written for a take-home task. The report, the cost model and the deck are in
 `deliverables/`.
 
+The operations screen the proposal describes can be opened in a browser:
+https://shailesh-rs-upadhyay.github.io/logistics-ops-automation/frontend/
+It runs on made-up sample data and is not connected to the booking service. Approve and reject work, the
+settings move, and the button at the top right switches between light and dark.
+
 <img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
 
 <img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median in the Docker service on a laptop GPU, 69 of 69 planted faults found, and all 1,103 clear POD photos read.">
@@ -164,6 +169,7 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 | `backend/tests/` | One test for each rule and each failure case |
 | `backend/poc/` | Test emails with their answer key, the sample day, the runners and their results |
 | `backend/Dockerfile`, and `compose.yaml` and `compose.gpu.yaml` in the root | The service image, and the stack with Ollama on the CPU or the GPU |
+| `frontend/` | The operations screen as plain HTML, CSS and JavaScript, with its sample data in `data.js` |
 | `docs/` | Sources for the report, the cost model and the deck, and `00-trace.md`, which maps the brief to the answers |
 | `deliverables/` | The built report (PDF), cost model (XLSX) and deck (PPTX and PDF) |
 
