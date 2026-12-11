@@ -310,10 +310,11 @@ class Deck:
         slide = self.slide(
             f"Commit to the {f['weeks_first_two']} weeks that release {f['share_first_two']} of "
             f"the hours and pay back in month {f['payback_two_phases']}",
-            f"Commit to discovery and Phases 1 and 2: {f['weeks_first_two']} weeks that cost "
-            f"{f['build_first_two']} and release {f['share_first_two']} of the hours the full plan "
-            "releases. They cover booking intake, PODs and the cold chain, then runs, driver hours "
-            f"and invoices. Phase 3, planning and reporting, costs {f['build_p3']} more and "
+            f"Discovery and Phases 1 and 2 cost {f['build_first_two']} and cover booking intake, "
+            "PODs and the cold chain, then runs, driver hours and invoices. If one input moves "
+            f"they pay back in months {f['payback_range_two_phases']}, and the cash flow is lowest, "
+            f"at {f['deepest_two_phases']}, in month {f['deepest_month_two_phases']}. Phase 3, "
+            f"planning and reporting, costs {f['build_p3']} more and "
             f"releases {f['hours_p3']} hours a day, so it is decided at week "
             f"{f['weeks_first_two']}, on the time Phase 1 saved in its first live month and on "
             f"Phase 2's shadow run. Use plain code for {f['tier_no_model']} of the 30 areas and a "
@@ -333,9 +334,10 @@ class Deck:
             [
                 "Start with booking intake, PODs and the cold chain, then runs, driver hours and "
                 f"invoices. Decide planning and reporting at week {f['weeks_first_two']}.",
-                f"Use plain code where the work follows a rule. {f['tier_rule']} areas are rules "
-                f"and {f['tier_solver']} are solver jobs. A language model is needed in "
-                f"{f['tier_model']} areas, where the input is free text or an image.",
+                f"Use plain code where the work follows a rule. Of the 30 areas, {f['tier_rule']} "
+                f"are rules and {report.words(int(f['tier_solver']))} are solver jobs. A language "
+                f"model is needed in {report.words(int(f['tier_model']))} areas, where the input is "
+                "free text or an image.",
                 "A person approves any booking that fails a check, each changed charge and each "
                 "vehicle plan. A run that breaks a legal limit is refused.",
             ],
@@ -345,15 +347,20 @@ class Deck:
         )
         rows = [
             (
-                f"Hours released a day, of {f['hours_today']} today",
-                f["hours_first_two"],
-                f"{f['hours_released']} ({f['share_released']})",
+                f"Hours released a day, of about {f['hours_today_about']} today",
+                f"About {f['hours_first_two_about']}",
+                f"About {f['hours_released_about']} ({f['share_released']})",
             ),
             ("Build cost", f["build_first_two"], f["build_total"]),
             ("Running cost a month once live", f["run_two_phases"], f["run_total"]),
             ("Of which model calls", f["run_models_two_phases"], f["run_models"]),
             ("Payback", f"Month {f['payback_two_phases']}", f"Month {f['payback']}"),
-            ("Payback when one input moves", "", f"Months {f['payback_range']}"),
+            (
+                "Payback when one input moves",
+                f"Months {f['payback_range_two_phases']}",
+                f"Months {f['payback_range']}",
+            ),
+            ("Lowest point of the cash flow", f["deepest_two_phases"], f["deepest"]),
             ("Net after 24 months", f["net_two_phases"], f["net_24"]),
         ]
         self.table(
@@ -516,9 +523,11 @@ class Deck:
             slide,
             (LEFT, TOP + 3.25, 8.4, 1.2),
             [
-                "The other 25 areas come down to arithmetic, lookups and comparisons. A person "
-                "approves where a wrong action would cost money, spoil a load or put a driver over "
-                "the hours limit."
+                f"Of the other {f['tier_no_model']} areas, {f['tier_rule']} come down to "
+                "arithmetic, lookups and comparisons, and "
+                f"{report.words(int(f['tier_solver']))} are solver jobs. A person approves "
+                "each step where a wrong action would cost money or spoil a load, and a plan that "
+                "breaks a legal limit is refused."
             ],
             size=15,
             font=SERIF,
@@ -527,9 +536,10 @@ class Deck:
     def architecture(self) -> None:
         counts = {t: sum(a.tier == t for a in self.areas) for t in model.TIERS}
         slide = self.slide(
-            "Each source system feeds one PostgreSQL database through its own adapter",
-            "Each source system has one adapter, and everything lands in one PostgreSQL database. "
-            "The adapter stores each email, image and reading as it arrived, before it is parsed, "
+            "Each source system feeds one PostgreSQL database and one file store through its own "
+            "adapter",
+            "One adapter for each source system brings the data in. Records land in PostgreSQL, and "
+            "the raw emails, POD images and documents in Azure Blob Storage, kept as they arrived "
             "so a fixed parser can be run again over old data. The job runner, DBOS, keeps its "
             "state in the same database, so there is no second system to run and back up. Rules, "
             "solvers and the model gateway make the decisions. Outside the Phase 3 agent pilot, a "
@@ -567,6 +577,7 @@ class Deck:
                 ["POD photos and scans"],
                 ["Rate cards, invoices"],
                 ["Licences, certificates"],
+                ["Registers in spreadsheets"],
             ],
         )
         row(
@@ -580,30 +591,23 @@ class Deck:
                 ]
             ],
         )
-        split = w * 0.6
         row(
             1.56,
             0.72,
             [
                 [
                     [("PostgreSQL with PostGIS", True)],
-                    "Bookings, runs, stops, readings, GPS pings, PODs, invoices, documents, and an "
-                    "audit log of every decision",
-                ]
-            ],
-            width=split - 0.08,
-        )
-        row(
-            1.56,
-            0.72,
-            [
+                    "Bookings, runs, stops, readings, GPS pings, POD records, invoices, audit log",
+                ],
+                [
+                    [("File store (Azure Blob)", True)],
+                    "Emails, POD images and documents as they arrived",
+                ],
                 [
                     [("Job runner (DBOS, same database)", True)],
                     "Schedules, timers, retries, dead-letter queue",
-                ]
+                ],
             ],
-            x=x0 + split,
-            width=w - split,
         )
         row(
             2.46,
@@ -648,11 +652,11 @@ class Deck:
             4.32,
             0.6,
             [
-                ["Bookings created in the TMS"],
                 ["Run sheets and messages to drivers"],
                 ["Alerts by email, Teams or SMS"],
                 ["Temperature records for customers"],
                 ["Invoice checks for accounts"],
+                ["Bookings created in the TMS"],
                 ["Dashboards and weekly pack"],
             ],
         )
@@ -667,8 +671,8 @@ class Deck:
         f = self.f
         slide = self.slide(
             "An agent is piloted in Phase 3 for open-ended exception checks only",
-            "Each area in the matrix has steps that can be written down in advance, so each is "
-            "built as a workflow. Anthropic's guide to building agents calls a system a workflow "
+            "All 30 areas are built as workflows, because their steps can be written down in "
+            "advance. Anthropic's guide to building agents calls a system a workflow "
             "when code fixes the order of its steps, and an agent when the model chooses its own "
             "steps, and it advises starting with the simplest option that works. Investigating an "
             "unclear exception has no fixed steps: what a person looks at next depends on what each "
@@ -737,13 +741,14 @@ class Deck:
 
     def stack(self) -> None:
         slide = self.slide(
-            "The stack is open source and runs in the company's Azure tenancy, except the model API and a geocoding fallback",
-            "Everything except the model API and a geocoding fallback runs in the company's own "
-            "Azure tenancy in Australia East, under its own sign-in and backups. That assumes the "
-            "company is on Microsoft 365 and Azure, and the same design runs on AWS or Google "
-            "Cloud. The last column lists the alternative that was turned down for each choice. "
+            "Everything runs in the company's Azure tenancy except the model API and a geocoding "
+            "fallback",
+            "The tenancy is in Australia East, so the data stays under the company's own sign-in "
+            "and backups. The design assumes the company is on Microsoft 365 and Azure, and it runs "
+            "the same way on AWS or Google Cloud. The last column lists the alternative that was turned down for each choice. "
             "PostgreSQL holds the "
-            "operations data, the geofences and the job state, so there is one store to back up. "
+            "operations data, the geofences and the job state, so there is one database to back "
+            "up, and Azure Blob Storage holds the files. "
             "DBOS keeps workflows in that same database; Temporal would need a cluster of its own, "
             "and n8n is under a licence that is not open source. Qwen2.5-3B was ruled out because "
             "its licence does not allow commercial use.",
@@ -760,9 +765,9 @@ class Deck:
             ),
             (
                 "Store",
-                "PostgreSQL with PostGIS, Azure flexible server",
-                "PostgreSQL, GPL-2.0",
-                "Separate time-series database",
+                "PostgreSQL with PostGIS, Azure flexible server; Azure Blob for files",
+                "PostgreSQL, GPL-2.0; Azure service",
+                "Time-series database; files in the database",
             ),
             (
                 "Durable jobs",
@@ -898,10 +903,8 @@ class Deck:
     def tokens(self) -> None:
         f = self.f
         slide = self.slide(
-            f"Token use stays low because {f['tier_no_model']} areas make no model call and each "
-            "call sends clean input and gets JSON back",
-            f"Token use stays low first because {f['tier_no_model']} of the 30 areas never call "
-            "a model. Sending each message and POD to the small model first, with a tenth "
+            f"Token use stays low because {f['tier_no_model']} of the 30 areas make no model call",
+            "Sending each message and POD to the small model first, with a tenth "
             f"going on to the large one, costs {f['usd_routed']} a month against "
             f"{f['usd_all_large']} if the large model read everything. The input is cleaned and the "
             "answer is a fixed JSON schema, because output tokens cost five times as much as input "
@@ -920,51 +923,44 @@ class Deck:
             (
                 "1",
                 "No model call where a rule will do",
-                f"{f['tier_no_model']} of the 30 areas make no call",
+                "Rules and solvers spend no tokens",
             ),
             (
                 "2",
                 "Clean input",
-                "Signatures, quoted replies, disclaimers and HTML are stripped first",
+                "Fewer tokens in: signatures, quoted replies, disclaimers and HTML are removed",
             ),
             (
                 "3",
                 "A fixed JSON schema for the answer",
-                "Output tokens cost five times as much as input tokens",
+                "Short answers, and output tokens cost five times as much as input",
             ),
             (
                 "4",
                 "Small model first, large on a failed check",
                 f"{f['usd_routed']} a month against {f['usd_all_large']} with the large model alone",
             ),
-            (
-                "5",
-                "Caching for what repeats",
-                f"{f['usd_cache_saving']} a month: only the instructions repeat",
-            ),
-            (
-                "6",
-                "Batch for what can wait",
-                f"{f['usd_batch_saving']} a month on the weekly notes and licences",
-            ),
         ]
         self.table(
             slide,
             (LEFT, TOP, FULL),
             (0.4, 3.7, 8.0),
-            ("", "Rule", "What it saves"),
+            ("", "Rule", "Effect"),
             rows,
             size=14,
             row_height=0.56,
         )
         self.text(
             slide,
-            (LEFT, TOP + 4.15, FULL, 0.7),
+            (LEFT, TOP + 3.2, FULL, 1.6),
             [
+                f"Caching and the Batch API would save {f['usd_cache_saving']} and "
+                f"{f['usd_batch_saving']} a month at this volume, since only the instructions "
+                "repeat and only the weekly notes and licences can wait.",
                 f"Clipped instructions, tested on the {f['poc_emails']} emails: "
                 f"{f['poc_tokens_in']} tokens in fell to {f['poc_clipped_in']}, and "
                 f"{f['poc_clipped_wrong_words']} email asking for two deliveries became a single "
-                "booking. The instructions stay in full sentences."
+                "booking. The instructions stay in full sentences.",
             ],
             size=14,
             font=SERIF,
@@ -974,13 +970,15 @@ class Deck:
     def outcomes(self) -> None:
         f = self.f
         slide = self.slide(
-            f"The system releases {f['hours_released']} of the {f['hours_today']} back-office hours a day",
+            f"On the assumed volumes the system releases about {f['hours_released_about']} of "
+            f"{f['hours_today_about']} back-office hours a day",
             "POD handling and booking intake release the most hours, followed by run "
             "reconciliation and charge checks. The bars show hours a working day for each of the "
             "fifteen work items: grey is today and blue is what the system releases. Planning "
             "releases little, because the model assumes allocators keep three quarters of their "
-            f"planning time to check and accept each plan. In total {f['hours_released']} hours a "
-            f"day, the work of {f['people_released']} people on an eight-hour day. The brief also "
+            f"planning time to check and accept each plan. In total about {f['hours_released_about']} "
+            f"hours a day, the work of about {float(f['people_released']):.0f} people on an "
+            "eight-hour day. The brief also "
             "asks for accuracy and visibility. Each gets a measure on the right, with a starting "
             "value from Phase 0 or the shadow run, counted again after go-live.",
             "Source: cost model, work items sheet (report, Appendix D). Assumption: volumes, minutes "
@@ -1029,9 +1027,9 @@ class Deck:
         late = {s.key: month for s, month, _ in model.scenario_results(self.v)}
         slide = self.slide(
             f"Stopping after Phase 2 pays back in month {f['payback_two_phases']}, against month {f['payback']} for all three phases",
-            f"Stopping after Phase 2 pays back sooner, in month {f['payback_two_phases']} against "
-            f"month {f['payback']}, which is why Phase 3 is a separate decision. The lines are "
-            f"cumulative cash over 24 months. The full build runs for {f['build_months']} "
+            "The lines are cumulative cash over 24 months for the two plans. Phase 3 is a separate "
+            f"decision because it moves payback from month {f['payback_two_phases']} to month "
+            f"{f['payback']}. The full build runs for {f['build_months']} "
             f"months at {f['build_month']} a month, so the lowest point is {f['deepest']} in month "
             f"{f['deepest_month']}. That is the cash needed before the system pays for itself. "
             f"After that the running cost is {f['run_total']} a month against {f['value_month']} of "
@@ -1101,7 +1099,8 @@ class Deck:
             slide,
             (8.0, TOP + 4.0, WIDTH - LEFT - 8.0, 0.9),
             [
-                f"All three phases: lowest point {f['deepest']} ({f['deepest_inr']}) in month "
+                f"Stopped after Phase 2: lowest point {f['deepest_two_phases']} in month "
+                f"{f['deepest_month_two_phases']}. All three phases: {f['deepest']} in month "
                 f"{f['deepest_month']}, running cost {f['run_total']} a month."
             ],
             size=13,
@@ -1113,15 +1112,15 @@ class Deck:
         phase_one = report.phase_figures()["count_p1"]
         live_week = charts.ROADMAP[1][4]
         slide = self.slide(
-            "Each of the three build phases runs beside the team for two weeks before it goes live",
-            "Each build phase ends with a two-week shadow run: the system runs beside the team on "
-            "live work, its output is compared with what the team did, and the phase goes live "
-            "only when the agreed accuracy is met. Phase 0 is two weeks of discovery and a time "
+            "A build phase goes live only after two weeks of running beside the team",
+            "The shadow run is the test. For two weeks the system works beside the team on live "
+            "work, its output is compared with what the team did, and the phase goes live only "
+            "when the agreed accuracy is met. Phase 0 is two weeks of discovery and a time "
             "study that replaces the assumed volumes it can time. Phase 1 is intake, PODs and the "
             f"cold chain, {phase_one} areas that go live in week {live_week}. It comes first "
-            "because its areas score highest. It reads the mailbox, the POD store and the "
-            "telematics platforms, and it writes bookings to the TMS. Phase 2 is runs, drivers and "
-            "invoices. It needs driver times, rate cards and the compliance register as data, and "
+            "because its areas score highest. It reads the mailbox, the POD store, the telematics "
+            "platforms and the compliance register, and it writes bookings to the TMS. Phase 2 is "
+            "runs, drivers and invoices. It needs driver times and rate cards as data, and "
             "it uses the PODs that Phase 1 matches to jobs. Phase 3 is planning and reporting, "
             f"with the agent pilot, and its go-ahead is decided at week {f['weeks_first_two']}, on "
             "Phase 1's repeat time study and Phase 2's shadow run. Time saved is measured by "
@@ -1217,13 +1216,15 @@ class Deck:
                     f"{hours[phase]} hours a day released",
                 ]
             else:
-                note = "Volumes and minutes measured, baseline agreed"
+                note = "Time study, and baselines from past data"
                 right = [[("Weeks 1 and 2", True)], "Access, sample data, time study"]
             self.text(slide, (x0, y + 0.4, weeks * scale, 0.3), [note], size=11, colour=INK_2)
             self.text(slide, (x0 + weeks * scale + 0.35, y, 3.1, 0.7), right, size=12, after=0)
 
     def poc(self) -> None:
         f = self.f
+        alarms = int(f["poc_false_alarms"])
+        false_alarms = "no false alarms" if alarms == 0 else f"{alarms:,} false alarms"
         slide = self.slide(
             f"A 4B open model on a laptop booked all {f['poc_to_book']} good test emails once "
             "rules tuned on the same emails were added",
@@ -1291,10 +1292,10 @@ class Deck:
             slide,
             (LEFT, TOP + 2.9, FULL, 1.6),
             [
-                f"Rules: {f['poc_faults_found']} of {f['poc_faults']} planted faults found, "
-                f"{f['poc_false_alarms']} false alarms, {f['poc_rules_ms']} ms for the day. PODs: "
+                f"Rules: {f['poc_faults_found_of']} planted faults found, "
+                f"{false_alarms}, {f['poc_rules_ms']} ms for the day. PODs: "
                 f"{f['poc_pods_by_docket']} of {f['poc_pods']} matched by docket number, "
-                f"{f['poc_pods_by_name']} by name, {f['poc_pods_wrong']} to the wrong job.",
+                f"{f['poc_pods_by_name']} by name, {f['poc_pods_wrong_words']} to the wrong job.",
                 f"Booking emails: {f['poc_emails']}, one of them a repeat, so the table counts "
                 f"{f['poc_emails_less_repeat']}. No model call was needed for {f['poc_no_model']} "
                 f"of the {f['poc_emails']}. The rest averaged {f['poc_tokens_in']} tokens in and "
@@ -1302,8 +1303,8 @@ class Deck:
                 "prices.",
                 f"In Docker on the CPU alone: the same outcome, {f['poc_deployed_cpu_seconds']} s "
                 f"for an email that needed the model. OCR on {f['poc_ocr_photos']} drawn POD "
-                f"photos: {f['poc_ocr_clear_read']} of {f['poc_ocr_clear']} clear docket numbers "
-                f"read, {f['poc_ocr_wrong_words']} to the wrong job, {f['poc_ocr_seconds']} s a "
+                f"photos: {f['poc_ocr_clear_read_of']} clear docket numbers read, "
+                f"{f['poc_ocr_wrong_words']} to the wrong job, {f['poc_ocr_seconds']} s a "
                 "photo.",
             ],
             size=13,
@@ -1316,8 +1317,8 @@ class Deck:
         f = self.f
         slide = self.slide(
             "The first decision is where personal data may be processed",
-            "Privacy comes first, because booking emails and PODs carry names, addresses and "
-            "signatures. Under APP 8.1 the company must take reasonable steps "
+            "Booking emails and PODs carry names, addresses and signatures, so privacy is settled "
+            "before any data is shared. Under APP 8.1 the company must take reasonable steps "
             "before personal information goes to an overseas recipient, and under section 16C the "
             "recipient's acts can be treated as the company's own. So the data is stored in "
             "Australia East, and before any sample data is shared the company decides, for each "
@@ -1328,7 +1329,7 @@ class Deck:
             "plan against the driver's hours and licence before an allocator sees it, and a plan "
             "that breaks a legal limit is refused with no override. The slide shows five of the "
             "fourteen risks, and the report has them all.",
-            "Sources: Privacy Act 1988, APP 8.1 and 11.1; Heavy Vehicle National Law, sections 5 "
+            "Sources: Privacy Act 1988, APP 8.1 and section 16C; Heavy Vehicle National Law, sections 5 "
             "and 26C; Fatigue Management National Regulation, Schedule 1; AFGC Food Cold Chain "
             "Logistics Guidelines 2017 (report, section 11).",
         )
@@ -1372,13 +1373,13 @@ class Deck:
 
     def start(self) -> None:
         slide = self.slide(
-            "Phase 0 can start once the company provides what the table lists",
-            "The privacy decision is the one that needs a senior person, because where personal "
-            "information may be processed decides between the API and the self-hosted model. "
+            "Phase 0 needs a privacy decision, system access and past data from the company",
             "Phase 0 takes two weeks: it checks the access, collects the sample data and runs the "
             "time study, so the assumed volumes and minutes it can time are replaced by measured "
             "ones before the build phases start. It also measures two things left out of payback: "
-            "waiting time that is never billed and deliveries that are never invoiced.",
+            "waiting time that is never billed and deliveries that are never invoiced. Of the items "
+            "in the table, the privacy decision needs a senior person, because where personal "
+            "information may be processed decides between the API and the self-hosted model.",
             "Source: report, section 9.",
         )
         rows = [
@@ -1387,7 +1388,15 @@ class Deck:
             ("TMS", "API documentation and a test account that can create bookings"),
             ("Telematics and reefer platforms", "API access"),
             ("Driver messages", "The channel drivers use, and an account that can send through it"),
-            ("Past data", "Two weeks of booking emails, POD images, reefer readings and invoices"),
+            (
+                "Sample data",
+                "Two weeks of booking emails, POD images, reefer readings, invoices and allocations",
+            ),
+            (
+                "History",
+                "Three months of TMS jobs and changes, invoices and credit notes; GPS history at "
+                "five sites",
+            ),
             ("Rates", "Rate cards and contracts, with the free time allowed at each site"),
             ("Registers", "The compliance register and customer master data"),
             ("People", "A back-office lead for half their time"),
@@ -1399,15 +1408,15 @@ class Deck:
             ("From the company", "What is needed"),
             rows,
             size=12,
-            row_height=0.46,
+            row_height=0.44,
         )
         self.text(
             slide,
             (8.8, TOP + 0.1, WIDTH - LEFT - 8.8, 4.0),
             [
                 [("What Phase 0 gives back", True)],
-                "Measured volumes and minutes per item for the 15 work items.",
-                "A baseline for each outcome measure.",
+                "Measured volumes and minutes for the items it can time in two weeks.",
+                "Baselines for the measures that have past data.",
                 "The size of the unbilled waiting time and the uninvoiced deliveries.",
                 "A check that the TMS and telematics APIs cover every step.",
             ],
@@ -1441,7 +1450,8 @@ class Deck:
     def booking(self) -> None:
         slide = self.slide(
             "A1. A booking email becomes a TMS job in six steps",
-            "A person sees a booking only when a check fails, or while its customer is new. The "
+            "A person sees a new booking only when a check fails or its customer is new, and "
+            "changes and cancellations always go to a person. The "
             "adapter reads the mailbox and skips a message it has seen. Rules label most messages, "
             "and the small model labels the rest. A known customer's spreadsheet goes through a "
             "parser written for that customer; free text and PDFs go to the small model, which "
@@ -1709,7 +1719,7 @@ class Deck:
         ]
         self.table(
             slide,
-            (LEFT, TOP + 2.3, FULL),
+            (LEFT, TOP + 2.5, FULL),
             (3.0, 10.6),
             ("Skill", "What it tells the agent to do"),
             skills,

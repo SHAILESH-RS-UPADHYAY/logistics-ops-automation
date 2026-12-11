@@ -20,6 +20,7 @@ MINUTES_PER_HOUR: Final = 60
 TOKENS_PER_MILLION: Final = 1_000_000
 HORIZON_MONTHS: Final = 24
 LAKH: Final = 100_000
+NIGHTS_A_MONTH: Final = 365 / 12
 
 ASSUMED: Final = "Assumption"
 MEASURE: Final = "Assumption, to be measured in the Phase 0 time study"
@@ -811,13 +812,14 @@ def apply(
     for key in RUN_KEYS:
         v[key] *= scenario.run
     v["team_month_inr"] *= scenario.build
-    for key in TIMELINE_KEYS:
-        v[key] += scenario.late
-    v["benefit_lag"] += scenario.lag
     if scenario.phases < LAST_PHASE:
         # The build ends with Phase 2's shadow run, and the Phase 3 model work never starts.
         v["build_months"] *= v["build_weeks_two_phases"] / v["build_weeks"]
         v["notes_month"] = v["agent_runs_month"] = 0
+    # A slip adds the same months to a short plan as to the full one, so it comes after the cut.
+    for key in TIMELINE_KEYS:
+        v[key] += scenario.late
+    v["benefit_lag"] += scenario.lag
     if scenario.in_tenancy:
         # The GPU server runs beside the application server from the same month. No booking,
         # POD or document goes to the API, so there is no fallback and no agent pilot. The
@@ -833,17 +835,26 @@ def apply(
     return v, work, rate
 
 
-def scenario_results(base: dict[str, float]) -> list[tuple[Scenario, int | None, float]]:
+# The same what-ifs on the plan the report recommends, stopped after Phase 2.
+TWO_PHASE_SCENARIOS: Final[tuple[Scenario, ...]] = tuple(
+    replace(s, key=f"{s.key}_two", name=f"{s.name}, stopped after Phase 2", phases=2)
+    for s in SCENARIOS
+    if s.phases == LAST_PHASE and s.key != "base"
+)
+
+
+def scenario_results(
+    base: dict[str, float], scenarios: tuple[Scenario, ...] = SCENARIOS
+) -> list[tuple[Scenario, int | None, float]]:
     rows = []
-    for scenario in SCENARIOS:
+    for scenario in scenarios:
         months = cash_flow(*apply(scenario, base))
         rows.append((scenario, payback_month(months), months[-1].cumulative))
     return rows
 
 
-def benefit_floor(v: dict[str, float]) -> float:
-    """The share of the base-case benefit at which 24 months of benefit equal 24 months of cost."""
-    flow = cash_flow(v)
+def benefit_floor(flow: list[Month]) -> float:
+    """The share of a plan's benefit at which 24 months of benefit equal 24 months of cost."""
     return sum(m.cost for m in flow) / sum(m.benefit for m in flow)
 
 
@@ -944,6 +955,8 @@ def figures(v: dict[str, float]) -> dict[str, str]:
     onshore = cash_flow(v, WORK, onshore_hour_aud(v))
     results = scenario_results(v)
     one_input = [p for s, p, _ in results if s.group == ONE_INPUT and p is not None]
+    two_results = scenario_results(v, TWO_PHASE_SCENARIOS)
+    two_one_input = [p for s, p, _ in two_results if s.group == ONE_INPUT and p is not None]
     by_phase = build_by_phase(v)
     phase_value = {p: phase_value_month(p, v, WORK, offshore_hour_aud(v)) for p in (1, 2, 3)}
     unconfirmed = [w for w in WORK if w.to_confirm]
@@ -959,6 +972,9 @@ def figures(v: dict[str, float]) -> dict[str, str]:
     hosting = self_hosting(v)
     two = apply(next(s for s in SCENARIOS if s.key == "two_phases"), v)
     two_flow = cash_flow(*two)
+    two_deepest = min(two_flow, key=lambda m: m.cumulative)
+    # Eight hours every night of the year, staffed by people who each work the usual days.
+    night_people = NIGHTS_A_MONTH / v["working_days"]
     two_run = run_costs_month(two[0])
     two_value = phase_value[1] + phase_value[2]
     intake = next(w for w in WORK if w.key == "intake")
@@ -1002,7 +1018,11 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "payback": str(payback_month(flow)),
         "payback_range": f"{min(one_input)} to {max(one_input)}",
         "payback_margin": aud(next(m.cumulative for m in flow if m.cumulative >= 0)),
-        "benefit_floor": f"{benefit_floor(v):.0%}",
+        "benefit_floor": f"{benefit_floor(flow):.0%}",
+        "benefit_floor_two_phases": f"{benefit_floor(two_flow):.0%}",
+        "payback_range_two_phases": f"{min(two_one_input)} to {max(two_one_input)}",
+        "deepest_two_phases": aud(-two_deepest.cumulative),
+        "deepest_month_two_phases": str(two_deepest.number),
         "payback_onshore": str(payback_month(onshore)),
         "net_24": aud(flow[-1].cumulative),
         "net_24_inr": inr(flow[-1].cumulative, v),
@@ -1075,7 +1095,8 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "build_first_two_about": aud(
             float(about(by_phase[0] + by_phase[1] + by_phase[2]).replace(",", ""))
         ),
-        "night_desk": aud(v["backoffice_month_inr"] / v["aud_inr"]),
+        "night_desk_people": f"{night_people:.1f}",
+        "night_desk": aud(night_people * v["backoffice_month_inr"] / v["aud_inr"]),
         "hours_first_two_about": about(released_by_phase[1] + released_by_phase[2]),
         "intake_minutes": f"{intake.minutes:g}",
         "intake_share": f"{intake.share:.0%}",
@@ -1083,7 +1104,7 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "intake_share_confirmed": f"{1 - CONFIRM_MINUTES / intake.minutes:.0%}",
         "intake_share_half": f"{1 - CONFIRM_MINUTES / 2 / intake.minutes:.0%}",
     }
-    for scenario, month, net in results:
+    for scenario, month, net in results + two_results:
         if month is None:
             raise ValueError(f"{scenario.name} is not paid back; reword the text that quotes it")
         f[f"payback_{scenario.key}"] = str(month)

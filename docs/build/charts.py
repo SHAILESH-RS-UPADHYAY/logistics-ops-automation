@@ -164,7 +164,7 @@ def opportunity_grid() -> str:
 def hours_bars() -> str:
     v = model.base_values()
     items = sorted(model.WORK, key=lambda w: model.hours_released(w, v), reverse=True)
-    width, label_w, right, top, row_h, bar_h = 680, 214, 44, 44, 22, 12
+    width, label_w, right, top, row_h, bar_h = 680, 214, 44, 44, 17, 11
     top_value = math.ceil(max(model.hours_released(w, v) for w in items) / 5) * 5
     scale = (width - label_w - right) / top_value
     height = top + row_h * len(items) + 44
@@ -427,10 +427,11 @@ def architecture() -> str:
             ["Bookings", "inbox"],
             ["TMS"],
             ["Telematics,", "reefer units"],
-            ["Drivers' phone", "channel, SMS"],
+            ["Drivers'", "phones, SMS"],
             ["POD photos", "and scans"],
             ["Rate cards,", "invoices"],
             ["Licences,", "certificates"],
+            ["Rosters,", "registers"],
         ],
         title=False,
     )
@@ -500,11 +501,11 @@ def architecture() -> str:
     parts += row_of_boxes(
         Box(x0, 366, full, 58),
         [
-            ["Bookings", "created in", "the TMS"],
             ["Run sheets", "and messages", "to drivers"],
             ["Alerts by", "email, Teams", "or SMS"],
             ["Temperature", "records for", "customers"],
             ["Invoice", "checks for", "accounts"],
+            ["Bookings", "created in", "the TMS"],
             ["Dashboards", "and weekly", "pack (Metabase)"],
         ],
         title=False,

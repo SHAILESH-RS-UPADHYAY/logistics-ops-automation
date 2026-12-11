@@ -258,20 +258,38 @@ def running_table(v: dict[str, float]) -> str:
 
 
 def scenarios_table(v: dict[str, float]) -> str:
+    """Each what-if on the full plan and on the plan stopped after Phase 2, side by side."""
+    results = model.scenario_results(v)
+    short_plan = model.scenario_results(v, model.TWO_PHASE_SCENARIOS)
+    two = {s.key: (paid, net) for s, paid, net in short_plan}
+    # The base case of the short plan is the "Stop after Phase 2" row, which the columns replace.
+    two["base_two"] = next((paid, net) for s, paid, net in results if s.key == "two_phases")
     rows = []
     shown = ""
-    for scenario, payback, net in model.scenario_results(v):
+    for scenario, payback, net in results:
+        if scenario.key == "two_phases":
+            continue
         group, shown = ("" if scenario.group == shown else scenario.group), scenario.group
+        short_paid, short_net = two[f"{scenario.key}_two"]
         rows.append(
             (
                 esc(group),
                 esc(scenario.name),
-                str(payback) if payback else "after month 24",
+                str(payback) if payback else "after 24",
                 money(net),
+                str(short_paid) if short_paid else "after 24",
+                money(short_net),
             )
         )
-    header = ("", "What-if", "Paid back in month", "Net after 24 months, A$")
-    return table(header, rows, (2, 3))
+    header = (
+        "",
+        "What-if",
+        "Full plan, payback month",
+        "Full plan, net A$",
+        "Phases 0 to 2, payback month",
+        "Phases 0 to 2, net A$",
+    )
+    return table(header, rows, (2, 3, 4, 5))
 
 
 PHASE_NAMES: Final = tuple((row[0], row[1]) for row in charts.ROADMAP[1:])
@@ -484,6 +502,11 @@ def words(count: int) -> str:
     return NUMBER_WORDS[count] if count < len(NUMBER_WORDS) else f"{count:,}"
 
 
+def all_of(part: int, whole: int) -> str:
+    """'all 1,103' when every one counts, and '1,100 of the 1,103' when some do not."""
+    return f"all {whole:,}" if part == whole else f"{part:,} of the {whole:,}"
+
+
 NUMBER_WORDS: Final = (
     "none",
     "one",
@@ -640,6 +663,12 @@ def poc_figures(v: dict[str, float]) -> dict[str, str]:
     found |= _model_counts(first_results, after) | _deployed_figures()
     for key in ("poc_false_alarms", "poc_pods_wrong", "poc_duplicates", "poc_clipped_wrong"):
         found[f"{key}_words"] = words(int(found[key]))
+    for part, whole in (
+        ("poc_ocr_clear_read", "poc_ocr_clear"),
+        ("poc_ocr_covered_matched", "poc_ocr_covered"),
+        ("poc_faults_found", "poc_faults"),
+    ):
+        found[f"{part}_of"] = all_of(*(int(found[k].replace(",", "")) for k in (part, whole)))
     return found
 
 
