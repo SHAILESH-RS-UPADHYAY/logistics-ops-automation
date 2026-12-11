@@ -329,7 +329,7 @@ def matrix(wb: Workbook) -> None:
             ws[ref].font = Font(name=FONT, size=10, color=INPUT_BLUE)
         _put(ws, f"J{row}", f"=H{row}*I{row}")
         _put(ws, f"K{row}", a.person or "None", wrap=True)
-        _put(ws, f"L{row}", a.phase)
+        _put(ws, f"L{row}", a.phase, colour=INPUT_BLUE)
         _put(ws, f"M{row}", a.lines)
         _put(ws, f"N{row}", a.reason, wrap=True)
     last = FIRST_ROW + len(areas) - 1
@@ -374,7 +374,7 @@ def hours(wb: Workbook) -> None:
     for row, item in enumerate(model.WORK, start=FIRST_ROW):
         _put(ws, f"A{row}", item.label)
         _put(ws, f"B{row}", item.areas)
-        _put(ws, f"C{row}", item.phase)
+        _put(ws, f"C{row}", item.phase, colour=INPUT_BLUE)
         _put(ws, f"D{row}", f"={item.driver}", "#,##0.0", colour=LINK_GREEN)
         _put(ws, f"E{row}", units[item.driver])
         _put(ws, f"F{row}", item.minutes, "#,##0.00", colour=INPUT_BLUE)

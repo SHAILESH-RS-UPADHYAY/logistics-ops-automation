@@ -1,12 +1,12 @@
 # Logistics operations automation
 
 A proposal for automating the back office of a transport and logistics operation, with a proof of concept that runs
-four of its checks on test data. It was written as a take-home task. The report, the cost model and the deck are in
+four of its checks on test data. It was written for a take-home task. The report, the cost model and the deck are in
 `deliverables/`.
 
 <img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
 
-<img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median on a laptop GPU, 190 of 190 planted faults found, and all 1,103 clear POD photos read.">
+<img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median in the Docker service on a laptop GPU, 190 of 190 planted faults found, and all 1,103 clear POD photos read.">
 
 ## What happens to one booking
 
@@ -43,8 +43,7 @@ with no model call. The other 22 averaged 260 tokens in and 80 out.
 
 The first run is kept in `backend/poc/results/extraction_first_run.json`. In it the three models booked eight emails
 wrongly between them, among them two that qwen3:4b should have held and three where llama3.2 repeated the delivery
-suburb as the pickup suburb. Steps 3 and 6
-above gained the rules that now hold those emails.
+suburb as the pickup suburb. Steps 3 and 6 above gained the rules that now hold those emails.
 
 At the list price of Claude Haiku 5.5, calls of this size would cost US$0.066 per 1,000. No API model was called in
 these runs.
@@ -84,8 +83,8 @@ took 10 milliseconds together.
 | Lines that differ from the rate card | 19 | 19 |
 | Lines for a job not on any run | 3 | 3 |
 
-Of 1,188 PODs, 1,103 matched their job by docket number. Of the 55 with no readable docket number and a smudged name, 41 were matched by
-name and address and 14 went to a person. The other 30 were unreadable and also went to a person. None was matched
+Of 1,188 PODs, 1,103 matched their job by docket number. Of the 55 with no readable docket number and a smudged
+name, 41 were matched by name and address and 14 went to a person. The other 30 were unreadable and also went to a person. None was matched
 to the wrong job.
 
 The POD reading was tested on photos as well (`poc/pod_ocr_eval.py`). A program drew one for each of the 1,188 PODs: a
@@ -202,5 +201,5 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
   not built here.
 - No API model was called. The cost per call is worked out from the measured token counts and list prices.
 - The larger second reader is supported in code and was not used in the measured runs.
-
-The report's roadmap starts with two weeks of discovery that replace the assumed volumes with measured ones.
+- The volumes behind the cost model are assumptions. The report's roadmap starts with two weeks of discovery that
+  replace them with measured ones.
