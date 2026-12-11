@@ -95,3 +95,17 @@ def test_an_email_waits_for_a_person_when_the_model_server_is_down(
         "usage": [],
     }
     assert "did not answer" in caplog.text
+
+
+def broken_reader(_sender: str, _text: str) -> tuple[Draft | None, Usage]:
+    raise ValueError("the reader failed")
+
+
+def test_an_email_that_failed_to_be_read_is_read_again_when_resent() -> None:
+    app = create_app()
+    app.dependency_overrides[small_reader] = lambda: broken_reader
+    api = TestClient(app, raise_server_exceptions=False)
+
+    assert api.post("/bookings/read", json=EMAIL).status_code == 500
+    app.dependency_overrides[small_reader] = lambda: fixed_reader
+    assert api.post("/bookings/read", json=EMAIL).json()["settled_by"] == "small model"

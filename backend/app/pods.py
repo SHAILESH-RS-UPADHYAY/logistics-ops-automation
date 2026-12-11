@@ -59,6 +59,9 @@ def missing_pods(
     ]
 
 
+MIN_ADDRESS_WORDS = 2
+
+
 def match_pod(
     pod: Pod, deliveries: Sequence[Delivery], threshold: float = MATCH_THRESHOLD
 ) -> Delivery | None:
@@ -69,14 +72,22 @@ def match_pod(
     for delivery in deliveries:
         if pod.docket is not None and delivery.docket == pod.docket:
             return delivery
-    best = process.extractOne(
+    # token_set_ratio scores a subset as a full match, so "St" alone would fit any street.
+    # A POD needs a consignee and at least two words of address before it is matched.
+    if not pod.customer.strip() or len(pod.address.split()) < MIN_ADDRESS_WORDS:
+        return None
+    best = process.extract(
         f"{pod.customer} {pod.address}",
         [f"{delivery.customer} {delivery.address}" for delivery in deliveries],
         scorer=fuzz.token_set_ratio,
         processor=utils.default_process,
         score_cutoff=threshold,
+        limit=2,
     )
-    return deliveries[best[2]] if best else None
+    # Two drops that fit equally well, such as two to one address, are for a person to pick.
+    if not best or (len(best) > 1 and best[1][1] == best[0][1]):
+        return None
+    return deliveries[best[0][2]]
 
 
 def pod_from_ocr(lines: Sequence[str]) -> Pod:

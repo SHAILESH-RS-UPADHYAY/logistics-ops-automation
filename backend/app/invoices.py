@@ -36,6 +36,7 @@ class Problem(StrEnum):
     NOT_INVOICED = "POD received, no invoice line"
     WRONG_CHARGE = "invoice line differs from the rate card"
     NO_SUCH_JOB = "invoice line for a job that is not on the run"
+    INVOICED_TWICE = "more than one invoice line for the job"
 
 
 @dataclass(frozen=True)
@@ -63,8 +64,13 @@ def reconcile(
 ) -> list[Mismatch]:
     """Everything a person has to look at before the run is invoiced."""
     with_pod = set(jobs_with_pod)
-    invoiced = {line.job: line.amount for line in lines}
+    invoiced: dict[str, Decimal] = {}
     mismatches = []
+    for line in lines:
+        if line.job in invoiced:
+            mismatches.append(Mismatch(line.job, Problem.INVOICED_TWICE, invoiced=line.amount))
+        else:
+            invoiced[line.job] = line.amount
     for job in delivered:
         amount = invoiced.pop(job.id, None)
         expected = price(job, cards[job.customer])
