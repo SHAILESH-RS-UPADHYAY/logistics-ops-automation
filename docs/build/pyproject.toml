@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Builds the report, the deck and the cost model from the files in docs/."
 requires-python = ">=3.13"
 dependencies = [
+    "fonttools[woff]>=4.55",
     "markdown>=3.8",
     "openpyxl>=3.1.5",
     "pypdf>=6.0.0",
@@ -44,5 +45,5 @@ untyped_calls_exclude = ["pptx"]
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
 
 [[tool.mypy.overrides]]
-module = ["pptx.*", "pypdfium2.*", "lxml.*"]
+module = ["pptx.*", "pypdfium2.*", "lxml.*", "fontTools.*"]
 ignore_missing_imports = true

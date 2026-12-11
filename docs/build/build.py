@@ -1,6 +1,6 @@
 """Builds the deliverables into ../../deliverables.
 
-Run: `uv run python build.py [workbook|report|deck|all]`.
+Run: `uv run python build.py [workbook|report|deck|readme|all]`.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Final
 
 import deck
+import readme_art
 import report
 import workbook
 
@@ -63,7 +64,17 @@ def build_deck() -> None:
     logging.info("Deck written: %s, slide images in %s", DECK.name, SLIDES)
 
 
-STEPS: Final = {"workbook": build_workbook, "report": build_report, "deck": build_deck}
+def build_readme() -> None:
+    for figure in readme_art.write_all():
+        logging.info("README figure written: %s", figure.name)
+
+
+STEPS: Final = {
+    "workbook": build_workbook,
+    "report": build_report,
+    "deck": build_deck,
+    "readme": build_readme,
+}
 
 
 def main(targets: list[str]) -> None:
