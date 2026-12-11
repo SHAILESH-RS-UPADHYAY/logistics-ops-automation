@@ -34,14 +34,16 @@ Table: The case in figures. Every input is an assumption until Phase 0 measures 
 | Value of the released hours a month | About {{value_first_two_about}} ({{value_first_two_inr}}) | About {{value_month_about}} ({{value_month_inr}}) |
 | Build cost | About {{build_first_two_about}} ({{build_first_two_inr}}) over {{weeks_first_two}} weeks | About {{build_total_about}} ({{build_total_inr}}) over {{weeks_all}} weeks |
 | Running cost a month once live | About {{run_two_phases_about}} ({{run_two_phases_inr}}), of which model calls {{run_models_two_phases}} | About {{run_total_about}} ({{run_total_inr}}), of which model calls {{run_models}} |
-| Payback | Month {{payback_two_phases}} | Month {{payback}}. Months {{payback_range}} when one input moves, and month {{payback_both}} when volumes and time saved both fall |
+| Payback | Month {{payback_two_phases}}. Months {{payback_range_two_phases}} when one input moves, and month {{payback_both_two}} when volumes and time saved both fall | Month {{payback}}. Months {{payback_range}} when one input moves, and month {{payback_both}} when volumes and time saved both fall |
+| Lowest point of the cash flow, the cash needed before payback | {{deepest_two_phases}} in month {{deepest_month_two_phases}} | {{deepest}} in month {{deepest_month}} |
 | Net after 24 months | About {{net_two_phases_about}} ({{net_two_phases_inr}}) | About {{net_24_about}} ({{net_24_inr}}) |
 
 The hours are valued at the cost of a back-office person in India, {{backoffice_month_inr}} a month or {{offshore_hour}}
 an hour (an assumption, section 2). That is the lower of the two rates in the cost model and the harder test for
 payback. On it the full plan clears zero in month {{payback}} by only {{payback_margin}}, and it breaks even inside 24
 months as long as {{benefit_floor}} of the base-case benefit arrives (section 8). Valued at the Australian award rate
-for a clerk plus 30% on-costs, the same plan pays back in month {{payback_onshore}}.
+for a clerk plus 30% on-costs, the same plan pays back in month {{payback_onshore}}. The payback assumes that whoever
+pays for the build keeps the saving (section 8).
 
 Model calls cost about {{run_models_usd_about}} a month. The bill is small because each call is short and the small
 model is cheap: {{small_items}} messages, PODs and documents a month cost {{usd_small}} on it. A server for a
@@ -54,8 +56,8 @@ A proof of concept was built for this report (section 10). On {{poc_emails}} tes
 right in each, and held the {{poc_for_a_person}} that needed a person. Its first run had booked
 {{poc_first_qwen_booked_should_have_been_held_words}} emails it should have held, and the rules added in code to fix that
 were written on these same emails. The pipeline also runs as a service in Docker, on a CPU alone or with a GPU. On
-{{poc_ocr_photos}} drawn POD photos an open OCR model read the docket number on {{poc_ocr_clear_read}} of the
-{{poc_ocr_clear}} clear ones, and {{poc_ocr_wrong_words}} was matched to the wrong job.
+{{poc_ocr_photos}} drawn POD photos an open OCR model read the docket number on {{poc_ocr_clear_read_of}}
+clear ones, and {{poc_ocr_wrong_words}} was matched to the wrong job.
 
 The volumes and the minutes for each work item are assumptions (Appendices B and D). Phase 0 is a two-week time study
 that replaces those it can time in two weeks, before the build phases start. It also sizes two things left out of
@@ -138,7 +140,7 @@ of the intake, POD and cold-chain work. The other three are in Phase 2. Constrai
 that D1 to D3 record in the same phase. Run reconciliation (I1) and missing invoices (I3) need Phase 1's PODs matched
 to jobs.
 
-Dependencies move eight areas out of the order of their scores. OCR (P1) and sequence validation (P3) score 12 and
+Dependencies, and in one case the size of Phase 1, move other areas out of the order of their scores. OCR (P1) and sequence validation (P3) score 12 and
 sit in Phase 1, because missing POD detection (P4) needs both. Shift analysis (D3) and dwell-time analysis (L2) score
 16 and charge validation (I2) 15, and they wait for Phase 2, which captures the driver hours, site visits and rate
 cards they need. Reports (M1) score 16 and wait for Phase 3, because the weekly pack needs the data of both earlier
@@ -173,10 +175,13 @@ store. A job runner that keeps its state in the same database schedules the work
 and a model gateway make the decisions. A review queue shows people what needs them, and the results go back to the
 TMS, to drivers and to customers (@f-architecture).
 
-![The six layers, from the source systems at the top to what goes out at the bottom.](figure:architecture)
+![The six layers, from the source systems at the top to what goes out at the bottom. Rosters and registers are kept in spreadsheets today.](figure:architecture)
 
 - One database holds bookings, runs, stops, reefer readings, GPS pings, PODs and invoices. PostGIS adds sites and
   geofences. The job runner (DBOS) stores its state there too, so there is no second system to run and back up.
+- Registers kept in spreadsheets today, such as the compliance register, rosters and rate cards, are loaded into the
+  database in Phase 0, which lists them. From then on their owners keep them on the operations screen, and each change
+  is logged.
 - Emails, images, readings and API responses are stored as they arrived, before they are parsed. When a parser is
   fixed, it can be run again over old data.
 - Raw items are deleted on a schedule, one of the reasonable steps APP 11.2 asks for once personal information is no
@@ -280,7 +285,7 @@ Table: Recommended stack, with the alternatives turned down
 | Schemas | Pydantic | MIT | A model answer is checked against a typed schema before use | Parsing free-text answers |
 | Matching | RapidFuzz | MIT | POD-to-job and name matching with a score threshold | Exact matching alone, which sends every misspelt name to a person |
 | Geocoding | Nominatim on OpenStreetMap data, self-hosted | GPL-3.0 | Site and delivery addresses to coordinates for geofences (L1) and routes (T3), with no charge for a lookup | A geocoding API charged per request, kept as the fallback for addresses Nominatim cannot place |
-| Documents | docling for PDFs and spreadsheets. RapidOCR, running PaddleOCR's PP-OCRv6 models on ONNX Runtime, for POD photos and scanned licences | MIT, Apache-2.0 | Text is taken out inside the tenancy before any model sees it. The proof of concept read drawn POD photos with RapidOCR on a CPU (section 10) | A cloud OCR service, which adds a charge per page and a second place the documents go |
+| Documents | docling for PDFs and spreadsheets. RapidOCR, running PaddleOCR's PP-OCRv6 models on ONNX Runtime, for POD photos and scanned licences | MIT, Apache-2.0 | PDFs and spreadsheets become text inside the tenancy. A POD photo goes to the model as an image, as the cost model prices it, except on a CPU server, where RapidOCR reads it first (section 6), as in the proof of concept (section 10) | A cloud OCR service, which adds a charge per page and a second place the documents go |
 | Model gateway | LiteLLM | MIT, except its enterprise folder | One interface to hosted and self-hosted models, with tokens, cost and a budget for each call | Each provider's SDK called directly, so a change of provider touches every caller |
 | Small model | Claude Haiku 5.5 through the API. Qwen3-4B (the Thinking-2507 build, with thinking off) or Qwen3-VL-4B-Instruct under Ollama for data that must stay in the tenancy | Commercial API. Apache-2.0 [[qwen]] | Cheapest per call at these volumes (section 6). The open model ran in the proof of concept | Llama 3.2 3B, which held {{poc_after_llama_held_could_have_been_booked_words}} of the {{poc_to_book}} good test emails for a person, against {{poc_after_qwen_held_could_have_been_booked_words}} for Qwen3-4B (section 10). Qwen2.5-3B, whose licence bars commercial use |
 | Large model | Claude Sonnet 5.5 | Commercial API | A second read of what the small model fails, the weekly notes and the agent pilot | Claude Opus 5.5 at twice the price per token, which no job here needs |
@@ -402,7 +407,7 @@ the base case. @f-cash-flow shows the 24 months and @t-scenarios the what-ifs.
 
 ![Cumulative cash flow over 24 months. The band is the range of the five what-ifs that move one input. The dashed line is volumes 20% lower with time saved 25% lower.](figure:cash-flow)
 
-Table: Payback under each what-if
+Table: Payback month and net after 24 months under each what-if, for the full plan and for the plan stopped after Phase 2
 {: #t-scenarios}
 
 {{table:scenarios}}
@@ -410,7 +415,10 @@ Table: Payback under each what-if
 Volumes, time saved and the value of an hour all scale one number, the monthly benefit, so the single what-ifs differ
 only by the size of the cut. The harder test is two of them together. With volumes 20% lower and time saved 25% lower,
 payback moves to month {{payback_both}} and the net after 24 months is {{net_both}}. The plan breaks even inside 24
-months as long as {{benefit_floor}} of the base-case benefit arrives.
+months as long as {{benefit_floor}} of the base-case benefit arrives. The plan stopped after Phase 2 pays back in months
+{{payback_range_two_phases}} when one input moves and in month {{payback_both_two}} when both fall, and it breaks even
+inside 24 months on {{benefit_floor_two_phases}} of its benefit. Its lowest point is {{deepest_two_phases}} in month
+{{deepest_month_two_phases}}.
 
 Timing moves payback as far as any single input. A two-month slip in the build and in each go-live moves it to month
 {{payback_late}}. The roadmap carries no slip allowance and the build cost no contingency line, so this row stands in
@@ -459,8 +467,9 @@ fallback, and support outside working hours. A standby copy of the database woul
 
 Reefer and late-run alerts come at night too. The base case assumes they go to the company's own night dispatcher or
 on-call person, so the system adds no night shift (an assumption, settled in Phase 0). If SLIC is asked to staff a night
-desk instead, 22:00 to 06:00 in Sydney or Melbourne is 16:30 to 00:30 in Surat in December, and one back-office person
-on it costs about {{night_desk}} a month.
+desk instead, 22:00 to 06:00 in Sydney or Melbourne is 16:30 to 00:30 in Surat in December. Covering every night of
+the week takes about {{night_desk_people}} back-office people at 22 shifts a month each, about {{night_desk}} a month
+before leave cover.
 
 ### How released hours become money
 
@@ -484,7 +493,8 @@ the two. Phase 0 times the confirmation.
 Who keeps the saving depends on how SLIC is paid for the back-office work, which this report does not know. If the
 work is billed by the hour or by the person, released hours lower SLIC's fees unless the people move to other work for
 the same client. If it is billed by the booking or the item, the saving stays with SLIC. A fee per item set between the
-old and the new cost of handling an item splits it. SLIC and the company settle this before Phase 1 goes live.
+old and the new cost of handling an item splits it. The payback in @t-case assumes that whoever pays for the build
+keeps the saving. SLIC and the company settle both before Phase 0 starts.
 
 Three of the 15 work items are checks that the brief lists without saying they are made today: pre-dispatch checks,
 charge checks and temperature records (marked † in Appendix D). They carry {{unconfirmed_today}} of the
@@ -513,7 +523,9 @@ and @t-roadmap). Before week 1 the company provides:
 - read access to the bookings mailbox (Microsoft Graph or IMAP) and API access to the telematics and reefer platforms;
 - TMS API documentation and a test account that can create bookings;
 - the driver message channel, and an account that can send through it;
-- two weeks of past booking emails, POD images, reefer readings and invoices, as test data;
+- two weeks of past booking emails, POD images, reefer readings, invoices and allocations, as test data;
+- three months of TMS jobs with their change history, invoices and credit notes, and GPS history at five sites, for the
+  baselines in section 7 and the upside in section 8;
 - rate cards, customer contracts with the free time allowed at each site, the compliance register and customer master data;
 - a back-office lead for half their time.
 
@@ -626,7 +638,7 @@ Table: Planted faults and what the rules found on the sample day
 
 {{table:poc-rules}}
 
-The rules found {{poc_faults_found}} of the {{poc_faults}} planted faults and raised {{poc_false_alarms_words}} that
+The rules found {{poc_faults_found_of}} planted faults and raised {{poc_false_alarms_words}} that
 were not planted. The three rule
 sets ran over the whole day in {{poc_rules_ms}} milliseconds. The faults were planted by the same hand that wrote the
 rules, so this is a test that the code does what it says on a day of realistic size.
@@ -646,13 +658,14 @@ has a docket number that cannot be read, a thumb covers it, and the unreadable P
 running PaddleOCR's PP-OCRv6 tiny models on ONNX Runtime on the laptop CPU, read each photo. Code took the docket
 number, consignee and address from the text, and the matching above did the rest.
 
-It read the docket number on {{poc_ocr_clear_read}} of the {{poc_ocr_clear}} clear photos. Of the
-{{poc_ocr_covered}} with a covered number, {{poc_ocr_covered_matched}} matched the right job on name and address. The
+It read the docket number on {{poc_ocr_clear_read_of}} clear photos, and {{poc_ocr_covered_matched_of}} with a covered
+number matched the right job on name and address. The drawn photos print the name and address clearly. On the sample
+day above they were smudged, which is why {{poc_pods_to_person}} of those PODs went to a person there. The
 {{poc_ocr_unreadable}} blurred ones went to a person, and {{poc_ocr_wrong_words}} was matched to the wrong job. A
 photo took a median of {{poc_ocr_seconds}} seconds, {{poc_ocr_minutes}} minutes for the whole day. Handwriting was not
 tested, since the names are in a typeface, and a driver's photo can be worse than these. The run shows that a small
 open OCR model reads a clean printed docket form on a CPU fast enough for a day's PODs. The cost model still prices a
-small-model call for each POD.
+small-model call with the photo for each POD, the API path.
 
 ## Risks and controls
 
@@ -785,7 +798,7 @@ and it does no arithmetic of its own on temperatures, docket numbers or charges.
 - [[brief]]: SLIC, "AI Engineer Task: Logistics Operations Automation", 2 pages, the brief for this work.
 - [[slic]]: SLIC (Saileela Infotech Consultancy), company website, read 10 December 2026. https://slic.net.in
 - [[uipath]]: UiPath, Automation Hub user guide, "Detailed assessment algorithm", read 11 December 2026. https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm
-- [[privacy]]: Privacy Act 1988 (Cth), section 16C and Schedule 1, Australian Privacy Principles 1.7 to 1.9, 8.1, 11.1 and 11.2, and section 7B(3). Read in Compilation No. 104 [C2026C00227], in force from 4 June 2026, the latest on the Federal Register of Legislation on 11 December 2026. APP 1.7 to 1.9 come from the Privacy and Other Legislation Amendment Act 2024, Schedule 1, Part 15, item 88, which commenced on 10 December 2026 and was not yet in a compilation on 11 December. https://www.legislation.gov.au/C2004A03712/latest/text and https://www.legislation.gov.au/C2024A00128/asmade/text
+- [[privacy]]: Privacy Act 1988 (Cth), section 16C and Schedule 1, Australian Privacy Principles 1.7 to 1.9, 8.1, 11.1 and 11.2, and section 7B(3). Read in Compilation No. 104 [C2026C00227], in force from 4 June 2026, the latest on the Federal Register of Legislation on 11 December 2026. APP 1.7 to 1.9 come from the Privacy and Other Legislation Amendment Act 2024, Schedule 1, Part 15, items 87 and 88, which commenced on 10 December 2026 and was not yet in a compilation on 11 December. https://www.legislation.gov.au/C2004A03712/latest/text and https://www.legislation.gov.au/C2024A00128/asmade/text
 - [[agents]]: Anthropic, "Building effective agents", 19 December 2024, read 11 December 2026. https://www.anthropic.com/research/building-effective-agents
 - [[agentsdk]]: Anthropic, Claude Agent SDK documentation, pages on custom tools and skills, read 11 December 2026. https://code.claude.com/docs/en/agent-sdk
 - [[residency]]: Anthropic, Claude API documentation, "Data residency", read 11 December 2026. https://platform.claude.com/docs/en/manage-claude/data-residency

@@ -715,6 +715,8 @@ WORKED_COLUMNS: Final = [
     Column("Servers, a month", 14),
     Column("Model calls, a month", 13),
 ]
+# The full plan's what-ifs, then the same ones on the plan stopped after Phase 2.
+SCENARIO_ROWS: Final = model.SCENARIOS + model.TWO_PHASE_SCENARIOS
 PAYBACK_COL: Final = "M"
 NET_COL: Final = "N"
 
@@ -726,14 +728,14 @@ def scenarios(wb: Workbook) -> None:
         "Scenarios",
         "Each row reruns the cash flow with the blue settings shown. Edit the blue cells.",
     )
-    count = len(model.SCENARIOS)
+    count = len(SCENARIO_ROWS)
     worked_head = FIRST_ROW + count + 2
     grid_head = worked_head + count + 3
     _style_header(ws, 4, SCENARIO_COLUMNS)
     _style_header(ws, worked_head, WORKED_COLUMNS)
     _put(ws, f"A{worked_head - 1}", "Monthly values each what-if uses (A$)", bold=True)
     _put(ws, f"A{grid_head - 1}", "Cumulative net by month (A$), one column per what-if", bold=True)
-    for i, s in enumerate(model.SCENARIOS):
+    for i, s in enumerate(SCENARIO_ROWS):
         r, w = FIRST_ROW + i, worked_head + 1 + i
         _put(ws, f"A{r}", s.name)
         settings = (
@@ -775,7 +777,7 @@ def scenarios(wb: Workbook) -> None:
     _dress(ws, 4, FIRST_ROW + count - 1, len(SCENARIO_COLUMNS))
     _dress(ws, worked_head, worked_head + count, len(WORKED_COLUMNS))
     names = [Column("Month", SCENARIO_COLUMNS[0].width)] + [
-        Column(s.name, 13) for s in model.SCENARIOS
+        Column(s.name, 13) for s in SCENARIO_ROWS
     ]
     _style_header(ws, grid_head, names)
     _dress(ws, grid_head, grid_head + MONTHS, len(names))
@@ -887,7 +889,7 @@ def check_against_model(path: Path) -> list[str]:
     }
     problems = [_close(name, named(name), want) for name, want in wanted.items()]
     sheet = wb["Scenarios"]
-    for i, (scenario, payback, net) in enumerate(model.scenario_results(v)):
+    for i, (scenario, payback, net) in enumerate(model.scenario_results(v, SCENARIO_ROWS)):
         r = FIRST_ROW + i
         paid = sheet[f"{PAYBACK_COL}{r}"].value
         problems.append(_close(f"{scenario.name}, payback", paid, float(payback or 0)))
