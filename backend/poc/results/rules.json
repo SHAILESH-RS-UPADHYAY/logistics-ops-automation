@@ -12,7 +12,7 @@
   "rule_sets": [
     {
       "rules": "cold chain",
-      "milliseconds": 2.2,
+      "milliseconds": 4.6,
       "results": [
         {
           "check": "Loads above their limit for 10 minutes or more",
@@ -39,7 +39,7 @@
     },
     {
       "rules": "PODs",
-      "milliseconds": 5.4,
+      "milliseconds": 6.8,
       "results": [
         {
           "check": "PODs matched to their job",
@@ -52,11 +52,12 @@
           "unreadable_and_sent_to_a_person": 30
         },
         {
-          "check": "Deliveries over 4 hours old with no POD matched",
-          "planted": 62,
-          "found": 62,
+          "check": "PODs held back, chased after 4 hours",
+          "planted": 18,
+          "found": 18,
           "missed": [],
-          "not_planted": []
+          "not_planted": [],
+          "also_chased_because_sent_to_a_person": 44
         },
         {
           "check": "Docket numbers skipped in a driver's book",
@@ -69,14 +70,12 @@
     },
     {
       "rules": "invoices",
-      "milliseconds": 2.6,
+      "milliseconds": 5.1,
       "results": [
         {
-          "check": "Delivered jobs with no POD",
-          "planted": 77,
-          "found": 77,
-          "missed": [],
-          "not_planted": []
+          "check": "Delivered jobs held back from invoicing with no POD matched",
+          "held_back": 77,
+          "same_as_jobs_with_no_pod_matched": true
         },
         {
           "check": "Jobs with a POD and no invoice line",

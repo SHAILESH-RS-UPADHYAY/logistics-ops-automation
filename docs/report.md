@@ -642,7 +642,10 @@ Table: Planted faults and what the rules found on the sample day
 The rules found {{poc_faults_found_of}} planted faults and raised {{poc_false_alarms_words}} that
 were not planted. The three rule
 sets ran over the whole day in {{poc_rules_ms}} milliseconds. The faults were planted by the same hand that wrote the
-rules, so this is a test that the code does what it says on a day of realistic size.
+rules, so this is a test that the code does what it says on a day of realistic size. Each door opening was planted as one five-minute reading, shorter than the ten-minute allowance, so the quiet
+openings show the allowance is applied and do not test an opening that runs longer. The 44 PODs sent to a person were
+also chased as overdue, and the 77 jobs with no matched POD were held back from invoicing. Nobody planted those, so the
+table leaves them out.
 
 The POD matching gave the one result that was not known in advance. Of {{poc_pods}} PODs, {{poc_pods_by_docket}}
 matched on the docket number. Another {{poc_pods_no_docket}} had no readable docket number and a smudged name and
