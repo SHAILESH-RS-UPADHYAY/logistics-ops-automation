@@ -214,8 +214,8 @@ INPUTS: Final[tuple[Input, ...]] = (
             "Tokens sent per message",
             2600,
             "tokens",
-            "Assumption: cleaned email and attachment text plus 600 tokens of instructions; "
-            "measured in the PoC",
+            "Assumption sized for real mail: cleaned email and attachment text plus 600 tokens "
+            "of instructions. The PoC's short test emails used far fewer (report, section 6)",
         ),
         (
             "instruction_tokens",
@@ -345,6 +345,20 @@ INPUTS: Final[tuple[Input, ...]] = (
             "month",
             "Roadmap: Phase 1 shadow run, weeks 12 and 13",
         ),
+        (
+            "build_weeks",
+            "Build weeks, from discovery to the end of Phase 3",
+            35,
+            "weeks",
+            "Roadmap",
+        ),
+        (
+            "build_weeks_two_phases",
+            "Build weeks to the end of Phase 2's shadow run",
+            22,
+            "weeks",
+            "Roadmap",
+        ),
         ("live_phase1", "Phase 1 live from", 4, "month", "Roadmap, week 14"),
         ("live_phase2", "Phase 2 live from", 6, "month", "Roadmap, week 23"),
         ("live_phase3", "Phase 3 live from", 9, "month", "Roadmap, week 36"),
@@ -385,6 +399,10 @@ INPUTS: Final[tuple[Input, ...]] = (
         ),
     ),
 )
+
+# Assumption: the minutes a person takes to confirm a booking the system filled in. It only
+# explains the intake share in the report (section 8), and Phase 0 times it.
+CONFIRM_MINUTES: Final = 2.0
 
 WORK: Final[tuple[WorkItem, ...]] = (
     WorkItem(
@@ -679,9 +697,15 @@ def _live_share(month: int, live_from: float, v: dict[str, float]) -> float:
     return v["first_month_share"] if month == live_from else 1.0
 
 
+def build_share(month: int, v: dict[str, float]) -> float:
+    """How much of a month the build team works. A plan cut short can end part way through one."""
+    return min(1.0, max(0.0, v["build_months"] - (month - 1)))
+
+
 def _cost_in_month(month: int, v: dict[str, float]) -> float:
     run = run_costs_month(v)
-    cost = build_month_aud(v) if month <= v["build_months"] else run["Support, half a person"]
+    share = build_share(month, v)
+    cost = build_month_aud(v) * share + run["Support, half a person"] * (1 - share)
     if month >= v["infra_from"]:
         cost += run["Application server"] + run["Database"] + run["Storage, backups and logs"]
     if month >= v["live_phase1"]:
@@ -744,7 +768,7 @@ SCENARIOS: Final[tuple[Scenario, ...]] = (
     Scenario("share", "Time saved 25% lower", ONE_INPUT, share=0.75),
     Scenario("rate", "Value of an hour 10% lower", ONE_INPUT, rate=0.9),
     Scenario("run", "Running costs 15% higher", ONE_INPUT, run=1.15),
-    Scenario("build", "Build 30% dearer", ONE_INPUT, build=1.3),
+    Scenario("build", "Team rates 30% higher", ONE_INPUT, build=1.3),
     Scenario("both", "Volumes 20% lower and time saved 25% lower", SEVERAL, volume=0.8, share=0.75),
     Scenario("late", "The build and every go-live two months late", SEVERAL, late=2),
     Scenario("lag", "Released hours put to other work three months late", SEVERAL, lag=3),
@@ -792,7 +816,7 @@ def apply(
     v["benefit_lag"] += scenario.lag
     if scenario.phases < LAST_PHASE:
         # The build ends with Phase 2's shadow run, and the Phase 3 model work never starts.
-        v["build_months"] = v["live_phase2"] - 1
+        v["build_months"] *= v["build_weeks_two_phases"] / v["build_weeks"]
         v["notes_month"] = v["agent_runs_month"] = 0
     if scenario.in_tenancy:
         # The GPU server runs beside the application server from the same month. No booking,
@@ -933,6 +957,11 @@ def figures(v: dict[str, float]) -> dict[str, str]:
     cached_tokens = calls["messages"] * v["instruction_tokens"] / TOKENS_PER_MILLION
     upside = upside_month(v)
     hosting = self_hosting(v)
+    two = apply(next(s for s in SCENARIOS if s.key == "two_phases"), v)
+    two_flow = cash_flow(*two)
+    two_run = run_costs_month(two[0])
+    two_value = phase_value[1] + phase_value[2]
+    intake = next(w for w in WORK if w.key == "intake")
     tiers = {tier: sum(a.tier == tier for a in load_matrix()) for tier in TIERS}
     value_after_running = (value - sum(run.values())) / value
     f = {
@@ -1032,6 +1061,27 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         "usd_batch_saving": f"US${batch_saving:.2f}",
         "usd_all_large": f"US${usd['large model, fallback'] / v['fallback_share']:.2f}",
         "usd_cache_saving": f"US${cached_tokens * (v['small_in'] - v['small_cache_read']):.2f}",
+        "people_first_two": one_decimal(
+            (released_by_phase[1] + released_by_phase[2]) / v["shift_hours"]
+        ),
+        "value_first_two_about": aud(float(about(two_value).replace(",", ""))),
+        "value_first_two_inr": inr(two_value, v),
+        "run_two_phases_about": aud(float(about(sum(two_run.values())).replace(",", ""))),
+        "run_two_phases_inr": inr(sum(two_run.values()), v),
+        "run_two_phases": aud(sum(two_run.values())),
+        "run_models_two_phases": aud(two_run["Model calls"]),
+        "net_two_phases_about": aud(float(about(two_flow[-1].cumulative).replace(",", ""))),
+        "net_two_phases_inr": inr(two_flow[-1].cumulative, v),
+        "build_first_two_about": aud(
+            float(about(by_phase[0] + by_phase[1] + by_phase[2]).replace(",", ""))
+        ),
+        "night_desk": aud(v["backoffice_month_inr"] / v["aud_inr"]),
+        "hours_first_two_about": about(released_by_phase[1] + released_by_phase[2]),
+        "intake_minutes": f"{intake.minutes:g}",
+        "intake_share": f"{intake.share:.0%}",
+        "confirm_minutes": f"{CONFIRM_MINUTES:g}",
+        "intake_share_confirmed": f"{1 - CONFIRM_MINUTES / intake.minutes:.0%}",
+        "intake_share_half": f"{1 - CONFIRM_MINUTES / 2 / intake.minutes:.0%}",
     }
     for scenario, month, net in results:
         if month is None:
