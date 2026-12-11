@@ -312,8 +312,9 @@ def cards() -> list[Card]:
         Card(
             f"{gpu['median_seconds_with_a_model_call']:.2f} s",
             (
-                "median for an email the model reads",
-                f"on a laptop GPU, {cpu['median_seconds_with_a_model_call']:.2f} s on its CPU",
+                "median in the Docker service for an email",
+                "the model reads, laptop GPU "
+                f"({cpu['median_seconds_with_a_model_call']:.2f} s CPU)",
             ),
         ),
         Card(

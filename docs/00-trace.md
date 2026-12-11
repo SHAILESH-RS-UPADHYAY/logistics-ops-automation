@@ -65,7 +65,7 @@ needs, value, ease, score, what a person approves, the phase and the business li
 | --- | --- | --- | --- |
 | S1 | Process-wise automation opportunity matrix | Report section 3, p. 5 to 6, and Appendix A, p. 19 to 20. Cost model, sheet "Matrix". Deck slides 3 and 4 | [x] |
 | S2 | Proposed end-to-end automation architecture | Report section 4, p. 6 to 8, and Appendix F, p. 24 to 25. Deck slides 5 and 6, and backup slides 17 and 21 | [x] |
-| S3 | Recommended technology stack | Report section 5, p. 8 to 9, section 6, p. 9 to 10, and Appendix E, p. 24. Deck slides 7, 8 and 9, and backup slide 20 | [x] |
+| S3 | Recommended technology stack | Report section 5, p. 8 to 9, section 6, p. 10, and Appendix E, p. 24. Deck slides 7, 8 and 9, and backup slide 20 | [x] |
 | S4 | Expected business outcomes and indicative cost estimates | Report section 7, p. 11, section 8, p. 12 to 14, and Appendices B to D, p. 21 to 23. Cost model, all sheets. Deck slides 10 and 11, and backup slides 18 and 19 | [x] |
 | S5 | Prioritised implementation roadmap | Report section 9, p. 14 to 15. Deck slides 12 and 15 | [x] |
 | S6 | A presentation explaining the recommendations | Deck, with speaker notes on every slide | [x] |
