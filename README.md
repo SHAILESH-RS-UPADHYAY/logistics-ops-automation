@@ -4,15 +4,9 @@ A proposal for automating the back office of a transport and logistics operation
 four of its checks on test data. It was written as a take-home task. The report, the cost model and the deck are in
 `deliverables/`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.svg">
-  <img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
-</picture>
+<img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/numbers-dark.svg">
-  <img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median on a laptop GPU, 190 of 190 planted faults found, and all 1,103 clear POD photos read.">
-</picture>
+<img src="docs/readme/numbers-light.svg" alt="Measured numbers: 15 of 15 bookable emails booked right, 10 of 10 held for a person, 260 tokens in and 80 out for a model call, 3.45 seconds median on a laptop GPU, 190 of 190 planted faults found, and all 1,103 clear POD photos read.">
 
 ## What happens to one booking
 
