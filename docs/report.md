@@ -3,7 +3,7 @@ title: Automating the back office of a transport and logistics operation
 subtitle: Opportunity matrix, architecture, technology stack, costs and roadmap
 prepared_for: SLIC (Saileela Infotech Consultancy), Surat, for the Logistics Operations Automation task
 prepared_by: Shailesh Upadhyay
-date: 11 December 2026
+date: 11 December 2026
 ---
 
 <!-- Figures in {{double braces}} come from docs/build/model.py, the same model the XLSX cost model is checked against.
@@ -39,7 +39,7 @@ Table: The case in figures. Every input is an assumption until Phase 0 measures 
 | Net after 24 months | About {{net_two_phases_about}} ({{net_two_phases_inr}}) | About {{net_24_about}} ({{net_24_inr}}) |
 
 The hours are valued at the cost of a back-office person in India, {{backoffice_month_inr}} a month or {{offshore_hour}}
-an hour (an assumption, section 2). That is the lower of the two rates in the cost model, so payback is slowest on it. On it the full plan clears zero in month {{payback}} by only {{payback_margin}}, and it breaks even inside 24
+an hour (an assumption, section 2). That is the lower of the two rates in the cost model, so payback is slowest on it. At that rate the full plan clears zero in month {{payback}} by only {{payback_margin}}, and it breaks even inside 24
 months as long as {{benefit_floor}} of the base-case benefit arrives (section 8). Valued at the Australian award rate
 for a clerk plus 30% on-costs, the same plan pays back in month {{payback_onshore}}. The payback assumes that whoever
 pays for the build keeps the saving (section 8).
@@ -264,8 +264,8 @@ third.
 ## Technology stack
 
 The design assumes the company uses Microsoft 365 and Azure. The application, the database and the file store run in
-the company's own Azure tenancy in Australia East, under its sign-in, backup and security controls. Model calls, and the addresses sent to the geocoding fallback, are the
-exceptions. On the base plan {{calls_messages}} booking messages, {{calls_pods}} POD photos and {{calls_documents}}
+the company's own Azure tenancy in Australia East, under its sign-in, backup and security controls. Model calls, the addresses sent to the geocoding fallback and the run sheets sent
+through the SMS gateway are the exceptions. On the base plan {{calls_messages}} booking messages, {{calls_pods}} POD photos and {{calls_documents}}
 documents a month go to a hosted model API outside the tenancy. On Anthropic's own API, inference runs in the United
 States or in any available region, with no Australian option, and data at rest is held in the United States
 [[residency]]. Section 11 treats that as an overseas
@@ -299,7 +299,7 @@ Table: Recommended stack, with the alternatives turned down
 ## Model choice and token use
 
 The model calls in @t-calls follow from the volumes in section 2, once all phases are live, and the prices are
-Anthropic's list prices on 11 December 2026 [[pricing]].
+Anthropic's list prices on 11 December 2026 [[pricing]].
 
 Table: Model calls a month once all phases are live
 {: #t-calls}
@@ -397,7 +397,7 @@ Table: How each outcome is measured
 
 Amounts are in Australian dollars, with rupees beside the main ones. The exchange rates are cross rates worked out from
 the ECB's euro reference rates for 10 December 2026: A$1 = ₹{{aud_inr}} and US$1 = A${{usd_aud}} [[ecb]]. Azure prices
-are pay-as-you-go list prices for Australia East on 11 December 2026 [[azure]]. The XLSX cost model holds every input
+are pay-as-you-go list prices for Australia East on 11 December 2026 [[azure]]. The XLSX cost model holds every input
 in its own cell with its source, and the figures in this report are checked against it.
 
 The base case pays back in month {{payback}}, by a margin of {{payback_margin}}. The lowest point is {{deepest}}
@@ -460,7 +460,7 @@ Table: Running cost a month once all three phases are live
 {{table:running}}
 
 The servers start in month 3 for the Phase 1 shadow run, and until then the team builds in its own development
-environment, which is not priced here (an assumption). Model calls start in month 4, when Phase 1 goes live.
+environment, which is not priced here (an assumption). Model calls start in month 4, when Phase 1 goes live, and the Phase 3 calls are counted from then too, to stay on the safe side.
 @t-running leaves out a standby database, a test environment kept after the build, charges for SMS and for a geocoding
 fallback, and support outside working hours. A standby copy of the database would about double the database line,
 {{run_db}} a month, which is inside the "running costs 15% higher" what-if.
@@ -557,7 +557,7 @@ prices a late finish.
 
 ## Proof of concept
 
-The proof of concept was built on 10 and 11 December 2026 and runs on a laptop: an Intel i7-12700H, 16 GB of memory
+The proof of concept was built on 10 and 11 December 2026 and runs on a laptop: an Intel i7-12700H, 16 GB of memory
 and an RTX 3050 Ti with 4 GB. Its code, tests, sample data and result files are in the repository under `backend/`. It
 does not call a hosted model or connect to a TMS or a telematics platform, and the POD photos it reads are drawn by a
 program, not taken by drivers. All of the sample data is made up, so the results show how the pipeline behaves, and
@@ -684,7 +684,7 @@ Table: Risks and how each is controlled
 | Security and retention of the data | APP 11.1 requires reasonable steps to protect personal information from misuse, interference and loss, and from unauthorised access, modification or disclosure. APP 11.2 requires reasonable steps to destroy or de-identify it once it is no longer needed for any permitted purpose [[privacy]] | The company's own sign-in, service accounts with the least access they need, secrets in a key vault, a log of every read and decision, and a retention period for each kind of raw item, enforced by a storage rule | IT manager |
 | Chain of responsibility | Under the Heavy Vehicle National Law a person who schedules the transport of goods by a heavy vehicle, or the work and rest times of its driver, is a scheduler and a party in the chain of responsibility (section 5). Each party must ensure, so far as is reasonably practicable, the safety of its transport activities (section 26C) [[hvnl]]. An allocation tool that ignored driver hours could encourage a breach | The constraint checks (T2) test every suggested plan before it is shown. A plan that breaks a legal limit is refused, and the refusal cannot be overridden. A commercial warning, such as a missed delivery window, can be overridden with a logged reason. The allocator accepts each plan | Operations manager |
 | Fatigue rules coded wrong, or applied to the wrong driver | A wrong limit lets a driver work past the hours allowed. Schedule 1, Table 1 of the Fatigue Management National Regulation sets the standard hours for a solo driver, from 5¼ hours of work in any 5½ hours to 144 hours in 14 days, with 7 continuous hours of stationary rest in any 24 hours [[fatigue]]. Other drivers work under other limits | Every row of the table is held as data with a test for each, the rest rows included. The hours option is recorded for each driver, and Phase 0 lists which drivers and vehicles the standard hours cover. A driver on another option is checked by a supervisor until that option's table is added | Compliance manager |
-| Cold chain | A missed excursion can cost a load, and a false alarm wastes a call to the driver. The AFGC guidelines set their limits on the temperature of the product: chilled food never warmer than +5 °C and kept above 0 °C, frozen food never warmer than −18 °C, unless the producer sets its own. They note that product temperature can differ from a trailer's return-air temperature by more than 5 °C [[afgc]]. A reefer unit reports air temperature | An alert is defined for each sensor by a level and a duration. Air above the limit for less than the allowance (a door opening or a defrost) stays quiet. Longer raises an alert, as do a chilled load below 0 °C and a gap in the readings. The driver's probe readings at loading and delivery go into the record when they are sent, and a probe reading above the limit alerts at once. The record says so when it holds air temperatures only. Time out of refrigeration (the guidelines allow 20 minutes for chilled food on a dock with no refrigeration) is checked from site times once L1 is live. Operations decides what happens to the load | Operations manager |
+| Cold chain | A missed excursion can cost a load, and a false alarm wastes a call to the driver. The AFGC guidelines set their limits on the temperature of the product: chilled food never warmer than +5 °C and kept above 0 °C, frozen food never warmer than −18 °C, unless the producer sets its own. They note that product temperature can differ from a trailer's return-air temperature by more than 5 °C [[afgc]]. A reefer unit reports air temperature | An alert is defined for each sensor by a level and a duration. Air above the limit for less than the allowance (a door opening or a defrost) stays quiet. Longer raises an alert, as do a chilled load below 0 °C and a gap in the readings. The driver's probe readings at loading and delivery go into the record when they are sent, and a probe reading above the limit alerts at once. The record says so when it holds air temperatures only. Time out of refrigeration (the guidelines allow 20 minutes for chilled food on a dock with no refrigeration) is checked from site times once L1 is live. Operations decides what happens to the load | Operations manager |
 | Outside text creates a booking | An email is written by someone outside the company and read by a model. Text written as an instruction to the model, or a plain mistake, could create a wrong booking | The model's answer is treated as data. It can set only the booking schema's fields, and code checks each against master data. The customer comes from the sender's address. A new sender, a change and a cancellation go to a person | Build lead |
 | Wrong extraction | A misread pallet count or date creates a wrong booking | Schema and master-data checks, a second read by the large model, and measured accuracy for each customer before its bookings go straight through. The proof of concept's first run found {{poc_first_qwen_booked_should_have_been_held_words}} such bookings, now held by rules (section 10) | Build lead |
 | Released hours are not taken up | People keep checking by hand, or the freed time is given no other work, and the saving does not arrive | Shadow runs on live work. A plan for the released hours, agreed before each go-live. The time study repeated in each phase's first live month, before the next phase goes live | Back-office lead |
@@ -713,9 +713,9 @@ Table: Why each area scores as it does
 ## Appendix B. Assumptions {.appendix}
 
 Every figure in @t-assumptions is an assumption, and Phase 0 measures the volumes first. The minutes for each work item
-and the share of them released are assumptions too, and they are listed in Appendix D. Three more sit in the text:
+and the share of them released are assumptions too, and they are listed in Appendix D. Four more sit in the text:
 2 minutes to confirm a booking the system filled in (section 8), one GPS position every 30 seconds over a 10-hour
-run (Table 8), and a development environment and a night dispatcher that the company already has (section 8).
+run (Table 8), the build team's own development environment, and a night dispatcher the company already has (section 8).
 
 Table: Assumed inputs to the cost model
 {: #t-assumptions}
@@ -745,7 +745,7 @@ Table: Hours today and hours released, by work item
 
 ## Appendix E. Open-source projects in the stack {.appendix}
 
-Stars and last push are as the GitHub API reported them on 11 December 2026 [[github]]. The licence is the API's, or
+Stars and last push are as the GitHub API reported them on 11 December 2026 [[github]]. The licence is the API's, or
 the LICENSE file's where the API names none (LiteLLM, Langfuse and Metabase).
 
 Table: Repositories, licences and what each does here
@@ -798,29 +798,29 @@ The checks in @t-skills are the same tested code the workflows run. The agent ca
 and it does no arithmetic of its own on temperatures, docket numbers or charges. The caveman skill and proxy
 (section 6) are tested in the pilot before either is added.
 
-## Sources {.appendix .sources .page}
+## Sources {.appendix .sources}
 
 - [[brief]]: SLIC, "AI Engineer Task: Logistics Operations Automation", 2 pages, the brief for this work.
 - [[slic]]: SLIC (Saileela Infotech Consultancy), company website, read 10 December 2026. https://slic.net.in
-- [[uipath]]: UiPath, Automation Hub user guide, "Detailed assessment algorithm", read 11 December 2026. https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm
-- [[privacy]]: Privacy Act 1988 (Cth), section 16C and Schedule 1, Australian Privacy Principles 1.7 to 1.9, 8.1, 11.1 and 11.2, and section 7B(3). Read in Compilation No. 104 [C2026C00227], in force from 4 June 2026, the latest on the Federal Register of Legislation on 11 December 2026. APP 1.7 to 1.9 come from the Privacy and Other Legislation Amendment Act 2024, Schedule 1, Part 15, items 87 and 88, which commenced on 10 December 2026 and was not yet in a compilation on 11 December. https://www.legislation.gov.au/C2004A03712/latest/text and https://www.legislation.gov.au/C2024A00128/asmade/text
-- [[agents]]: Anthropic, "Building effective agents", 19 December 2024, read 11 December 2026. https://www.anthropic.com/research/building-effective-agents
-- [[agentsdk]]: Anthropic, Claude Agent SDK documentation, pages on custom tools and skills, read 11 December 2026. https://code.claude.com/docs/en/agent-sdk
-- [[residency]]: Anthropic, Claude API documentation, "Data residency", read 11 December 2026. https://platform.claude.com/docs/en/manage-claude/data-residency
-- [[qwen]]: Qwen, model cards for Qwen3-4B-Thinking-2507 and Qwen3-VL-4B-Instruct on Hugging Face, both under Apache-2.0, read 11 December 2026. https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507 and https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
+- [[uipath]]: UiPath, Automation Hub user guide, "Detailed assessment algorithm", read 11 December 2026. https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm
+- [[privacy]]: Privacy Act 1988 (Cth), section 16C and Schedule 1, Australian Privacy Principles 1.7 to 1.9, 8.1, 11.1 and 11.2, and section 7B(3). Read in Compilation No. 104 [C2026C00227], in force from 4 June 2026, the latest on the Federal Register of Legislation on 11 December 2026. APP 1.7 to 1.9 come from the Privacy and Other Legislation Amendment Act 2024, Schedule 1, Part 15, items 87 and 88, which commenced on 10 December 2026 and was not yet in a compilation on 11 December. https://www.legislation.gov.au/C2004A03712/latest/text and https://www.legislation.gov.au/C2024A00128/asmade/text
+- [[agents]]: Anthropic, "Building effective agents", 19 December 2024, read 11 December 2026. https://www.anthropic.com/research/building-effective-agents
+- [[agentsdk]]: Anthropic, Claude Agent SDK documentation, pages on custom tools and skills, read 11 December 2026. https://code.claude.com/docs/en/agent-sdk
+- [[residency]]: Anthropic, Claude API documentation, "Data residency", read 11 December 2026. https://platform.claude.com/docs/en/manage-claude/data-residency
+- [[qwen]]: Qwen, model cards for Qwen3-4B-Thinking-2507 and Qwen3-VL-4B-Instruct on Hugging Face, both under Apache-2.0, read 11 December 2026. https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507 and https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
 - [[datadog]]: S. Mola, Datadog Security Labs, "MCP vulnerability case study: SQL injection in the Postgres MCP server", 21 August 2025. https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server/
-- [[pricing]]: Anthropic, Claude API pricing, read 11 December 2026. https://platform.claude.com/docs/en/about-claude/pricing
+- [[pricing]]: Anthropic, Claude API pricing, read 11 December 2026. https://platform.claude.com/docs/en/about-claude/pricing
 - [[hybrid]]: D. Ding and others, "Hybrid LLM: cost-efficient and quality-aware query routing", 2024. https://arxiv.org/abs/2404.14618
-- [[thinking]]: Anthropic, Claude API documentation, "Adaptive thinking", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking
-- [[caching]]: Anthropic, Claude API documentation, "Prompt caching", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-- [[caveman]]: J. Brussee, caveman, README read 11 December 2026. https://github.com/JuliusBrussee/caveman
-- [[ecb]]: European Central Bank, euro reference rates for 10 December 2026, read on 11 December 2026 through https://api.frankfurter.dev
-- [[azure]]: Microsoft, Azure retail prices API, Australia East, pay as you go, Linux, read 11 December 2026. https://prices.azure.com/api/retail/prices
+- [[thinking]]: Anthropic, Claude API documentation, "Adaptive thinking", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking
+- [[caching]]: Anthropic, Claude API documentation, "Prompt caching", read 11 December 2026. https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- [[caveman]]: J. Brussee, caveman, README read 11 December 2026. https://github.com/JuliusBrussee/caveman
+- [[ecb]]: European Central Bank, euro reference rates for 10 December 2026, read on 11 December 2026 through https://api.frankfurter.dev
+- [[azure]]: Microsoft, Azure retail prices API, Australia East, pay as you go, Linux, read 11 December 2026. https://prices.azure.com/api/retail/prices
 - [[award]]: Fair Work Commission, Clerks Private Sector Award 2020 [MA000002], clause 16.1, rates from 1 July 2026, read 10 December 2026. https://awards.fairwork.gov.au/MA000002.html
 - [[hvnl]]: Heavy Vehicle National Law (Queensland), sections 5 and 26C, reprint current from 1 August 2026, read 10 December 2026. https://www.legislation.qld.gov.au/view/html/inforce/current/act-2012-hvnlq
 - [[fatigue]]: Heavy Vehicle (Fatigue Management) National Regulation, Schedule 1, Table 1, reprint current from 1 August 2026, read 10 December 2026. https://www.legislation.qld.gov.au/view/html/inforce/current/sl-2013-0078
-- [[afgc]]: Australian Food and Grocery Council, Australian Food Cold Chain Logistics Guidelines 2017, pages 10, 13, 14, 28 and 48, read 11 December 2026. https://afgc.org.au/wp-content/uploads/2024/10/Australian-Cold-Chain-Guidelines-2017.pdf
-- [[github]]: GitHub REST API, repository records, read 11 December 2026. https://docs.github.com/en/rest/repos/repos
-- [[mcp]]: Model Context Protocol specification, revision 2026-07-28, read 11 December 2026. https://modelcontextprotocol.io/specification/latest
-- [[postgres]]: PostgreSQL documentation, "Row security policies" and "CREATE VIEW", read 11 December 2026. https://www.postgresql.org/docs/current/ddl-rowsecurity.html and https://www.postgresql.org/docs/current/sql-createview.html
-- [[skills]]: Agent Skills specification, read 11 December 2026. https://agentskills.io/specification
+- [[afgc]]: Australian Food and Grocery Council, Australian Food Cold Chain Logistics Guidelines 2017, pages 10, 13, 14, 28 and 48, read 11 December 2026. https://afgc.org.au/wp-content/uploads/2024/10/Australian-Cold-Chain-Guidelines-2017.pdf
+- [[github]]: GitHub REST API, repository records, read 11 December 2026. https://docs.github.com/en/rest/repos/repos
+- [[mcp]]: Model Context Protocol specification, revision 2026-07-28, read 11 December 2026. https://modelcontextprotocol.io/specification/latest
+- [[postgres]]: PostgreSQL documentation, "Row security policies" and "CREATE VIEW", read 11 December 2026. https://www.postgresql.org/docs/current/ddl-rowsecurity.html and https://www.postgresql.org/docs/current/sql-createview.html
+- [[skills]]: Agent Skills specification, read 11 December 2026. https://agentskills.io/specification

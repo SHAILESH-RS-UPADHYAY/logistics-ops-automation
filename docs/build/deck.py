@@ -68,7 +68,7 @@ WHAT_IF_LABELS: Final = {
     "share": "Time saved 25% lower",
     "both": "Volumes and time saved lower",
     "late": "Two months late",
-    "lag": "Hours used 3 months late",
+    "lag": "Released hours used three months late",
     "two_phases": "Stop after Phase 2",
     "onshore": "At Australian award rates",
 }
@@ -925,7 +925,7 @@ class Deck:
             "sessions cost 42.9% less. Our extraction calls gain little from either, because the "
             "input is already cleaned and the answer is short JSON. The agent pilot is the one "
             "place it could matter, and the pilot measures it before it is kept.",
-            "Sources: Anthropic pricing, 11 December 2026; Ding and others, Hybrid LLM, 2024; "
+            "Sources: Anthropic pricing, 11 December 2026; "
             "J. Brussee, caveman (report, section 6).",
         )
         rows = [
@@ -1587,7 +1587,7 @@ class Deck:
             [
                 ("Team", f"{f['team_fte']} people"),
                 ("Blended rate a person", f"{f['team_month_inr']} a month"),
-                ("Back-office lead, half time", f"{f['backoffice_month_inr']} a month"),
+                ("Back-office lead, half time", f"half of {f['backoffice_month_inr']} a month"),
                 ("Build cost a month", f["build_month"]),
                 (f"Total over {f['build_months']} months", f["build_total"]),
             ],
@@ -1650,7 +1650,7 @@ class Deck:
 
     def repos(self) -> None:
         slide = self.slide(
-            "A4. The design runs on maintained open-source projects; the twelve largest of 23 are shown",
+            "A4. The design uses or weighed 23 maintained open-source projects, and the twelve largest are shown",
             "All twelve had a push in December 2026. Stars and last push are as the GitHub API "
             "reported them on 11 December 2026, and the licence is the API's, or the LICENSE "
             "file's where the API names none. LiteLLM and Langfuse are MIT outside their enterprise folders, and "

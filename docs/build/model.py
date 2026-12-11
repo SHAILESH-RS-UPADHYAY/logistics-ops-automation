@@ -1101,7 +1101,7 @@ def figures(v: dict[str, float]) -> dict[str, str]:
         ),
         "night_desk_people": f"{night_people:.1f}",
         "night_desk": aud(night_people * v["backoffice_month_inr"] / v["aud_inr"]),
-        "hours_first_two_about": about(released_by_phase[1] + released_by_phase[2]),
+        "hours_first_two_about": f"{released_by_phase[1] + released_by_phase[2]:.0f}",
         "intake_minutes": f"{intake.minutes:g}",
         "intake_share": f"{intake.share:.0%}",
         "confirm_minutes": f"{CONFIRM_MINUTES:g}",
