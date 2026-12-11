@@ -162,18 +162,21 @@ body.rail #rail-toggle .ic { transform: scaleX(-1); }
   background: var(--page);
 }
 .view-title { font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; flex: 1; min-width: 0; }
-.top-meta { display: flex; align-items: baseline; gap: 16px; font: 400 12px/1 var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.queue-text b { color: var(--ink); font-weight: 500; }
-.top-sep { width: 1px; height: 12px; background: var(--line-strong); align-self: center; }
-.top-place { white-space: nowrap; }
-.clock { color: var(--ink); font-weight: 500; }
-.chip {
-  display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px;
-  font: 500 11px/1 var(--mono); letter-spacing: 0.02em; color: var(--ink-2);
-  border: 1px solid var(--line); border-radius: var(--r); white-space: nowrap;
+.top-meta { display: flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* Each fact sits in its own pill of the same height, so the row reads as one line. */
+.queue-text, .top-place, .chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap;
 }
-.chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
-.top-meta .icon-btn { align-self: center; }
+.queue-text b { color: var(--ink); font-weight: 600; }
+.queue-text { gap: 0; }
+.queue-text::before { margin-right: 7px; content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.top-sep { display: none; }
+.top-place > span[aria-hidden] { color: var(--line-strong); }
+.clock { color: var(--ink); font-weight: 600; }
+.chip { font-size: 11px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.top-meta .icon-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .queue-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); overflow: hidden; }
 .queue-fill { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform 700ms var(--ease-out); }
 
@@ -481,7 +484,8 @@ a.stat:focus-visible { outline-offset: -3px; }
 .dockets { display: grid; grid-template-columns: repeat(var(--n, 12), minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .docket { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px 12px; background: var(--surface); min-width: 0; font-size: 11px; }
 .docket-n { font: 600 13px/1.2 var(--head); }
-.docket .st { white-space: normal; align-items: flex-start; line-height: 1.3; }
+.docket .st { white-space: nowrap; align-items: center; gap: 4px; line-height: 1.2; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; }
+.docket .st .ic { flex: none; }
 .docket .ic { width: 14px; height: 14px; }
 .docket.is-missing { background: var(--page); outline: 1.5px dashed var(--danger); outline-offset: -4px; }
 .docket.is-missing .docket-n { color: var(--ink-2); }
@@ -555,7 +559,8 @@ input[type="range"] { accent-color: var(--accent); width: 100%; height: 28px; ma
     padding-bottom: env(safe-area-inset-bottom);
   }
   .top { flex-wrap: wrap; gap: 4px 12px; padding: 10px 16px 12px; }
-  .top-meta { width: 100%; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+  .top-meta { width: 100%; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+  .queue-text, .top-place, .chip { height: 28px; padding: 0 10px; }
   .main { padding: 20px 16px 104px; gap: 28px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat { padding: 14px 16px; }

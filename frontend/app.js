@@ -266,7 +266,7 @@
     const total = D.approvals.length;
     const cleared = total - c.approvals;
     $('queue-fill').style.transform = 'scaleX(' + (total ? cleared / total : 1) + ')';
-    $('queue-text').innerHTML = '<b>' + cleared + '</b>/' + total + ' <span class="queue-word">cleared</span>';
+    $('queue-text').innerHTML = '<b>' + cleared + '</b>/' + total + '&nbsp;<span class="queue-word">cleared</span>';
     $('queue-text').title = cleared + ' of ' + total + ' exceptions cleared';
     const line = $('queue-line');
     line.setAttribute('aria-label', 'Exception queue cleared today');
@@ -813,17 +813,27 @@
       '<button class="btn btn-primary" type="button" data-act="approve" data-id="' + esc(a.id) + '">' + icon('ok') + esc(C.buttons.approve) + '</button></div></li>';
   }
   const emptyQueue = () => '<div class="queue"><div class="empty">' + icon('ok') + '<p>' + esc(C.empty.approvals) + '</p></div></div>';
+  const queuedApprovals = () => state.queue.map(apById).filter(Boolean);
+  // The two figures beside the count follow the queue, so a cleared item stops counting as money at stake.
+  function apFigures() {
+    const box = $('queue-box');
+    const nums = box ? box.closest('main').querySelectorAll('.stat-num') : [];
+    if (nums.length < 3) return;
+    nums[1].textContent = String(queuedApprovals().filter((a) => (a.tierPath || []).includes('large')).length);
+    nums[2].textContent = aud(sum(queuedApprovals(), (a) => a.amountAud));
+  }
   function paintQueue() {
     const box = $('queue-box');
     if (!box) return;
+    apFigures();
     box.innerHTML = state.queue.length ? '<ol class="queue" id="ap-list">' + state.queue.map((id) => apItem(apById(id))).join('') + '</ol>' : emptyQueue();
   }
   function viewApprovals(main) {
     main.innerHTML =
       '<section aria-label="Approvals in numbers"><div class="stats" style="--n:3">' +
         stat('Waiting for a person', state.queue.length, 'of ' + D.approvals.length + ' raised today', null, { live: 'approvals' }) +
-        stat('Sent to the large model first', D.approvals.filter((a) => (a.tierPath || []).includes('large')).length, 'Before a person saw them', null, { count: true }) +
-        stat('Money at stake', aud(sum(D.approvals, (a) => a.amountAud)), 'Credit notes proposed', null, { md: true }) +
+        stat('Sent to the large model first', queuedApprovals().filter((a) => (a.tierPath || []).includes('large')).length, 'Before a person saw them', null, { count: true }) +
+        stat('Money at stake', aud(sum(queuedApprovals(), (a) => a.amountAud)), 'Credit notes proposed', null, { md: true }) +
       '</div></section>' +
       section('Queue', '<div id="queue-box"></div>', null, 'Nothing here is sent or booked until a person approves it. Open an item to read the evidence and the draft.');
     paintQueue();
@@ -854,6 +864,7 @@
     closeDrawer(true);
     state.queue.splice(at, 1);
     syncCounts();
+    apFigures();
     const list = $('ap-list');
     const row = list && list.querySelector('.ap[data-id="' + CSS.escape(id) + '"]');
     const finish = () => {
