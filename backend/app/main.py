@@ -15,6 +15,7 @@ from typing import Annotated, Literal
 
 import httpx2 as httpx
 from fastapi import APIRouter, Depends, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.bookings import Booking
@@ -26,6 +27,10 @@ from poc.master import MASTER
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("BOOKING_MODEL", "qwen3:4b")
+
+# The operations screen calls the service from GitHub Pages or from a local copy. No other site may.
+SCREEN_ORIGIN = "https://shailesh-rs-upadhyay.github.io"
+LOCAL_ORIGINS = r"http://(localhost|127\.0\.0\.1)(:\d+)?"
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -108,6 +113,15 @@ def create_app() -> FastAPI:
     app.state.seen = set()
     app.state.seen_lock = Lock()
     app.include_router(router)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[SCREEN_ORIGIN],
+        allow_origin_regex=LOCAL_ORIGINS,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+        # Chrome asks before a public page calls a service on this machine.
+        allow_private_network=True,
+    )
     return app
 
 

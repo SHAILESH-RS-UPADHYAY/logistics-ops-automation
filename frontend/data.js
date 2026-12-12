@@ -261,6 +261,7 @@ window.OPS_DATA = {
     nav: [
       { route: "overview", label: "Overview" },
       { route: "bookings", label: "Bookings" },
+      { route: "read", label: "Read an email" },
       { route: "runs", label: "Runs" },
       { route: "cold-chain", label: "Cold chain" },
       { route: "pods", label: "PODs" },

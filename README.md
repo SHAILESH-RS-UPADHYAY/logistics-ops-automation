@@ -15,11 +15,13 @@ four of its checks on test data. It was written for a take-home task. The report
 <p align="center">
   <a href="https://shailesh-rs-upadhyay.github.io/logistics-ops-automation/frontend/"><b>Open the screen in a browser</b></a>
   <br>
-  <sub>Nothing to install. Made-up sample data, not connected to the booking service.</sub>
+  <sub>Nothing to install. Made-up sample data, except the Read an email page, which calls the booking service.</sub>
 </p>
 
 Approve and reject work on the Approvals page, with undo. The settings move, and the button at the top right
-switches between light and dark.
+switches between light and dark. The Read an email page sends an email to the booking service and shows the booking
+that comes back, the step that settled it, the tokens used and any failed checks. When no service answers, the page
+says so and shows a sample reading instead. To run the screen with the service, see [Run it](#run-it).
 
 <img src="docs/readme/flow-light.svg" alt="The path of 26 test emails through the booking service: 1 skipped as a repeat, 1 held before any model call, 2 order forms booked by a parser, and 22 read by the small model, of which 13 were booked and 9 went to a person.">
 
@@ -145,6 +147,19 @@ curl -X POST http://127.0.0.1:8000/bookings/read -H "content-type: application/j
 cd backend && uv run python -m poc.deployed_eval cpu   # the 26 emails through the service
 ```
 
+To use the screen with the service, start the stack and serve the `frontend` folder on this machine. The
+`--build` flag rebuilds the service image if an older one is already there:
+
+```sh
+docker compose up -d --build
+python -m http.server 8792 --bind 127.0.0.1 --directory frontend
+```
+
+Then open `http://127.0.0.1:8792/#/read` and press Read the email. The service address is set in one place, the
+first field on that page. It starts as `http://127.0.0.1:8000`, and the browser keeps any other address typed there. The
+service accepts browser calls only from the GitHub Pages site and from `localhost` or `127.0.0.1` on any port.
+The first email after a start waits while Ollama loads the model.
+
 On a machine with an NVIDIA GPU and the NVIDIA container toolkit, start the stack with
 `docker compose -f compose.yaml -f compose.gpu.yaml up -d` and pass `gpu` to the runner. The service remembers the
 emails it has seen, so restart it with `docker compose restart app` before a second run.
@@ -181,7 +196,7 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 | `backend/tests/` | One test for each rule and each failure case |
 | `backend/poc/` | Test emails with their answer key, the sample day, the runners and their results |
 | `backend/Dockerfile`, and `compose.yaml` and `compose.gpu.yaml` in the root | The service image, and the stack with Ollama on the CPU or the GPU |
-| `frontend/` | The operations screen as plain HTML, CSS and JavaScript, with its sample data in `data.js` |
+| `frontend/` | The operations screen as plain HTML, CSS and JavaScript. The sample data is in `data.js`, and the Read an email page calls the service |
 | `docs/` | Sources for the report, the cost model and the deck, and `00-trace.md`, which maps the brief to the answers |
 | `deliverables/` | The built report (PDF), cost model (XLSX) and deck (PPTX and PDF) |
 
@@ -216,9 +231,10 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
   POD is chased, a similarity of 85) are assumptions to be set with the operations team.
 - The POD photos were drawn by a program, with the names in a typeface. Handwriting was not tested, and a driver's
   photo can be worse than these.
-- There is no TMS or telematics adapter, no database and no operations screen. The service keeps the emails it has
-  seen in memory, so a restart forgets them. TMS timeouts and retries are designed in the report (section 4.2) and
-  not built here.
+- There is no TMS or telematics adapter and no database. The operations screen runs on made-up data, and only its
+  Read an email page calls the service. There is no sign-in, which the report puts on the production screen (section
+  5). The service keeps the emails it has seen in memory, so a restart forgets them. TMS timeouts and retries are
+  designed in the report (section 4.2) and not built here.
 - The service reads the text of an email. A booking that arrives as a scanned PDF or a fax is not read here. The
   report (section 4.2) sends it through OCR first and then to a person.
 - A sender whose domain is not in master data is matched to a customer by the name in the email. In production that
@@ -227,3 +243,11 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 - The larger second reader is supported in code and was not used in the measured runs.
 - The volumes behind the cost model are assumptions. The report's roadmap starts with two weeks of discovery that
   replace them with measured ones.
+
+## Changes after the deadline
+
+The deadline was the end of 11 Dec 2026. The version on GitHub at that point is tagged `submitted-version`.
+
+- 13 Dec 2026: the frontend showed sample data only. It now sends a booking email to `POST /bookings/read` and shows
+  the live result, and falls back to sample data when the backend is not running. Extraction logic, rules and
+  measured numbers are unchanged.

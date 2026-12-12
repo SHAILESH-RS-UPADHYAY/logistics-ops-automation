@@ -158,7 +158,7 @@
   }
 
   /* Shell */
-  const NAV_ICON = { overview: 'dashboard', bookings: 'inbox', runs: 'truck', 'cold-chain': 'snowflake', pods: 'fileCheck', invoices: 'receipt', approvals: 'checklist', compliance: 'certificate', cost: 'coins', settings: 'settings' };
+  const NAV_ICON = { overview: 'dashboard', bookings: 'inbox', read: 'mail', runs: 'truck', 'cold-chain': 'snowflake', pods: 'fileCheck', invoices: 'receipt', approvals: 'checklist', compliance: 'certificate', cost: 'coins', settings: 'settings' };
   const TAB_ROUTES = ['overview', 'bookings', 'runs', 'cold-chain', 'approvals'];
   const MORE_LABEL = 'More';
   let current = '';
@@ -1010,8 +1010,85 @@
     document.querySelectorAll('[data-set="' + t.id + '"]').forEach((o) => { if (o !== el || commit) o.value = o.type === 'number' ? fmtSetting(t, v) : String(v); });
   }
 
+  /* ---------- Read an email (calls the booking service) ---------- */
+  // The one place the service address lives. docker compose serves it here; the field below can point elsewhere.
+  const API_DEFAULT = 'http://127.0.0.1:8000';
+  const API_KEY = 'runsheet-api';
+  const apiBase = () => { try { return localStorage.getItem(API_KEY) || API_DEFAULT; } catch (e) { return API_DEFAULT; } };
+  const TIER_LABEL = { parser: 'Order-form parser', 'small model': 'Local model', 'large model': 'Large model', person: 'A person', duplicate: 'Duplicate, not read again' };
+  // toISOString alone gives the UTC date, which is still yesterday in the early hours of a Sydney or Surat morning.
+  const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  function viewRead(main) {
+    const sample = D.bookings[0];
+    main.innerHTML =
+      '<div class="grid-2">' +
+      section('The email', '<form class="panel read-form" id="read-form" novalidate>' +
+        '<label class="fld"><span>Service address</span><input id="rd-api" type="url" required value="' + esc(apiBase()) + '" spellcheck="false"></label>' +
+        '<label class="fld"><span>Sender</span><input id="rd-sender" type="email" required maxlength="320" value="orders@harbourfresh.example"></label>' +
+        '<label class="fld"><span>Received</span><input id="rd-received" type="date" required value="' + today() + '"></label>' +
+        '<label class="fld"><span>Body</span><textarea id="rd-body" class="draft" rows="8" required maxlength="20000">' + esc(sample.email) + '</textarea></label>' +
+        '<div class="read-actions"><button class="btn btn-primary" type="submit" id="rd-go">' + icon('mail') + 'Read the email</button><span class="sub" id="rd-wait" aria-live="polite"></span></div>' +
+      '</form>', null, 'Sends the email to POST /bookings/read on the booking service and shows what came back.') +
+      section('What the service returned', '<div id="rd-out" aria-live="polite"><div class="panel read-empty"><p class="sub">Nothing read yet. Start the service with docker compose up, then press Read the email.</p></div></div>') +
+      '</div>';
+    $('read-form').addEventListener('submit', (e) => { e.preventDefault(); readEmail(); });
+  }
+  const fieldRows = (pairs) => pairs.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(has(v) && v !== '' ? v : NOT_STATED) + '</dd>').join('');
+  const longDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(',', '');
+  const capital = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+  const noFailures = '<p class="read-ok">' + icon('ok') + '<span>No checks failed.</span></p>';
+  function showReading(r) {
+    const b = r.booking;
+    const tin = r.usage.reduce((n, u) => n + u.tokens_in, 0), tout = r.usage.reduce((n, u) => n + u.tokens_out, 0);
+    const secs = r.usage.reduce((n, u) => n + u.seconds, 0);
+    const checks = r.failed_checks.length ? '<ul class="read-checks">' + r.failed_checks.map((c) => '<li>' + icon('warn') + '<span>' + esc(c) + '</span></li>').join('') + '</ul>' : noFailures;
+    $('rd-out').innerHTML = '<div class="panel read-result"><dl class="read-fields">' +
+      fieldRows([['Settled by', TIER_LABEL[r.settled_by] || r.settled_by]]) +
+      fieldRows(r.usage.length ? [['Tokens', num(tin) + ' in, ' + num(tout) + ' out'], ['Model time', secs.toFixed(1) + ' s']] : [['Tokens', '0, no model was called']]) +
+      '</dl>' +
+      (b ? '<dl class="read-fields read-booking">' + fieldRows([['Customer', b.customer], ['Pickup', b.pickup_suburb], ['Delivery', b.delivery_suburb], ['Date', longDate(b.delivery_date)], ['Pallets', String(b.pallets)], ['Temperature', capital(b.temperature_class)], ['Reference', b.reference]]) + '</dl>'
+        : '<p class="read-none">No booking was made. ' + (r.settled_by === 'duplicate' ? 'The service has read this email before, so it was not read again.' : 'The email goes to a person.') + '</p>') +
+      '<h3 class="read-h">Failed checks</h3>' + checks + '</div>';
+  }
+  const notice = (iconName, text) => '<div class="notice" role="alert">' + icon(iconName) + '<p>' + esc(text) + '</p></div>';
+  function showSample(why) {
+    const s = D.bookings[0];
+    $('rd-out').innerHTML = notice('wifiOff', why + ' Showing the sample reading of booking ' + s.id + ' instead. Start the service with docker compose up and try again.') +
+      '<div class="panel read-result"><dl class="read-fields">' + fieldRows([['Settled by', 'Local model, sample data']]) + '</dl>' +
+      '<dl class="read-fields read-booking">' + fieldRows([['Customer', s.customer], ['Pickup', s.fields.pickup], ['Delivery', s.fields.delivery], ['Date', s.fields.date], ['Pallets', String(s.fields.pallets)], ['Temperature', s.fields.tempClass], ['Reference', s.fields.reference]]) + '</dl>' +
+      '<h3 class="read-h">Failed checks</h3>' + noFailures + '</div>';
+  }
+  async function readEmail() {
+    const form = $('read-form');
+    if (!form.reportValidity()) return;
+    const base = $('rd-api').value.trim().replace(/\/+$/, '');
+    try { if (base === API_DEFAULT) localStorage.removeItem(API_KEY); else localStorage.setItem(API_KEY, base); } catch (e) { /* storage blocked: the address lasts for this visit */ }
+    const go = $('rd-go'), wait = $('rd-wait');
+    go.disabled = true;
+    wait.textContent = 'Reading. The local model can take up to a minute on a laptop.';
+    const body = JSON.stringify({ sender: $('rd-sender').value.trim(), body: $('rd-body').value, received: $('rd-received').value });
+    try {
+      // A short health check first, so a missing service is reported in seconds, not after the model timeout.
+      const up = await fetch(base + '/healthz', { signal: AbortSignal.timeout(4000) }).then((r) => r.ok, () => false);
+      if (!up) { showSample('The booking service at ' + base + ' did not answer.'); return; }
+      const res = await fetch(base + '/bookings/read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, signal: AbortSignal.timeout(150000) });
+      if (!res.ok) {
+        const detail = await res.json().then((j) => (Array.isArray(j.detail) ? j.detail.map((d) => d.msg).join('; ') : j.detail), () => '');
+        // The service is up and refused this email, so a sample reading would hide the reason.
+        $('rd-out').innerHTML = notice('warn', 'The service answered with status ' + res.status + (detail ? ': ' + detail + '.' : '.') + ' Nothing was booked.');
+        return;
+      }
+      showReading(await res.json());
+    } catch (err) {
+      showSample(err && err.name === 'TimeoutError' ? 'The service took longer than 150 seconds.' : 'The booking service at ' + base + ' could not be reached.');
+    } finally {
+      go.disabled = false;
+      wait.textContent = '';
+    }
+  }
+
   /* ---------- Router ---------- */
-  const VIEWS = { overview: viewOverview, bookings: viewBookings, runs: viewRuns, 'cold-chain': viewColdChain, pods: viewPods, invoices: viewInvoices, approvals: viewApprovals, compliance: viewCompliance, cost: viewCost, settings: viewSettings };
+  const VIEWS = { overview: viewOverview, bookings: viewBookings, read: viewRead, runs: viewRuns, 'cold-chain': viewColdChain, pods: viewPods, invoices: viewInvoices, approvals: viewApprovals, compliance: viewCompliance, cost: viewCost, settings: viewSettings };
   /* Slide the side-nav marker to the active link; transform only. */
   function moveNavInd() {
     const a = document.querySelector('#nav a[aria-current="page"]');
