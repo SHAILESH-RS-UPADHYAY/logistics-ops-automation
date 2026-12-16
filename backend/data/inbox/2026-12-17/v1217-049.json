@@ -1,0 +1,7 @@
+{
+  "sender": "tom@summithospitality.example",
+  "received": "2026-12-17T11:23:00+11:00",
+  "subject": "Inbound",
+  "body": "Hi all, inbound was 30 pallets short against the ASN\n\nTom\nDispatch, Summit Hospitality Supply",
+  "message_id": "v1217-049"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "pete@coastalgrocers.example",
+  "received": "2026-12-16T07:19:00+11:00",
+  "subject": "Booking",
+  "body": "Hi SLIC,\nCan you book 21 plts to Acacia Ridge Tue PO COA-4730\nThanks heaps\n\nPete\nDispatch, Coastal Grocers",
+  "message_id": "v1216-009"
+}

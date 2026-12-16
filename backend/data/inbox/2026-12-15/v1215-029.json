@@ -1,0 +1,7 @@
+{
+  "sender": "nikhil@harvestlane.example",
+  "received": "2026-12-15T09:18:00+11:00",
+  "subject": "Pickup request",
+  "body": "FYI, please book\n\n---------- Forwarded message ---------\nFrom: orders@store.example\n\nCan you book 7 pallets to Lytton Monday, PO HAR-4606",
+  "message_id": "v1215-029"
+}

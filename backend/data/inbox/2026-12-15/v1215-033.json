@@ -1,0 +1,7 @@
+{
+  "sender": "mei@ridgewaycold.example",
+  "received": "2026-12-15T09:42:00+11:00",
+  "subject": "Inbound",
+  "body": "Hi all, how many pallets of ours are in the store at the moment? need a count by SKU",
+  "message_id": "v1215-033"
+}

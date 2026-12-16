@@ -1,0 +1,8 @@
+{
+  "sender": "pete@coastalgrocers.example",
+  "received": "2026-12-17T08:52:00+11:00",
+  "subject": "Re: Booking",
+  "body": "Morning,\nwhere is the truck at?\nThanks",
+  "in_reply_to": "v1216-009",
+  "message_id": "v1217-024"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "nikhil@saltbushdairy.example",
+  "received": "2026-12-15T13:46:00+11:00",
+  "subject": "PO SAL-4668",
+  "body": "See below, can you action\n\n---------- Forwarded message ---------\nFrom: orders@client.example\n\nBooking - 21 pallets chill to Regency Park tomorrow, PO SAL-4668",
+  "message_id": "v1215-073"
+}

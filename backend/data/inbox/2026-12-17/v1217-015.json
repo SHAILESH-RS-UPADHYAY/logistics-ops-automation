@@ -1,0 +1,7 @@
+{
+  "sender": "aaron@lakesidepharmacy.example",
+  "received": "2026-12-17T07:57:00+11:00",
+  "subject": "Pickup request",
+  "body": "Hello,\nBooking - 5 plts to Hemmant 23/12 poLAK-4946\nThanks\n\nAaron\nDispatch, Lakeside Pharmacy Depot",
+  "message_id": "v1217-015"
+}

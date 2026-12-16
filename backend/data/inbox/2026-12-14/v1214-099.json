@@ -1,0 +1,7 @@
+{
+  "sender": "kate@southerndairy.example",
+  "received": "2026-12-14T16:23:00+11:00",
+  "subject": "Truck pls",
+  "body": "See below, can you action\n\n---------- Forwarded message ---------\nFrom: orders@store.example\n\n18 pals chill from Dandenong South 16 Dec. Ref SOU-4526",
+  "message_id": "v1214-099"
+}

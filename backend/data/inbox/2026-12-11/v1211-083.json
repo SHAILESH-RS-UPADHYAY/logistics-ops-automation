@@ -1,0 +1,7 @@
+{
+  "sender": "sam@summithospitality.example",
+  "received": "2026-12-11T14:47:00+11:00",
+  "subject": "Delivery",
+  "body": "Hello,\nPO SUM-4278: where is the truck at?\nCheers",
+  "message_id": "v1211-083"
+}

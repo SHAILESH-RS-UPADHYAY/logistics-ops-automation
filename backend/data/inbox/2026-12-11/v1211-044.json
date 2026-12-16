@@ -1,0 +1,8 @@
+{
+  "sender": "tom@murrayvalleyproduce.example",
+  "received": "2026-12-11T10:51:00+11:00",
+  "subject": "Re: Truck pls",
+  "body": "Hello,\ncancel this booking, customer pulled the order\nRegards",
+  "in_reply_to": "v1211-017",
+  "message_id": "v1211-044"
+}

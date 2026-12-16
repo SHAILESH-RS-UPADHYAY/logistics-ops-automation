@@ -1,0 +1,7 @@
+{
+  "sender": "raj@redgumhardware.example",
+  "received": "2026-12-17T13:49:00+11:00",
+  "subject": "Store",
+  "body": "Hi team,\ninbound was 27 pallets short against the ASN",
+  "message_id": "v1217-074"
+}

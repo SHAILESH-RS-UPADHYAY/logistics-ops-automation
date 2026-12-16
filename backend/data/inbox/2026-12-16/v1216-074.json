@@ -1,0 +1,7 @@
+{
+  "sender": "raj@ironbarkmeats.example",
+  "received": "2026-12-16T13:49:00+11:00",
+  "subject": "Delivery window",
+  "body": "Hello,\nPO IRO-4772: receiver wants a between 9 and 11 delivery window\nCheers\n\nRaj\nDispatch, Ironbark Meats",
+  "message_id": "v1216-074"
+}

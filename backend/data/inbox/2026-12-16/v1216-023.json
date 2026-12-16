@@ -1,0 +1,7 @@
+{
+  "sender": "aaron@southerndairy.example",
+  "received": "2026-12-16T08:44:00+11:00",
+  "subject": "Delivery",
+  "body": "Hi team,\nPO SOU-4474: what time will it arrive?\nCheers",
+  "message_id": "v1216-023"
+}

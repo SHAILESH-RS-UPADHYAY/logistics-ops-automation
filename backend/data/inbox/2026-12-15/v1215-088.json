@@ -1,0 +1,7 @@
+{
+  "sender": "pete@coastalgrocers.example",
+  "received": "2026-12-15T15:17:00+11:00",
+  "subject": "Booking",
+  "body": "See below, can you action\n\n---------- Forwarded message ---------\nFrom: orders@client.example\n\nCan you book 22 pallets ambient to Acacia Ridge Wednesday. Ref COA-4687",
+  "message_id": "v1215-088"
+}

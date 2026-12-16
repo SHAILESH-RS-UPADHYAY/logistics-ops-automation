@@ -1,0 +1,7 @@
+{
+  "sender": "pete@northgatefoodmart.example",
+  "received": "2026-12-11T07:21:00+11:00",
+  "subject": "Booking",
+  "body": "Hello,\n11 plts amb to Yatala, date TBC, PO NOR-4121\nCheers\n\nPete\nDispatch, Northgate Foodmart",
+  "message_id": "v1211-009"
+}

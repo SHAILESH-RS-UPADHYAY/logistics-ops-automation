@@ -1,0 +1,8 @@
+{
+  "sender": "kate@coastalgrocers.example",
+  "received": "2026-12-17T10:12:00+11:00",
+  "subject": "Re: Load",
+  "body": "Hi team,\ncan you confirm ETA pls\nCheers\n\n--\nKate | Logistics Coordinator\nCoastal Grocers\nThis email and any attachments are confidential.",
+  "in_reply_to": "v1215-064",
+  "message_id": "v1217-038"
+}

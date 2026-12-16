@@ -1,0 +1,7 @@
+{
+  "sender": "nikhil@harvestlane.example",
+  "received": "2026-12-17T08:41:00+11:00",
+  "subject": "Pickup request",
+  "body": "Hi team,\nPls book 3 x pallets chiller 21 Dec, PO HAR-4970\n\nNikhil\nDispatch, Harvest Lane Organics",
+  "message_id": "v1217-022"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "raj@coastalgrocers.example",
+  "received": "2026-12-14T06:50:00+11:00",
+  "subject": "Booking",
+  "body": "Hello,\nCan you book 6 x pallets from Moorebank to Penrith Wed poCOA-4339\nRegards",
+  "message_id": "v1214-004"
+}

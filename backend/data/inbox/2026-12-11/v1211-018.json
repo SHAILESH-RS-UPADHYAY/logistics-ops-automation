@@ -1,0 +1,7 @@
+{
+  "sender": "mei@harvestlane.example",
+  "received": "2026-12-11T08:14:00+11:00",
+  "subject": "Stock",
+  "body": "Morning,\nhow many pallets of ours are in the store at the moment? need a count by SKU\n\n--\nMei | Logistics Coordinator\nHarvest Lane Organics\nThis email and any attachments are confidential.",
+  "message_id": "v1211-018"
+}

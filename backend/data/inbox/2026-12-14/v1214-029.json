@@ -1,0 +1,8 @@
+{
+  "sender": "tom@southerndairy.example",
+  "received": "2026-12-14T09:20:00+11:00",
+  "subject": "Re: Pickup request",
+  "body": "Hi SLIC,\nNoted, thanks\nCheers",
+  "in_reply_to": "v1211-065",
+  "message_id": "v1214-029"
+}

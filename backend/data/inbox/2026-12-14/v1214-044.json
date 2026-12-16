@@ -1,0 +1,7 @@
+{
+  "sender": "kate@kestrelpharma.example",
+  "received": "2026-12-14T10:50:00+11:00",
+  "subject": "Pickup request",
+  "body": "Morning,\nNeed a truck: 3 plts chilled to Minto 16/12. Ref KES-4439\nThanks heaps\n\nKate\nDispatch, Kestrel Pharma",
+  "message_id": "v1214-044"
+}

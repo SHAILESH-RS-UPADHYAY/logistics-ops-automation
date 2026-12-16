@@ -1,0 +1,7 @@
+{
+  "sender": "jess@southerndairy.example",
+  "received": "2026-12-17T08:08:00+11:00",
+  "subject": "Cancel PO SOU-4690",
+  "body": "Hi team,\nPO SOU-4690 - cancel this booking, customer pulled the order",
+  "message_id": "v1217-017"
+}

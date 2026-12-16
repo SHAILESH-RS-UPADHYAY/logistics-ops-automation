@@ -1,0 +1,8 @@
+{
+  "sender": "tom@southerndairy.example",
+  "received": "2026-12-15T14:17:00+11:00",
+  "subject": "Re: Pickup request",
+  "body": "Morning,\ncancel this booking, customer pulled the order\n\nSent from my phone",
+  "in_reply_to": "v1211-065",
+  "message_id": "v1215-078"
+}

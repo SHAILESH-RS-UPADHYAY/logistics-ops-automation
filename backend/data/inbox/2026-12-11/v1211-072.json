@@ -1,0 +1,7 @@
+{
+  "sender": "nikhil@bigskybakeries.example",
+  "received": "2026-12-11T13:38:00+11:00",
+  "subject": "15/12 load",
+  "body": "FYI, please book\n\n---------- Forwarded message ---------\nFrom: orders@store.example\n\nPls book 3 pals amb from Wetherill Park to Penrith 15/12. Ref BIG-4261",
+  "message_id": "v1211-072"
+}

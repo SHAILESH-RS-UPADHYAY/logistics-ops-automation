@@ -1,0 +1,8 @@
+{
+  "sender": "tom@southerndairy.example",
+  "received": "2026-12-14T13:55:00+11:00",
+  "subject": "Re: Pickup request",
+  "body": "Hi SLIC,\nplease push it back to 16 Dec\n\n--\nTom | Logistics Coordinator\nSouthern Dairy Co-op\nThis email and any attachments are confidential.",
+  "in_reply_to": "v1211-065",
+  "message_id": "v1214-075"
+}

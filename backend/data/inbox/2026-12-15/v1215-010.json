@@ -1,0 +1,7 @@
+{
+  "sender": "sam@summithospitality.example",
+  "received": "2026-12-15T07:29:00+11:00",
+  "subject": "Cancel PO SUM-4278",
+  "body": "Hi SLIC,\nPO SUM-4278 - cancel this booking, customer pulled the order\nThanks\n\nSam\nDispatch, Summit Hospitality Supply",
+  "message_id": "v1215-010"
+}

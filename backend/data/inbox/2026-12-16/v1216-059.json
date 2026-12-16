@@ -1,0 +1,8 @@
+{
+  "sender": "nikhil@northgatefoodmart.example",
+  "received": "2026-12-16T12:19:00+11:00",
+  "subject": "Re: New booking",
+  "body": "Hi team,\ncancel this booking, customer pulled the order\nCheers",
+  "in_reply_to": "v1216-026",
+  "message_id": "v1216-059"
+}

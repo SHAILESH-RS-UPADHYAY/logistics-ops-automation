@@ -1,0 +1,7 @@
+{
+  "sender": "pete@redgumhardware.example",
+  "received": "2026-12-11T10:32:00+11:00",
+  "subject": "Slot",
+  "body": "PO RED-4169: booking a between 9 and 11 time slot for this one",
+  "message_id": "v1211-041"
+}

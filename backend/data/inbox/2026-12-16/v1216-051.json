@@ -1,0 +1,7 @@
+{
+  "sender": "nikhil@murrayvalleyproduce.example",
+  "received": "2026-12-16T11:33:00+11:00",
+  "subject": "Store",
+  "body": "Morning,\ninbound was 25 pallets short against the ASN",
+  "message_id": "v1216-051"
+}

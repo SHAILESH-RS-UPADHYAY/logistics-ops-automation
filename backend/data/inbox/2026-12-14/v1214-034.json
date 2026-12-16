@@ -1,0 +1,7 @@
+{
+  "sender": "sam@southerndairy.example",
+  "received": "2026-12-14T09:53:00+11:00",
+  "subject": "Pickup request",
+  "body": "Pls arrange\n\n---------- Forwarded message ---------\nFrom: orders@client.example\n\nPls book 20 plts to Botany Wednesday. Ref SOU-4412",
+  "message_id": "v1214-034"
+}

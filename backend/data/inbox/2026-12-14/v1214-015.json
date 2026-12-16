@@ -1,0 +1,7 @@
+{
+  "sender": "dan@redgumhardware.example",
+  "received": "2026-12-14T07:57:00+11:00",
+  "subject": "Booking",
+  "body": "FYI, please book\n\n---------- Forwarded message ---------\nFrom: orders@store.example\n\n5 pals to Erskine Park 16 Dec poRED-4356",
+  "message_id": "v1214-015"
+}

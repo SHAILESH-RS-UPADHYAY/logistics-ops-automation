@@ -1,0 +1,7 @@
+{
+  "sender": "tom@coastalgrocers.example",
+  "received": "2026-12-15T10:16:00+11:00",
+  "subject": "Inbound",
+  "body": "stock on hand report for our Gepps Cross lines please\nRegards",
+  "message_id": "v1215-038"
+}

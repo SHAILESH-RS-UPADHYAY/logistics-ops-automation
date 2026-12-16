@@ -1,0 +1,7 @@
+{
+  "sender": "pete@lakesidepharmacy.example",
+  "received": "2026-12-14T10:24:00+11:00",
+  "subject": "Store",
+  "body": "Hi team,\nhow many pallets of ours are in the store at the moment? need a count by SKU",
+  "message_id": "v1214-040"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "pete@ridgewaycold.example",
+  "received": "2026-12-14T10:45:00+11:00",
+  "subject": "Pickup request",
+  "body": "Need a truck: 16 pallets to Truganina 18/12, PO RID-4430\n\nPete\nDispatch, Ridgeway Cold Stores",
+  "message_id": "v1214-043"
+}

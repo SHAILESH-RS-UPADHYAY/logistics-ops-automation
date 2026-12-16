@@ -1,0 +1,7 @@
+{
+  "sender": "aaron@bluegumbev.example",
+  "received": "2026-12-15T13:32:00+11:00",
+  "subject": "New booking",
+  "body": "Hello,\nBooking - 7 x pallets to Fyshwick Thu, PO BLU-4664\nRegards\n\nAaron\nDispatch, Bluegum Beverages",
+  "message_id": "v1215-071"
+}

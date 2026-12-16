@@ -1,0 +1,2205 @@
+{
+  "run_at": "2026-12-16T20:10:53+00:00",
+  "days": [
+    {
+      "day": "2026-12-11",
+      "wall_seconds": 332.2,
+      "emails": 100,
+      "created": 27,
+      "updated": 8,
+      "cancelled": 3,
+      "manual_review": 24,
+      "duplicates": 1,
+      "filed": 37,
+      "by_label": {
+        "storage": 2,
+        "booking_change": 13,
+        "new_booking": 18,
+        "cancellation": 5,
+        "warehouse": 5,
+        "local": 18,
+        "confirmation_or_old_thread": 10,
+        "tracking_eta": 10,
+        "linehaul": 6,
+        "inquiry": 7,
+        "time_slot": 4,
+        "cross_dock": 1
+      },
+      "by_team": {
+        "booking team": 49,
+        "manual review": 24,
+        "warehouse team": 5,
+        "customer service": 17,
+        "linehaul team": 4
+      },
+      "rules_only": 37,
+      "model_calls": 65,
+      "tokens_in": 15510,
+      "tokens_out": 4651,
+      "seconds": 332.15
+    },
+    {
+      "day": "2026-12-14",
+      "wall_seconds": 342.9,
+      "emails": 100,
+      "created": 21,
+      "updated": 8,
+      "cancelled": 4,
+      "manual_review": 28,
+      "duplicates": 1,
+      "filed": 38,
+      "by_label": {
+        "cancellation": 5,
+        "new_booking": 23,
+        "local": 14,
+        "storage": 2,
+        "booking_change": 13,
+        "inquiry": 6,
+        "confirmation_or_old_thread": 17,
+        "cross_dock": 2,
+        "linehaul": 3,
+        "tracking_eta": 8,
+        "warehouse": 4,
+        "time_slot": 1,
+        "other": 1
+      },
+      "by_team": {
+        "booking team": 51,
+        "manual review": 28,
+        "customer service": 15,
+        "warehouse team": 4,
+        "linehaul team": 1
+      },
+      "rules_only": 35,
+      "model_calls": 71,
+      "tokens_in": 16732,
+      "tokens_out": 4797,
+      "seconds": 342.84
+    },
+    {
+      "day": "2026-12-15",
+      "wall_seconds": 337.6,
+      "emails": 100,
+      "created": 30,
+      "updated": 9,
+      "cancelled": 2,
+      "manual_review": 17,
+      "duplicates": 1,
+      "filed": 41,
+      "by_label": {
+        "inquiry": 6,
+        "cancellation": 5,
+        "tracking_eta": 7,
+        "local": 21,
+        "confirmation_or_old_thread": 14,
+        "booking_change": 14,
+        "new_booking": 11,
+        "linehaul": 5,
+        "storage": 3,
+        "warehouse": 7,
+        "cross_dock": 1,
+        "time_slot": 4,
+        "other": 1
+      },
+      "by_team": {
+        "customer service": 18,
+        "booking team": 57,
+        "manual review": 17,
+        "warehouse team": 7
+      },
+      "rules_only": 37,
+      "model_calls": 72,
+      "tokens_in": 16855,
+      "tokens_out": 4704,
+      "seconds": 337.61
+    },
+    {
+      "day": "2026-12-16",
+      "wall_seconds": 341.9,
+      "emails": 100,
+      "created": 34,
+      "updated": 10,
+      "cancelled": 4,
+      "manual_review": 14,
+      "duplicates": 1,
+      "filed": 37,
+      "by_label": {
+        "cross_dock": 4,
+        "confirmation_or_old_thread": 12,
+        "booking_change": 14,
+        "local": 22,
+        "tracking_eta": 9,
+        "linehaul": 8,
+        "inquiry": 6,
+        "time_slot": 4,
+        "cancellation": 5,
+        "new_booking": 9,
+        "warehouse": 5,
+        "other": 1
+      },
+      "by_team": {
+        "booking team": 60,
+        "manual review": 14,
+        "customer service": 20,
+        "warehouse team": 5
+      },
+      "rules_only": 35,
+      "model_calls": 66,
+      "tokens_in": 15882,
+      "tokens_out": 4756,
+      "seconds": 341.84
+    },
+    {
+      "day": "2026-12-17",
+      "wall_seconds": 335.0,
+      "emails": 100,
+      "created": 28,
+      "updated": 8,
+      "cancelled": 2,
+      "manual_review": 24,
+      "duplicates": 1,
+      "filed": 37,
+      "by_label": {
+        "new_booking": 18,
+        "local": 17,
+        "confirmation_or_old_thread": 11,
+        "booking_change": 11,
+        "tracking_eta": 10,
+        "inquiry": 6,
+        "time_slot": 4,
+        "linehaul": 6,
+        "cancellation": 5,
+        "cross_dock": 4,
+        "warehouse": 5,
+        "storage": 1,
+        "other": 1
+      },
+      "by_team": {
+        "manual review": 24,
+        "booking team": 49,
+        "customer service": 17,
+        "linehaul team": 4,
+        "warehouse team": 5
+      },
+      "rules_only": 38,
+      "model_calls": 65,
+      "tokens_in": 15504,
+      "tokens_out": 4728,
+      "seconds": 334.96
+    }
+  ],
+  "summary": {
+    "emails": 500,
+    "label_right": 473,
+    "team_right": 386,
+    "action_right": 400,
+    "bookings_expected": 204,
+    "bookings_created_correctly": 116,
+    "fields_right": 815,
+    "fields_checked": 840,
+    "service_right": 139,
+    "updates_expected": 94,
+    "updates_matched": 58,
+    "wrong_bookings_created": 24,
+    "wrong_booking_ids": [
+      "v1211-011",
+      "v1211-052",
+      "v1211-075",
+      "v1211-097",
+      "v1214-004",
+      "v1214-027",
+      "v1214-071",
+      "v1214-099",
+      "v1215-009",
+      "v1215-023",
+      "v1215-063",
+      "v1215-073",
+      "v1215-080",
+      "v1216-018",
+      "v1216-028",
+      "v1216-029",
+      "v1216-048",
+      "v1216-058",
+      "v1216-069",
+      "v1216-070",
+      "v1216-088",
+      "v1216-099",
+      "v1217-015",
+      "v1217-030"
+    ],
+    "manual_review": 107,
+    "manual_review_expected": 13,
+    "rules_only": 182,
+    "tokens_in": 80483,
+    "tokens_out": 23636,
+    "seconds": 1689.4,
+    "misses": [
+      {
+        "id": "v1211-002",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-003",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ridgeway Cold Stores ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-004",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-006",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-010",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-011",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"11 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-013",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-028",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ironbark Meats ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-032",
+        "label": "time_slot",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"delivery window\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-036",
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"prices\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-040",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"thanks\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-042",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-048",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery suburb is missing or not in master data",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-052",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"6 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-055",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-060",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-064",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-065",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-072",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-075",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"12 x pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-078",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Summit Hospitality Supply ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-079",
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"where is the\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-080",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harvest Lane Organics ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-082",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-083",
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"where is the\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-085",
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"prices\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-088",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Summit Hospitality Supply ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-090",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-097",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"4 x pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1211-099",
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "no field changed",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-002",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-004",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"6 x pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-006",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Saltbush Dairy ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-012",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"thanks\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-013",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-015",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-016",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-019",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-021",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"thanks\"",
+        "expected": {
+          "label": "warehouse",
+          "team": "warehouse team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-025",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-027",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"16 plts\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-030",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-031",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-034",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-035",
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "no field changed",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-036",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-037",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-039",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Glacier Ice Co ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-041",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-043",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ridgeway Cold Stores ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-046",
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"prices\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-049",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-052",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-056",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-057",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harvest Lane Organics ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-058",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Tasman Fresh Imports ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-065",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-068",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-071",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"3 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-073",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Saltbush Dairy ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-075",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-078",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-082",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-085",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"thanks\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-090",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-093",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Tasman Fresh Imports ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-094",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "the reader saw a change, not one new booking",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-098",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ironbark Meats ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1214-099",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "small model (0.95)",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-009",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"9 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-010",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-012",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-023",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"9 pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-024",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-029",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-035",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-039",
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "no field changed",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-044",
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"prices\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-046",
+        "label": "warehouse",
+        "team": "warehouse team",
+        "status": "filed",
+        "reason": "small model (0.90)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-048",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-049",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-052",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-057",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-059",
+        "label": "warehouse",
+        "team": "warehouse team",
+        "status": "filed",
+        "reason": "small model (0.90)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-060",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-062",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-063",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"21 x pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-068",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ridgeway Cold Stores ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-072",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-073",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "small model (0.95)",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-078",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-080",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "small model (0.95)",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-088",
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "no field changed",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-089",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-093",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1215-094",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-005",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-015",
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"prices\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-018",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"6 pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-028",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"9 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-029",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"3 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-032",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ironbark Meats ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-035",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Summit Hospitality Supply ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-046",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-047",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-048",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"3 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-058",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"12 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-061",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-067",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Summit Hospitality Supply ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-069",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"21 x pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-070",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"21 pals\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-073",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"thanks\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-076",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-078",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Tasman Fresh Imports ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-080",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-082",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Tasman Fresh Imports ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-087",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-088",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"17 pallets\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-093",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ridgeway Cold Stores ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-095",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harvest Lane Organics ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-096",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (4 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1216-099",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"1 plts\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-001",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-006",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-007",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Saltbush Dairy ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-015",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"5 plts\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-017",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-018",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "the reader saw a change, not one new booking",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-019",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-023",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-027",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Glacier Ice Co ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-030",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"6 plts\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-032",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ironbark Meats ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-033",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "the reader saw a change, not one new booking",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-034",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-036",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harvest Lane Organics ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-040",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says chilled, Ridgeway Cold Stores ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-043",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (3 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-048",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-060",
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"prices\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-061",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-063",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-071",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-076",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-078",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "delivery date is missing, unclear or in the past",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-084",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ridgeway Cold Stores ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-095",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (2 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": null
+        }
+      },
+      {
+        "id": "v1217-096",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": null
+        }
+      }
+    ]
+  },
+  "statuses_per_day": {
+    "1211": {
+      "booked": 27,
+      "review": 24,
+      "updated": 8,
+      "filed": 37,
+      "cancelled": 3,
+      "duplicate": 1
+    },
+    "1214": {
+      "cancelled": 4,
+      "review": 28,
+      "booked": 21,
+      "updated": 8,
+      "filed": 38,
+      "duplicate": 1
+    },
+    "1215": {
+      "filed": 41,
+      "cancelled": 2,
+      "booked": 30,
+      "updated": 9,
+      "review": 17,
+      "duplicate": 1
+    },
+    "1216": {
+      "booked": 34,
+      "filed": 37,
+      "updated": 10,
+      "review": 14,
+      "cancelled": 4,
+      "duplicate": 1
+    },
+    "1217": {
+      "review": 24,
+      "booked": 28,
+      "filed": 37,
+      "updated": 8,
+      "duplicate": 1,
+      "cancelled": 2
+    }
+  }
+}

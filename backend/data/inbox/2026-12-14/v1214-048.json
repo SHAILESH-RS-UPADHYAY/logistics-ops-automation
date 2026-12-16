@@ -1,0 +1,7 @@
+{
+  "sender": "raj@northgatefoodmart.example",
+  "received": "2026-12-14T11:13:00+11:00",
+  "subject": "Cancel PO NOR-4138",
+  "body": "Hi all, PO NOR-4138 - please cancel this one\n\nRaj\nDispatch, Northgate Foodmart",
+  "message_id": "v1214-048"
+}

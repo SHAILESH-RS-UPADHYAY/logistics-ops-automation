@@ -1,0 +1,8 @@
+{
+  "sender": "pete@lakesidepharmacy.example",
+  "received": "2026-12-14T09:26:00+11:00",
+  "subject": "Re: Pickup request",
+  "body": "Hi team,\ncan we get a between 9 and 11 slot at the dock?\nta\n\n--\nPete | Logistics Coordinator\nLakeside Pharmacy Depot\nThis email and any attachments are confidential.",
+  "in_reply_to": "v1211-052",
+  "message_id": "v1214-030"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "kate@summithospitality.example",
+  "received": "2026-12-17T14:42:00+11:00",
+  "subject": "Pickup request",
+  "body": "FYI, please book\n\n---------- Forwarded message ---------\nFrom: orders@retailer.example\n\n39 pallets frozen to Kewdale Friday PO SUM-5099",
+  "message_id": "v1217-083"
+}

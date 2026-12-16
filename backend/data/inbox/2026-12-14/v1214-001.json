@@ -1,0 +1,7 @@
+{
+  "sender": "jess@coastalgrocers.example",
+  "received": "2026-12-14T06:32:00+11:00",
+  "subject": "Cancel PO COA-4207",
+  "body": "Hello,\nPO COA-4207 - please cancel this one\n\nSent from my phone",
+  "message_id": "v1214-001"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "sam@harvestlane.example",
+  "received": "2026-12-16T11:54:00+11:00",
+  "subject": "Stock",
+  "body": "Hi all, 2 cartons damaged in the store, can the warehouse check\nta\n\nSam\nDispatch, Harvest Lane Organics",
+  "message_id": "v1216-055"
+}

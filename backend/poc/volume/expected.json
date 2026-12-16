@@ -1,0 +1,5528 @@
+{
+  "v1211-001": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-17",
+      "pallets": 20,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-002": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "pallets": 11
+    },
+    "kind": "change"
+  },
+  "v1211-003": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-15",
+      "pallets": 18,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-004": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "storage",
+    "matches": "v1211-003",
+    "kind": "cancel"
+  },
+  "v1211-005": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "delivery_date": "2026-12-14"
+    },
+    "kind": "change"
+  },
+  "v1211-006": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "pallets": 20
+    },
+    "kind": "change"
+  },
+  "v1211-007": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "a date still to be confirmed",
+    "kind": "new"
+  },
+  "v1211-008": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1211-009": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "a date still to be confirmed",
+    "kind": "new"
+  },
+  "v1211-010": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-17",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-011": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-012": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1211-013": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-010",
+    "changes": {
+      "pallets": 5
+    },
+    "kind": "change"
+  },
+  "v1211-014": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Yatala",
+      "delivery_date": "2026-12-15",
+      "pallets": 3,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-015": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-016": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-017": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-15",
+      "pallets": 5,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-018": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1211-019": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-17",
+      "pallets": 7,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-020": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-019",
+    "kind": "tracking"
+  },
+  "v1211-021": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-15",
+      "pallets": 4,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-022": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-15",
+      "pallets": 8,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-023": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-017",
+    "changes": {
+      "delivery_date": "2026-12-17"
+    },
+    "kind": "change"
+  },
+  "v1211-024": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-16",
+      "pallets": 4,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-025": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1211-026": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-024",
+    "kind": "slot"
+  },
+  "v1211-027": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-14",
+      "pallets": 10,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-028": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-17",
+      "pallets": 10,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-029": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-021",
+    "kind": "tracking"
+  },
+  "v1211-030": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1211-021",
+    "kind": "cancel"
+  },
+  "v1211-031": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-17",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-032": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-010",
+    "kind": "slot"
+  },
+  "v1211-033": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "pallets": 1
+    },
+    "kind": "change"
+  },
+  "v1211-034": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1211-031",
+    "kind": "cancel"
+  },
+  "v1211-035": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-15",
+      "pallets": 19,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-036": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1211-037": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-15",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-038": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-039": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-001",
+    "kind": "slot"
+  },
+  "v1211-040": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-028",
+    "kind": "slot"
+  },
+  "v1211-041": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-027",
+    "kind": "slot"
+  },
+  "v1211-042": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-15",
+      "pallets": 10,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-043": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-044": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1211-017",
+    "kind": "cancel"
+  },
+  "v1211-045": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-17",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-046": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1211-047": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-048": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-14",
+      "pallets": 5,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-049": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-037",
+    "changes": {
+      "delivery_date": "2026-12-14"
+    },
+    "kind": "change"
+  },
+  "v1211-050": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1211-051": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Acacia Ridge",
+      "delivery_date": "2026-12-14",
+      "pallets": 9,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-052": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-14",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-053": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "the account does not ship that temperature",
+    "kind": "new"
+  },
+  "v1211-054": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-16",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-055": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-17",
+      "pallets": 22,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-056": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1211-057": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-022",
+    "kind": "tracking"
+  },
+  "v1211-058": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-024",
+    "kind": "tracking"
+  },
+  "v1211-059": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1211-060": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-048",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1211-061": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-16",
+      "pallets": 2,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-062": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-063": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1211-064": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1211-010",
+    "kind": "cancel"
+  },
+  "v1211-065": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-14",
+      "pallets": 14,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-066": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-051",
+    "changes": {
+      "pallets": 2
+    },
+    "kind": "change"
+  },
+  "v1211-067": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-14",
+      "pallets": 18,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-068": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-16",
+      "pallets": 4,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-069": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "a date still to be confirmed",
+    "kind": "new"
+  },
+  "v1211-070": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-071": {
+    "label": "",
+    "team": "",
+    "status": "duplicate",
+    "service": null,
+    "matches": "v1211-054",
+    "kind": "resend"
+  },
+  "v1211-072": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-15",
+      "pallets": 3,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-073": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-035",
+    "kind": "tracking"
+  },
+  "v1211-074": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-011",
+    "kind": "tracking"
+  },
+  "v1211-075": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Somerton",
+      "delivery_date": "2026-12-14",
+      "pallets": 12,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-076": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-16",
+      "pallets": 5,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-077": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1211-078": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-15",
+      "pallets": 11,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-079": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-048",
+    "kind": "tracking"
+  },
+  "v1211-080": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-14",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-081": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-024",
+    "changes": {
+      "delivery_date": "2026-12-14"
+    },
+    "kind": "change"
+  },
+  "v1211-082": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-15",
+      "pallets": 14,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-083": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-078",
+    "kind": "tracking"
+  },
+  "v1211-084": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-16",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-085": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1211-086": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-045",
+    "changes": {
+      "pallets": 9
+    },
+    "kind": "change"
+  },
+  "v1211-087": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-15",
+      "pallets": 1,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-088": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-17",
+      "pallets": 8,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-089": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-14",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-090": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-14",
+      "pallets": 16,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1211-091": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1211-092": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-087",
+    "kind": "tracking"
+  },
+  "v1211-093": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-094": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1211-095": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "two bookings in one email",
+    "kind": "new"
+  },
+  "v1211-096": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Blacktown",
+      "delivery_date": "2026-12-16",
+      "pallets": 10,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1211-097": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-17",
+      "pallets": 4,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-098": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Minto",
+      "delivery_date": "2026-12-15",
+      "pallets": 8,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1211-099": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-051",
+    "changes": {
+      "delivery_date": "2026-12-15"
+    },
+    "kind": "change"
+  },
+  "v1211-100": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-097",
+    "kind": "tracking"
+  },
+  "v1214-001": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1211-051",
+    "kind": "cancel"
+  },
+  "v1214-002": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-16",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-003": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-16",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-004": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-16",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-005": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 20,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-006": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-18",
+      "pallets": 18,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-007": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-045",
+    "changes": {
+      "pallets": 6
+    },
+    "kind": "change"
+  },
+  "v1214-008": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-054",
+    "changes": {
+      "delivery_date": "2026-12-15"
+    },
+    "kind": "change"
+  },
+  "v1214-009": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1214-010": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1214-011": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-012": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-055",
+    "kind": "slot"
+  },
+  "v1214-013": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 1,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-014": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "the account does not ship that temperature",
+    "kind": "new"
+  },
+  "v1214-015": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Erskine Park",
+      "delivery_date": "2026-12-16",
+      "pallets": 5,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1214-016": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-002",
+    "kind": "slot"
+  },
+  "v1214-017": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-18",
+      "pallets": 14,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-018": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-18",
+      "pallets": 13,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-019": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-17",
+      "pallets": 22,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-020": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1214-021": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1214-022": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "a date still to be confirmed",
+    "kind": "new"
+  },
+  "v1214-023": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-035",
+    "changes": {
+      "pallets": 1
+    },
+    "kind": "change"
+  },
+  "v1214-024": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-027",
+    "changes": {
+      "delivery_date": "2026-12-15"
+    },
+    "kind": "change"
+  },
+  "v1214-025": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-15",
+      "pallets": 8,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-026": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-017",
+    "kind": "tracking"
+  },
+  "v1214-027": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 16,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-028": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-17",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-029": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-030": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-052",
+    "kind": "slot"
+  },
+  "v1214-031": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-15",
+      "pallets": 18,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-032": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-033": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-034": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-16",
+      "pallets": 20,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-035": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-027",
+    "changes": {
+      "delivery_date": "2026-12-15"
+    },
+    "kind": "change"
+  },
+  "v1214-036": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-006",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1214-037": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1214-031",
+    "kind": "cancel"
+  },
+  "v1214-038": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1211-098",
+    "kind": "cancel"
+  },
+  "v1214-039": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-16",
+      "pallets": 3,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-040": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1214-041": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-15",
+      "pallets": 21,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-042": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1214-043": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 16,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-044": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Minto",
+      "delivery_date": "2026-12-16",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-045": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-17",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-046": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1214-047": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Yatala",
+      "delivery_date": "2026-12-15",
+      "pallets": 2,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1214-048": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1211-014",
+    "kind": "cancel"
+  },
+  "v1214-049": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1214-043",
+    "changes": {
+      "delivery_date": "2026-12-15"
+    },
+    "kind": "change"
+  },
+  "v1214-050": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-027",
+    "kind": "tracking"
+  },
+  "v1214-051": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-097",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1214-052": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-039",
+    "kind": "tracking"
+  },
+  "v1214-053": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1214-054": {
+    "label": "",
+    "team": "",
+    "status": "duplicate",
+    "service": null,
+    "matches": "v1214-006",
+    "kind": "resend"
+  },
+  "v1214-055": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-015",
+    "kind": "tracking"
+  },
+  "v1214-056": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-076",
+    "kind": "tracking"
+  },
+  "v1214-057": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-18",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-058": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-15",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-059": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1214-060": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1214-061": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-062": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-18",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-063": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1214-064": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-067",
+    "kind": "slot"
+  },
+  "v1214-065": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-18",
+      "pallets": 8,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-066": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-067": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-068": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Minto",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-069": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-15",
+      "pallets": 21,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1214-070": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-033",
+    "kind": "tracking"
+  },
+  "v1214-071": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-16",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-072": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-073": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-15",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-074": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-075": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-065",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1214-076": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-17",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-077": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-019",
+    "kind": "tracking"
+  },
+  "v1214-078": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-15",
+      "pallets": 20,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-079": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-039",
+    "kind": "tracking"
+  },
+  "v1214-080": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1214-081": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-067",
+    "kind": "tracking"
+  },
+  "v1214-082": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-039",
+    "changes": {
+      "delivery_date": "2026-12-18"
+    },
+    "kind": "change"
+  },
+  "v1214-083": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Erskine Park",
+      "delivery_date": "2026-12-15",
+      "pallets": 9,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1214-084": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-085": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-083",
+    "kind": "slot"
+  },
+  "v1214-086": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-087": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1211-089",
+    "changes": {
+      "delivery_date": "2026-12-18"
+    },
+    "kind": "change"
+  },
+  "v1214-088": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-076",
+    "kind": "tracking"
+  },
+  "v1214-089": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-16",
+      "pallets": 8,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1214-090": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-17",
+      "pallets": 14,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1214-091": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-075",
+    "changes": {
+      "pallets": 2
+    },
+    "kind": "change"
+  },
+  "v1214-092": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1214-093": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-16",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-094": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-006",
+    "changes": {
+      "pallets": 22
+    },
+    "kind": "change"
+  },
+  "v1214-095": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-17",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-096": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "pallets": 15
+    },
+    "kind": "change"
+  },
+  "v1214-097": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1211-022",
+    "kind": "cancel"
+  },
+  "v1214-098": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-16",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-099": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-16",
+      "pallets": 18,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1214-100": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-001": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1215-002": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1214-089",
+    "kind": "cancel"
+  },
+  "v1215-003": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-003",
+    "kind": "tracking"
+  },
+  "v1215-004": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-18",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-005": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "cross_dock",
+    "matches": "v1214-017",
+    "kind": "cancel"
+  },
+  "v1215-006": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-007": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-16",
+      "pallets": 19,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-008": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-100",
+    "changes": {
+      "pallets": 11
+    },
+    "kind": "change"
+  },
+  "v1215-009": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 9,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-010": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1211-078",
+    "kind": "cancel"
+  },
+  "v1215-011": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1215-012": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-21",
+      "pallets": 20,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-013": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1215-014": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-17",
+      "pallets": 20,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-015": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-21",
+      "pallets": 1,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-016": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-21",
+      "pallets": 14,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-017": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-18",
+      "pallets": 5,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-018": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1215-019": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1211-001",
+    "changes": {
+      "pallets": 8
+    },
+    "kind": "change"
+  },
+  "v1215-020": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-095",
+    "kind": "tracking"
+  },
+  "v1215-021": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-21",
+      "pallets": 2,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-022": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1215-023": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-18",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-024": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "storage",
+    "matches": "v1214-013",
+    "kind": "cancel"
+  },
+  "v1215-025": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Acacia Ridge",
+      "delivery_date": "2026-12-18",
+      "pallets": 5,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-026": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1215-027": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-028": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-029": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-21",
+      "pallets": 7,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-030": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-062",
+    "changes": {
+      "pallets": 2
+    },
+    "kind": "change"
+  },
+  "v1215-031": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-088",
+    "kind": "tracking"
+  },
+  "v1215-032": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1215-033": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1215-034": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-009",
+    "changes": {
+      "delivery_date": "2026-12-21"
+    },
+    "kind": "change"
+  },
+  "v1215-035": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1214-019",
+    "changes": {
+      "pallets": 14
+    },
+    "kind": "change"
+  },
+  "v1215-036": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-007",
+    "changes": {
+      "delivery_date": "2026-12-17"
+    },
+    "kind": "change"
+  },
+  "v1215-037": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Yatala",
+      "delivery_date": "2026-12-17",
+      "pallets": 12,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-038": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1215-039": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-076",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1215-040": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-21",
+      "pallets": 13,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-041": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-042": {
+    "label": "",
+    "team": "",
+    "status": "duplicate",
+    "service": null,
+    "matches": "v1215-017",
+    "kind": "resend"
+  },
+  "v1215-043": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-21",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-044": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1215-045": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 3,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-046": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-040",
+    "changes": {
+      "pallets": 21
+    },
+    "kind": "change"
+  },
+  "v1215-047": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-048": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-007",
+    "kind": "tracking"
+  },
+  "v1215-049": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-006",
+    "kind": "tracking"
+  },
+  "v1215-050": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-051": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-18",
+      "pallets": 3,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-052": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-028",
+    "kind": "tracking"
+  },
+  "v1215-053": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1214-018",
+    "changes": {
+      "pallets": 7
+    },
+    "kind": "change"
+  },
+  "v1215-054": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "more than one vehicle carries",
+    "kind": "new"
+  },
+  "v1215-055": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1215-056": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-21",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-057": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 13,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-058": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-059": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-007",
+    "changes": {
+      "pallets": 2
+    },
+    "kind": "change"
+  },
+  "v1215-060": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-072",
+    "kind": "slot"
+  },
+  "v1215-061": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-098",
+    "kind": "tracking"
+  },
+  "v1215-062": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1214-019",
+    "changes": {
+      "delivery_date": "2026-12-16"
+    },
+    "kind": "change"
+  },
+  "v1215-063": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Botany",
+      "delivery_date": "2026-12-21",
+      "pallets": 21,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-064": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-21",
+      "pallets": 13,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-065": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-066": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-061",
+    "kind": "slot"
+  },
+  "v1215-067": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "a date still to be confirmed",
+    "kind": "new"
+  },
+  "v1215-068": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-21",
+      "pallets": 7,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-069": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-043",
+    "changes": {
+      "delivery_date": "2026-12-17"
+    },
+    "kind": "change"
+  },
+  "v1215-070": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 6,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-071": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-17",
+      "pallets": 7,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-072": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-068",
+    "changes": {
+      "pallets": 4
+    },
+    "kind": "change"
+  },
+  "v1215-073": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-16",
+      "pallets": 21,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-074": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-058",
+    "changes": {
+      "pallets": 4
+    },
+    "kind": "change"
+  },
+  "v1215-075": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-21",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-076": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-051",
+    "kind": "slot"
+  },
+  "v1215-077": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-078": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1211-065",
+    "kind": "cancel"
+  },
+  "v1215-079": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-18",
+      "pallets": 4,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-080": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-16",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-081": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-045",
+    "kind": "tracking"
+  },
+  "v1215-082": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "more than one vehicle carries",
+    "kind": "new"
+  },
+  "v1215-083": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-083",
+    "changes": {
+      "delivery_date": "2026-12-17"
+    },
+    "kind": "change"
+  },
+  "v1215-084": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-100",
+    "kind": "slot"
+  },
+  "v1215-085": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-086": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-087": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-17",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-088": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Acacia Ridge",
+      "delivery_date": "2026-12-16",
+      "pallets": 22,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-089": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-18",
+      "pallets": 19,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-090": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-041",
+    "kind": "slot"
+  },
+  "v1215-091": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-17",
+      "pallets": 4,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-092": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-007",
+    "kind": "tracking"
+  },
+  "v1215-093": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-17",
+      "pallets": 10,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1215-094": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-18",
+      "pallets": 11,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1215-095": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1215-096": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "two bookings in one email",
+    "kind": "new"
+  },
+  "v1215-097": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-027",
+    "kind": "tracking"
+  },
+  "v1215-098": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1215-099": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-16",
+      "pallets": 7,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1215-100": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-16",
+      "pallets": 17,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-001": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-22",
+      "pallets": 11,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-002": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-003": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-043",
+    "changes": {
+      "delivery_date": "2026-12-21"
+    },
+    "kind": "change"
+  },
+  "v1216-004": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Blacktown",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-005": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-006",
+    "changes": {
+      "pallets": 5
+    },
+    "kind": "change"
+  },
+  "v1216-006": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-080",
+    "kind": "tracking"
+  },
+  "v1216-007": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-22",
+      "pallets": 4,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-008": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-009": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Acacia Ridge",
+      "delivery_date": "2026-12-22",
+      "pallets": 21,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-010": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1216-011": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-028",
+    "kind": "slot"
+  },
+  "v1216-012": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-003",
+    "changes": {
+      "pallets": 7
+    },
+    "kind": "change"
+  },
+  "v1216-013": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1216-014": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-015": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1216-016": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-22",
+      "pallets": 10,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-017": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1215-058",
+    "kind": "cancel"
+  },
+  "v1216-018": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Somerton",
+      "delivery_date": "2026-12-18",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-019": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-039",
+    "kind": "tracking"
+  },
+  "v1216-020": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-021": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-022": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-056",
+    "kind": "tracking"
+  },
+  "v1216-023": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-076",
+    "kind": "tracking"
+  },
+  "v1216-024": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-18",
+      "pallets": 3,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1216-025": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1214-071",
+    "changes": {
+      "delivery_date": "2026-12-22"
+    },
+    "kind": "change"
+  },
+  "v1216-026": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Yatala",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-027": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-22",
+      "pallets": 11,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-028": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-18",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-029": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-030": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-22",
+      "pallets": 1,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-031": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-18",
+      "pallets": 6,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-032": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-22",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-033": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1214-033",
+    "changes": {
+      "pallets": 16
+    },
+    "kind": "change"
+  },
+  "v1216-034": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-088",
+    "kind": "slot"
+  },
+  "v1216-035": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-18",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-036": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Minto",
+      "delivery_date": "2026-12-21",
+      "pallets": 7,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-037": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1216-038": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1216-018",
+    "kind": "cancel"
+  },
+  "v1216-039": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-040",
+    "kind": "tracking"
+  },
+  "v1216-040": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-041": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-042": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-22",
+      "pallets": 14,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-043": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1216-044": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-045": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Erskine Park",
+      "delivery_date": "2026-12-22",
+      "pallets": 10,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-046": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-22",
+      "pallets": 12,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1216-047": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1215-089",
+    "changes": {
+      "delivery_date": "2026-12-21"
+    },
+    "kind": "change"
+  },
+  "v1216-048": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Northgate Foodmart",
+      "pickup_suburb": "Brendale",
+      "delivery_suburb": "Rocklea",
+      "delivery_date": "2026-12-17",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-049": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1211-097",
+    "changes": {
+      "pallets": 5
+    },
+    "kind": "change"
+  },
+  "v1216-050": {
+    "label": "",
+    "team": "",
+    "status": "duplicate",
+    "service": null,
+    "matches": "v1216-029",
+    "kind": "resend"
+  },
+  "v1216-051": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1216-052": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1216-053": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1216-054": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1216-055": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1216-056": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-080",
+    "kind": "tracking"
+  },
+  "v1216-057": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Kestrel Pharma",
+      "pickup_suburb": "Eastern Creek",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-22",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-058": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-22",
+      "pallets": 12,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-059": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1216-026",
+    "kind": "cancel"
+  },
+  "v1216-060": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-061": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "cross_dock",
+    "matches": "v1214-093",
+    "changes": {
+      "pallets": 21
+    },
+    "kind": "change"
+  },
+  "v1216-062": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-063": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-21",
+      "pallets": 7,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-064": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-18",
+      "pallets": 8,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1216-065": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-21",
+      "pallets": 5,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1216-066": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-067": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-21",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-068": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1216-069": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 21,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-070": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-22",
+      "pallets": 21,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-071": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1216-072": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1216-073": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-009",
+    "kind": "slot"
+  },
+  "v1216-074": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-029",
+    "kind": "slot"
+  },
+  "v1216-075": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-17",
+      "pallets": 5,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-076": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-065",
+    "kind": "tracking"
+  },
+  "v1216-077": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1216-029",
+    "changes": {
+      "delivery_date": "2026-12-18"
+    },
+    "kind": "change"
+  },
+  "v1216-078": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-21",
+      "pallets": 10,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-079": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-17",
+      "pallets": 11,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1216-080": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-18",
+      "pallets": 17,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-081": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1216-057",
+    "changes": {
+      "delivery_date": "2026-12-17"
+    },
+    "kind": "change"
+  },
+  "v1216-082": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-17",
+      "pallets": 12,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-083": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1216-016",
+    "changes": {
+      "pallets": 11
+    },
+    "kind": "change"
+  },
+  "v1216-084": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 19,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-085": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-18",
+      "pallets": 6,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1216-086": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-001",
+    "kind": "slot"
+  },
+  "v1216-087": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1214-098",
+    "kind": "cancel"
+  },
+  "v1216-088": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Murray Valley Produce",
+      "pickup_suburb": "Griffith",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-17",
+      "pallets": 17,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-089": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "linehaul",
+    "matches": "v1216-041",
+    "kind": "cancel"
+  },
+  "v1216-090": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-18",
+      "pallets": 10,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-091": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-21",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-092": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "cross_dock",
+    "matches": "v1215-056",
+    "changes": {
+      "delivery_date": "2026-12-22"
+    },
+    "kind": "change"
+  },
+  "v1216-093": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-17",
+      "pallets": 21,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1216-094": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-045",
+    "kind": "tracking"
+  },
+  "v1216-095": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-22",
+      "pallets": 5,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-096": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1216-046",
+    "changes": {
+      "delivery_date": "2026-12-18"
+    },
+    "kind": "change"
+  },
+  "v1216-097": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-016",
+    "kind": "tracking"
+  },
+  "v1216-098": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-084",
+    "kind": "tracking"
+  },
+  "v1216-099": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-18",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1216-100": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1215-016",
+    "changes": {
+      "pallets": 11
+    },
+    "kind": "change"
+  },
+  "v1217-001": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-22",
+      "pallets": 20,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-002": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Erskine Park",
+      "delivery_date": "2026-12-18",
+      "pallets": 12,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1217-003": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-004": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "linehaul",
+    "matches": "v1216-057",
+    "changes": {
+      "delivery_date": "2026-12-18"
+    },
+    "kind": "change"
+  },
+  "v1217-005": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-057",
+    "kind": "tracking"
+  },
+  "v1217-006": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-007": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-18",
+      "pallets": 14,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-008": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1217-009": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-057",
+    "kind": "slot"
+  },
+  "v1217-010": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Acacia Ridge",
+      "delivery_date": "2026-12-23",
+      "pallets": 9,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1217-011": {
+    "label": "",
+    "team": "",
+    "status": "duplicate",
+    "service": null,
+    "matches": "v1217-007",
+    "kind": "resend"
+  },
+  "v1217-012": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-093",
+    "kind": "tracking"
+  },
+  "v1217-013": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-014": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "cross_dock",
+    "matches": "v1216-090",
+    "changes": {
+      "delivery_date": "2026-12-22"
+    },
+    "kind": "change"
+  },
+  "v1217-015": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Lakeside Pharmacy Depot",
+      "pickup_suburb": "Acacia Ridge",
+      "delivery_suburb": "Hemmant",
+      "delivery_date": "2026-12-23",
+      "pallets": 5,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-016": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1216-048",
+    "changes": {
+      "delivery_date": "2026-12-21"
+    },
+    "kind": "change"
+  },
+  "v1217-017": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1215-089",
+    "kind": "cancel"
+  },
+  "v1217-018": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1216-080",
+    "changes": {
+      "pallets": 22
+    },
+    "kind": "change"
+  },
+  "v1217-019": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-21",
+      "pallets": 8,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-020": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1217-021": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Homebush",
+      "delivery_date": "2026-12-18",
+      "pallets": 14,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1217-022": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-21",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-023": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1217-019",
+    "changes": {
+      "delivery_date": "2026-12-22"
+    },
+    "kind": "change"
+  },
+  "v1217-024": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-009",
+    "kind": "tracking"
+  },
+  "v1217-025": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-026": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-027": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-23",
+      "pallets": 7,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-028": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1217-029": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1216-024",
+    "changes": {
+      "pallets": 16
+    },
+    "kind": "change"
+  },
+  "v1217-030": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-23",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-031": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1217-032": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-23",
+      "pallets": 12,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-033": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "cross_dock",
+    "matches": "v1215-029",
+    "changes": {
+      "pallets": 10
+    },
+    "kind": "change"
+  },
+  "v1217-034": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-22",
+      "pallets": 5,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-035": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-033",
+    "kind": "slot"
+  },
+  "v1217-036": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Harvest Lane Organics",
+      "pickup_suburb": "Yatala",
+      "delivery_suburb": "Lytton",
+      "delivery_date": "2026-12-22",
+      "pallets": 4,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-037": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-038": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-064",
+    "kind": "tracking"
+  },
+  "v1217-039": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "more than one vehicle carries",
+    "kind": "new"
+  },
+  "v1217-040": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-22",
+      "pallets": 16,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-041": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-22",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-042": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-18",
+      "pallets": 18,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-043": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1216-032",
+    "changes": {
+      "delivery_date": "2026-12-18"
+    },
+    "kind": "change"
+  },
+  "v1217-044": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-18",
+      "pallets": 8,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-045": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1216-029",
+    "kind": "cancel"
+  },
+  "v1217-046": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-064",
+    "kind": "tracking"
+  },
+  "v1217-047": {
+    "label": "time_slot",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1211-089",
+    "kind": "slot"
+  },
+  "v1217-048": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Southern Dairy Co-op",
+      "pickup_suburb": "Dandenong South",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-18",
+      "pallets": 15,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-049": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1217-050": {
+    "label": "tracking_eta",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-014",
+    "kind": "tracking"
+  },
+  "v1217-051": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Polar Pantry Foods",
+      "pickup_suburb": "Campbellfield",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-18",
+      "pallets": 5,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-052": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "storage",
+    "matches": "v1214-033",
+    "changes": {
+      "delivery_date": "2026-12-23"
+    },
+    "kind": "change"
+  },
+  "v1217-053": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1217-054": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1215-017",
+    "kind": "slot"
+  },
+  "v1217-055": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1216-065",
+    "changes": {
+      "pallets": 3
+    },
+    "kind": "change"
+  },
+  "v1217-056": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-065",
+    "kind": "tracking"
+  },
+  "v1217-057": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-22",
+      "pallets": 4,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-058": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Ironbark Meats",
+      "pickup_suburb": "Canning Vale",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-18",
+      "pallets": 12,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-059": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-060": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1217-061": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1214-039",
+    "kind": "cancel"
+  },
+  "v1217-062": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-080",
+    "kind": "tracking"
+  },
+  "v1217-063": {
+    "label": "time_slot",
+    "team": "linehaul team",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-018",
+    "kind": "slot"
+  },
+  "v1217-064": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Redgum Hardware Supply",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-21",
+      "pallets": 9,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1217-065": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-066": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1216-004",
+    "kind": "tracking"
+  },
+  "v1217-067": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-21",
+      "pallets": 7,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-068": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Wingfield",
+      "delivery_date": "2026-12-21",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-069": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Bluegum Beverages",
+      "pickup_suburb": "Smithfield",
+      "delivery_suburb": "Fyshwick",
+      "delivery_date": "2026-12-21",
+      "pallets": 12,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1217-070": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Glacier Ice Co",
+      "pickup_suburb": "Tullamarine",
+      "delivery_suburb": "Altona",
+      "delivery_date": "2026-12-18",
+      "pallets": 7,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-071": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-18",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-072": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Dandenong South",
+      "delivery_date": "2026-12-21",
+      "pallets": 9,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-073": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-18",
+      "pallets": 22,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-074": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1217-075": {
+    "label": "tracking_eta",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "matches": "v1214-028",
+    "kind": "tracking"
+  },
+  "v1217-076": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-18",
+      "pallets": 9,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-077": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Saltbush Dairy",
+      "pickup_suburb": "Somerton",
+      "delivery_suburb": "Regency Park",
+      "delivery_date": "2026-12-18",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-078": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Laverton North",
+      "delivery_date": "2026-12-21",
+      "pallets": 7,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-079": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1216-045",
+    "kind": "cancel"
+  },
+  "v1217-080": {
+    "label": "warehouse",
+    "team": "warehouse team",
+    "status": "filed",
+    "service": null,
+    "kind": "warehouse"
+  },
+  "v1217-081": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-22",
+      "pallets": 3,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-082": {
+    "label": "other",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "noise"
+  },
+  "v1217-083": {
+    "label": "new_booking",
+    "team": "manual review",
+    "status": "review",
+    "service": null,
+    "why": "more than one vehicle carries",
+    "kind": "new"
+  },
+  "v1217-084": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "storage",
+    "booking": {
+      "customer": "Ridgeway Cold Stores",
+      "pickup_suburb": "Derrimut",
+      "delivery_suburb": "Truganina",
+      "delivery_date": "2026-12-22",
+      "pallets": 20,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-085": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-086": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-087": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "linehaul",
+    "booking": {
+      "customer": "Summit Hospitality Supply",
+      "pickup_suburb": "Gepps Cross",
+      "delivery_suburb": "Kewdale",
+      "delivery_date": "2026-12-22",
+      "pallets": 6,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-088": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-18",
+      "pallets": 1,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-089": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "cross_dock",
+    "booking": {
+      "customer": "Tasman Fresh Imports",
+      "pickup_suburb": "Botany",
+      "delivery_suburb": "Arndell Park",
+      "delivery_date": "2026-12-22",
+      "pallets": 6,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-090": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-091": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Coastal Grocers",
+      "pickup_suburb": "Moorebank",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-18",
+      "pallets": 2,
+      "temperature_class": "chilled"
+    },
+    "kind": "new"
+  },
+  "v1217-092": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1217-093": {
+    "label": "confirmation_or_old_thread",
+    "team": "booking team",
+    "status": "filed",
+    "service": null,
+    "kind": "confirm"
+  },
+  "v1217-094": {
+    "label": "inquiry",
+    "team": "customer service",
+    "status": "filed",
+    "service": null,
+    "kind": "inquiry"
+  },
+  "v1217-095": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "cross_dock",
+    "matches": "v1214-057",
+    "changes": {
+      "delivery_date": "2026-12-22"
+    },
+    "kind": "change"
+  },
+  "v1217-096": {
+    "label": "cancellation",
+    "team": "booking team",
+    "status": "cancelled",
+    "service": "local",
+    "matches": "v1214-068",
+    "kind": "cancel"
+  },
+  "v1217-097": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Big Sky Bakeries",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Penrith",
+      "delivery_date": "2026-12-18",
+      "pallets": 11,
+      "temperature_class": "ambient"
+    },
+    "kind": "new"
+  },
+  "v1217-098": {
+    "label": "new_booking",
+    "team": "booking team",
+    "status": "booked",
+    "service": "local",
+    "booking": {
+      "customer": "Harbour Fresh Seafoods",
+      "pickup_suburb": "Wetherill Park",
+      "delivery_suburb": "Eastern Creek",
+      "delivery_date": "2026-12-18",
+      "pallets": 5,
+      "temperature_class": "frozen"
+    },
+    "kind": "new"
+  },
+  "v1217-099": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1217-030",
+    "changes": {
+      "pallets": 21
+    },
+    "kind": "change"
+  },
+  "v1217-100": {
+    "label": "booking_change",
+    "team": "booking team",
+    "status": "updated",
+    "service": "local",
+    "matches": "v1217-068",
+    "changes": {
+      "delivery_date": "2026-12-23"
+    },
+    "kind": "change"
+  }
+}

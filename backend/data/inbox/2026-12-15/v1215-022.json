@@ -1,0 +1,7 @@
+{
+  "sender": "jess@saltbushdairy.example",
+  "received": "2026-12-15T08:37:00+11:00",
+  "subject": "Inbound",
+  "body": "Hi team,\nstock on hand report for our Brendale lines please\nCheers\n\nJess\nDispatch, Saltbush Dairy",
+  "message_id": "v1215-022"
+}

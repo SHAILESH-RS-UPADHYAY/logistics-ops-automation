@@ -1,0 +1,7 @@
+{
+  "sender": "dan@glacierice.example",
+  "received": "2026-12-15T09:04:00+11:00",
+  "subject": "Inbound",
+  "body": "Morning,\ninbound was 30 pallets short against the ASN\n\nDan\nDispatch, Glacier Ice Co",
+  "message_id": "v1215-026"
+}

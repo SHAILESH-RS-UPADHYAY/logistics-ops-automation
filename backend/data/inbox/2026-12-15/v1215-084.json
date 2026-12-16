@@ -1,0 +1,8 @@
+{
+  "sender": "nikhil@ironbarkmeats.example",
+  "received": "2026-12-15T14:52:00+11:00",
+  "subject": "Re: Pickup request",
+  "body": "Hello,\nreceiver wants a after 1pm delivery window\nThanks\n\nNikhil\nDispatch, Ironbark Meats",
+  "in_reply_to": "v1214-100",
+  "message_id": "v1215-084"
+}

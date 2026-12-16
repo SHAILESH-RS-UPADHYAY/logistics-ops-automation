@@ -1,0 +1,7 @@
+{
+  "sender": "nikhil@southerndairy.example",
+  "received": "2026-12-14T12:42:00+11:00",
+  "subject": "Inbound",
+  "body": "Hi all, how many pallets of ours are in the store at the moment? need a count by SKU\nRegards\n\nNikhil\nDispatch, Southern Dairy Co-op",
+  "message_id": "v1214-063"
+}

@@ -1,0 +1,7 @@
+{
+  "sender": "tom@ironbarkmeats.example",
+  "received": "2026-12-14T08:32:00+11:00",
+  "subject": "Inbound",
+  "body": "Morning,\nhow many pallets of ours are in the store at the moment? need a count by SKU\nThanks heaps\n\nSent from my phone",
+  "message_id": "v1214-021"
+}

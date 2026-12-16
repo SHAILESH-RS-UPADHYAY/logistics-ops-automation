@@ -1,0 +1,7 @@
+{
+  "sender": "dan@kestrelpharma.example",
+  "received": "2026-12-16T10:10:00+11:00",
+  "subject": "Inbound",
+  "body": "Hi SLIC,\nhow many pallets of ours are in the store at the moment? need a count by SKU\nRegards\n\nDan\nDispatch, Kestrel Pharma",
+  "message_id": "v1216-037"
+}

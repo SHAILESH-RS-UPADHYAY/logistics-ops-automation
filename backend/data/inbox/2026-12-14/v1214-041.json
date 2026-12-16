@@ -1,0 +1,7 @@
+{
+  "sender": "pete@ridgewaycold.example",
+  "received": "2026-12-14T10:31:00+11:00",
+  "subject": "New booking",
+  "body": "See below, can you action\n\n---------- Forwarded message ---------\nFrom: orders@store.example\n\nNeed a truck: 21 x pallets -18 15/12. Ref RID-4425",
+  "message_id": "v1214-041"
+}

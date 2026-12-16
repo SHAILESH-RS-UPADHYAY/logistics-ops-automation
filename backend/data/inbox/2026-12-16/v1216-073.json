@@ -1,0 +1,8 @@
+{
+  "sender": "pete@coastalgrocers.example",
+  "received": "2026-12-16T13:46:00+11:00",
+  "subject": "Re: Booking",
+  "body": "Hello,\ncan we get a before 10am slot at the dock?\nThanks heaps\n\n--\nPete | Logistics Coordinator\nCoastal Grocers\nThis email and any attachments are confidential.",
+  "in_reply_to": "v1216-009",
+  "message_id": "v1216-073"
+}

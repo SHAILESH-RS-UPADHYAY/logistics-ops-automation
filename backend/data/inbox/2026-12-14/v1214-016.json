@@ -1,0 +1,8 @@
+{
+  "sender": "pete@southerndairy.example",
+  "received": "2026-12-14T08:03:00+11:00",
+  "subject": "Re: Load",
+  "body": "Morning,\ncan we get a between 9 and 11 slot at the dock?\nta\n\nPete\nDispatch, Southern Dairy Co-op",
+  "in_reply_to": "v1214-002",
+  "message_id": "v1214-016"
+}
