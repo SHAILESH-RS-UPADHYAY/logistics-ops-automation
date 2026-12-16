@@ -140,6 +140,8 @@
       pods: podIssues.length,
       invoices: invoiceIssues.length,
       approvals: state.queue.length,
+      review: desk.pending,
+      manual: desk.manual,
       compliance: compliance.filter((c) => c.status === 'expired' || c.status === 'soon').length,
     };
   }
@@ -158,13 +160,13 @@
   }
 
   /* Shell */
-  const NAV_ICON = { overview: 'dashboard', bookings: 'inbox', read: 'mail', runs: 'truck', 'cold-chain': 'snowflake', pods: 'fileCheck', invoices: 'receipt', approvals: 'checklist', compliance: 'certificate', cost: 'coins', settings: 'settings' };
-  const TAB_ROUTES = ['overview', 'bookings', 'runs', 'cold-chain', 'approvals'];
+  const NAV_ICON = { inbox: 'mail', review: 'checklist', manual: 'warn', overview: 'dashboard', bookings: 'inbox', read: 'mail', runs: 'truck', 'cold-chain': 'snowflake', pods: 'fileCheck', invoices: 'receipt', approvals: 'checklist', compliance: 'certificate', cost: 'coins', settings: 'settings' };
+  const TAB_ROUTES = ['inbox', 'review', 'manual', 'overview'];
   const MORE_LABEL = 'More';
   let current = '';
 
   const navLink = (n, cls) => '<a class="' + cls + '" href="#/' + esc(n.route) + '" data-route="' + esc(n.route) + '" data-label="' + esc(n.label) + '">' +
-    icon(NAV_ICON[n.route]) + '<span class="nav-label">' + esc(n.label) + '</span>' +
+    icon(NAV_ICON[n.route]) + '<span class="nav-label">' + esc((cls === 'tab' && n.tab) || n.label) + '</span>' +
     '<span class="badge" data-badge="' + esc(n.route) + '" data-zero="1"><span class="badge-n"></span></span></a>';
 
   function buildShell() {
@@ -1087,8 +1089,194 @@
     }
   }
 
+  /* ---------- The booking desk on the live service: Today's inbox, Review, Manual review ---------- */
+  // These pages show only what the service returns. With the service down they say so and show nothing made up.
+  const LIVE_ROUTES = ['inbox', 'review', 'manual', 'read'];
+  const SERVICE_WORD = { local: 'Local run', linehaul: 'Linehaul run', storage: 'Storage', cross_dock: 'Cross-dock' };
+  const LABEL_WORD = Object.assign({
+    new_booking: 'New booking', booking_change: 'Booking change', cancellation: 'Cancellation', inquiry: 'Inquiry',
+    tracking_eta: 'Tracking / ETA', time_slot: 'Time slot', warehouse: 'Warehouse', confirmation_or_old_thread: 'Confirmation, old thread', other: 'Other',
+  }, SERVICE_WORD);
+  const EMAIL_STATUS = { booked: ['ok', 'Booked, waiting for approval'], updated: ['info', 'Booking updated'], cancelled: ['mute', 'Booking cancelled'], filed: ['ok', 'Filed for the team'], review: ['warn', 'Manual review'] };
+  const BOOKING_STATUS = { pending: ['warn', 'Waiting for you'], approved: ['ok', 'Approved'], rejected: ['danger', 'Rejected, removed from the TMS'], cancelled: ['mute', 'Cancelled by the customer'] };
+  const FIELD_WORD = { pickup_suburb: 'Pickup', delivery_suburb: 'Delivery', delivery_date: 'Date', pallets: 'Pallets', temperature_class: 'Temperature' };
+  const desk = { day: '', days: [], running: false, last: null, pending: 0, manual: 0 };
+  const labelTag = (label) => '<span class="tag">' + esc(or(LABEL_WORD[label], label)) + '</span>';
+  const pair = (map, key) => st((map[key] || ['mute'])[0], or((map[key] || [])[1], key));
+  const hm = (iso) => or(iso, '').slice(11, 16);
+  const shortDay = (iso) => (has(iso) ? longDate(iso.slice(0, 10)) : '');
+
+  async function api(path, options) {
+    const res = await fetch(apiBase() + path, Object.assign({ signal: AbortSignal.timeout(10000) }, options));
+    if (!res.ok) {
+      const detail = await res.json().then((j) => j.detail, () => '');
+      throw new Error('The service answered with status ' + res.status + (detail ? ': ' + detail : ''));
+    }
+    return res.json();
+  }
+  const serviceDown = (err) => notice('wifiOff', (err && err.message && err.message.startsWith('The service') ? err.message + '.' : 'The booking service at ' + apiBase() + ' did not answer.') +
+    ' Start it with docker compose up, then reload this page. Nothing on this page is sample data.');
+
+  /* The day picker every desk page shares. The first visit asks the service which days the mailbox holds. */
+  const dayPicker = () => '<label class="day-pick"><span>Day</span><select id="desk-day">' +
+    desk.days.map((d) => '<option value="' + esc(d) + '"' + (d === desk.day ? ' selected' : '') + '>' + esc(longDate(d)) + '</option>').join('') + '</select></label>';
+  async function loadDays() {
+    if (desk.days.length) return;
+    const found = await api('/inbox/days');
+    desk.days = found.days.slice().reverse();
+    desk.day = desk.day || or(found.today, or(desk.days[0], today()));
+  }
+  async function deskView(main, title, note, paint, extra) {
+    main.innerHTML = '<p class="sub desk-wait">Asking the booking service…</p>';
+    try {
+      await loadDays();
+    } catch (err) { main.innerHTML = serviceDown(err); return; }
+    main.innerHTML = section(title, '<div id="desk-body" aria-live="polite"></div>', '<div class="toolbar">' + dayPicker() + (extra || '') + '</div>', note);
+    await paint();
+    refreshCounts();
+  }
+
+  /* Today's inbox */
+  function viewInbox(main) {
+    deskView(main, 'Every email of the day', 'Oldest first. Each email gets a label, then the desk acts: books it, changes the booking it is about, files it for its team, or puts it on the manual review list with the reason.',
+      paintInbox, '<button class="btn btn-primary" type="button" data-act="run-day" id="run-btn"' + (desk.running ? ' disabled' : '') + '>' + icon('play') + 'Run today’s emails</button>');
+  }
+  async function paintInbox() {
+    const body = $('desk-body');
+    if (!body) return;
+    let rows;
+    try { rows = await api('/inbox/labels?day=' + encodeURIComponent(desk.day)); } catch (err) { body.innerHTML = serviceDown(err); return; }
+    const by = (s) => rows.filter((r) => r.status === s).length;
+    const last = desk.last && desk.last.day === desk.day ? desk.last.summary : null;
+    body.innerHTML =
+      '<div class="stats" style="--n:6">' +
+        stat('Emails read', rows.length, desk.running ? 'Run in progress' : (rows.length ? 'On ' + longDate(desk.day) : 'Not run yet'), null) +
+        stat('New bookings', by('booked'), 'Put in the TMS for the manager', '#/review') +
+        stat('Updated', by('updated'), 'Changes made to an existing booking', '#/review') +
+        stat('Cancelled', by('cancelled'), 'Cancelled in the TMS', '#/review') +
+        stat('Not a booking', by('filed'), 'Filed for customer service, warehouse or linehaul', null) +
+        stat('Manual review', by('review'), 'Needs a person, with the reason', '#/manual') +
+      '</div>' +
+      (last ? '<p class="run-note">' + icon('clock') + '<span>Last run: ' + plural(last.emails, 'email', 'emails') + ' in ' + last.seconds.toFixed(0) + ' s. ' +
+        plural(last.rules_only, 'email was', 'emails were') + ' settled by rules alone, ' + plural(last.model_calls, 'model call', 'model calls') + ', ' +
+        num(last.tokens_in + last.tokens_out) + ' tokens. ' + plural(last.duplicates, 'duplicate', 'duplicates') + ' skipped.</span></p>' : '') +
+      (rows.length ? table([['Time'], ['From and subject'], ['Label'], ['Team'], ['What happened'], ['Why']],
+        rows.map((r) => '<tr' + (r.status === 'review' ? ' class="is-warn"' : '') + '><td class="nowrap">' + esc(hm(r.received)) + '</td>' +
+          '<td>' + esc(r.sender) + '<span class="sub">' + esc(or(r.subject, '(no subject)')) + '</span></td>' +
+          '<td>' + labelTag(r.label) + '</td><td class="nowrap">' + esc(r.team) + '</td><td>' + pair(EMAIL_STATUS, r.status) + '</td>' +
+          '<td><span class="sub">' + esc(r.reason) + '</span></td></tr>'), 'wide')
+        : '<div class="panel empty">' + icon('inbox') + '<p>No email of this day has been read yet. Press Run today’s emails.</p></div>');
+  }
+  async function runDay() {
+    if (desk.running) return;
+    desk.running = true;
+    const btn = $('run-btn');
+    if (btn) btn.disabled = true;
+    paintInbox();
+    // The run takes minutes on a laptop; the table fills in as each email is committed.
+    const poll = every(paintInbox, 2500);
+    try {
+      const summary = await api('/inbox/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: desk.day }), signal: AbortSignal.timeout(3600000) });
+      desk.last = { day: desk.day, summary: summary };
+      toast('Read ' + plural(summary.emails, 'email', 'emails') + ': ' + summary.created + ' booked, ' + summary.updated + ' updated, ' + summary.manual_review + ' to manual review.');
+    } catch (err) {
+      const box = $('desk-body');
+      if (box) box.insertAdjacentHTML('afterbegin', serviceDown(err));
+    } finally {
+      desk.running = false;
+      stop(poll);
+      const again = $('run-btn');
+      if (again) again.disabled = false;
+      paintInbox();
+      refreshCounts();
+    }
+  }
+
+  /* Review: today's TMS entries, each field tagged with where it came from */
+  function viewReview(main) {
+    deskView(main, 'Today’s TMS entries', 'Each booking is already in the TMS as pending. Approve keeps it; Reject takes it out of the TMS and puts the email on the manual review list. The small tag on a field says where its value came from: the email, the customer’s usual lane, or the customer profile.', paintReview);
+  }
+  const tagged = (value, source) => esc(value) + (source ? ' <span class="src src-' + esc(source) + '">' + esc(source) + '</span>' : '');
+  function reviewCard(b) {
+    const src = JSON.parse(or(b.field_sources, '{}'));
+    const change = b.change ? JSON.parse(b.change) : null;
+    const place = (suburb, state, postcode) => esc(suburb) + ' <span class="sub-inline">' + esc(or(state, '?')) + ' ' + esc(or(postcode, '')) + '</span>';
+    const shown = (k, v) => (k === 'delivery_date' && has(v) ? longDate(v) : v);
+    const changes = change ? '<ul class="changes">' + Object.keys(change.new).map((k) => '<li><span>' + esc(or(FIELD_WORD[k], k)) + '</span> <s>' + esc(shown(k, change.old[k])) + '</s> ' + icon('chevR') + ' <b>' + esc(shown(k, change.new[k])) + '</b></li>').join('') + '</ul>' : '';
+    const actions = b.status === 'pending'
+      ? '<div class="card-actions"><button class="btn btn-primary" type="button" data-act="desk-approve" data-id="' + esc(b.id) + '">' + icon('ok') + 'Approve</button>' +
+        '<button class="btn" type="button" data-act="desk-reject" data-id="' + esc(b.id) + '">' + icon('x') + 'Reject</button></div>'
+      : '';
+    return '<article class="panel bk-card" id="bk-' + esc(b.id) + '">' +
+      '<header class="bk-head"><div><h3>' + esc(b.customer) + '</h3><span class="sub">Booking ' + esc(b.id) + (b.version > 1 ? ', version ' + esc(b.version) + ', updated by email' : '') + (b.reference ? ', ref ' + esc(b.reference) : '') + '</span></div>' +
+        '<div class="bk-tags">' + labelTag(b.service_type) + ' ' + tagged('', src.service).trim() + pair(BOOKING_STATUS, b.status) + '</div></header>' +
+      '<p class="bk-route">' + place(b.pickup_suburb, b.pickup_state, b.pickup_postcode) + tagged('', src.pickup_suburb) + ' ' + icon('chevR') + ' ' +
+        place(b.delivery_suburb, b.delivery_state, b.delivery_postcode) + tagged('', src.delivery_suburb) + '</p>' +
+      '<dl class="read-fields bk-fields">' +
+        '<dt>Date</dt><dd>' + tagged(longDate(b.delivery_date), src.delivery_day) + '</dd>' +
+        '<dt>Pallets</dt><dd>' + tagged(String(b.pallets), src.pallets) + '</dd>' +
+        '<dt>Temperature</dt><dd>' + tagged(capital(b.temperature_class), src.temperature_class) + '</dd>' +
+      '</dl>' + changes + actions + '</article>';
+  }
+  async function paintReview() {
+    const body = $('desk-body');
+    if (!body) return;
+    let rows;
+    try { rows = await api('/review/today?day=' + encodeURIComponent(desk.day)); } catch (err) { body.innerHTML = serviceDown(err); return; }
+    const pending = rows.filter((b) => b.status === 'pending');
+    body.innerHTML = '<div class="stats" style="--n:4">' +
+        stat('Waiting for you', pending.length, 'New or changed today', null) +
+        stat('Approved', rows.filter((b) => b.status === 'approved').length, 'Kept in the TMS', null) +
+        stat('Rejected', rows.filter((b) => b.status === 'rejected').length, 'Taken out of the TMS', '#/manual') +
+        stat('Cancelled', rows.filter((b) => b.status === 'cancelled').length, 'By the customer', null) +
+      '</div>' +
+      (rows.length ? '<div class="bk-grid">' + rows.map(reviewCard).join('') + '</div>'
+        : '<div class="panel empty">' + icon('ok') + '<p>No booking was made or changed on this day.</p></div>');
+  }
+  async function decideBooking(id, verdict) {
+    const card = $('bk-' + id);
+    if (card) card.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      await api('/bookings/' + encodeURIComponent(id) + '/' + verdict, { method: 'POST' });
+      toast(verdict === 'approve' ? 'Booking ' + id + ' approved. It stays in the TMS.' : 'Booking ' + id + ' rejected. It is out of the TMS and on the manual review list.');
+    } catch (err) {
+      toast(err.message);
+    }
+    await paintReview();
+    refreshCounts();
+  }
+
+  /* Manual review */
+  function viewManual(main) {
+    deskView(main, 'Emails a person needs to look at', 'Each one says why it was not acted on: a field missing, a conflict with the customer profile, a change that matched no booking, a model that was not sure, or a booking the manager rejected.', paintManual);
+  }
+  async function paintManual() {
+    const body = $('desk-body');
+    if (!body) return;
+    let rows;
+    try { rows = await api('/review/manual?day=' + encodeURIComponent(desk.day)); } catch (err) { body.innerHTML = serviceDown(err); return; }
+    body.innerHTML = rows.length
+      ? table([['Time'], ['From and subject'], ['Label'], ['Why it is here'], ['Email']],
+        rows.map((r) => '<tr><td class="nowrap">' + esc(hm(r.received)) + '<span class="sub">' + esc(shortDay(r.received)) + '</span></td>' +
+          '<td>' + esc(r.sender) + '<span class="sub">' + esc(or(r.subject, '(no subject)')) + '</span></td>' +
+          '<td>' + labelTag(r.label) + '</td><td>' + st('warn', r.reason) + '</td>' +
+          '<td><details class="mail"><summary>Show the email</summary><pre>' + esc(r.body) + '</pre></details></td></tr>'), 'wide')
+      : '<div class="panel empty">' + icon('ok') + '<p>Nothing waits for a person on this day.</p></div>';
+  }
+
+  /* Badges for the desk pages come from the service; they stay at zero when it is down. */
+  async function refreshCounts() {
+    if (!desk.day) return;
+    try {
+      const [rows, manual] = await Promise.all([api('/review/today?day=' + desk.day), api('/review/manual?day=' + desk.day)]);
+      desk.pending = rows.filter((b) => b.status === 'pending').length;
+      desk.manual = manual.length;
+      syncCounts();
+    } catch (err) { /* the page itself already shows that the service is down */ }
+  }
+
   /* ---------- Router ---------- */
-  const VIEWS = { overview: viewOverview, bookings: viewBookings, read: viewRead, runs: viewRuns, 'cold-chain': viewColdChain, pods: viewPods, invoices: viewInvoices, approvals: viewApprovals, compliance: viewCompliance, cost: viewCost, settings: viewSettings };
+  const VIEWS = { inbox: viewInbox, review: viewReview, manual: viewManual, overview: viewOverview, bookings: viewBookings, read: viewRead, runs: viewRuns, 'cold-chain': viewColdChain, pods: viewPods, invoices: viewInvoices, approvals: viewApprovals, compliance: viewCompliance, cost: viewCost, settings: viewSettings };
   /* Slide the side-nav marker to the active link; transform only. */
   function moveNavInd() {
     const a = document.querySelector('#nav a[aria-current="page"]');
@@ -1108,7 +1296,7 @@
   }
   function paintRoute() {
     const want = location.hash.replace(/^#\/?/, '');
-    const r = VIEWS[want] ? want : 'overview';
+    const r = VIEWS[want] ? want : 'inbox';
     const first = !current;
     leaveView();
     closeDrawer(true);
@@ -1117,6 +1305,7 @@
     current = r;
     const nav = C.nav.find((n) => n.route === r);
     $('view-title').textContent = or(nav && nav.label, '');
+    $('chip').textContent = LIVE_ROUTES.includes(r) ? 'Live booking service' : or(D.meta.sampleNote, '');
     document.title = or(nav && nav.label, '') + ', ' + or(D.meta.product, '');
     document.querySelectorAll('a[data-route]').forEach((a) => { if (a.dataset.route === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const main = $('main');
@@ -1157,6 +1346,9 @@
       }
       case 'save': state.saved = clone({ values: state.values, toggles: state.toggles }); toast(C.toasts.saved); break;
       case 'reset': loadSettings(state.saved); route(); break;
+      case 'run-day': runDay(); break;
+      case 'desk-approve': decideBooking(id, 'approve'); break;
+      case 'desk-reject': decideBooking(id, 'reject'); break;
       default: break;
     }
   });
@@ -1166,7 +1358,10 @@
     else if (el.id === 'draft-text') state.drafts[el.dataset.id] = el.value;
     else if (el.dataset && el.dataset.set) onSetting(el, false);
   });
-  document.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.set) onSetting(e.target, true); });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'desk-day') { desk.day = e.target.value; route(); return; }
+    if (e.target.dataset && e.target.dataset.set) onSetting(e.target, true);
+  });
   document.addEventListener('pointermove', readChart);
   document.addEventListener('pointerout', (e) => {
     const c = e.target.closest && e.target.closest('.chart');
@@ -1179,6 +1374,6 @@
   setInterval(() => { clockSec++; paintClock(); }, 1000);
   paintClock();
   window.addEventListener('hashchange', route);
-  if (!VIEWS[location.hash.replace(/^#\/?/, '')]) history.replaceState(null, '', '#/overview');
+  if (!VIEWS[location.hash.replace(/^#\/?/, '')]) history.replaceState(null, '', '#/inbox');
   route();
 })();

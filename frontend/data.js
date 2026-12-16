@@ -259,6 +259,9 @@ window.OPS_DATA = {
 
   copy: {
     nav: [
+      { route: "inbox", label: "Today's inbox", tab: "Inbox" },
+      { route: "review", label: "Review" },
+      { route: "manual", label: "Manual review", tab: "Manual" },
       { route: "overview", label: "Overview" },
       { route: "bookings", label: "Bookings" },
       { route: "read", label: "Read an email" },
