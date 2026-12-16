@@ -8,8 +8,10 @@ COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY app ./app
 COPY poc ./poc
+COPY data/inbox ./data/inbox
 
-RUN useradd --create-home app
+# The database lives on a named volume mounted at /srv/db; the app user must own the folder.
+RUN useradd --create-home app && mkdir /srv/db && chown app /srv/db
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --retries=5 \

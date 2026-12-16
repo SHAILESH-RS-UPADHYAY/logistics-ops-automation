@@ -2,6 +2,9 @@
 
 import hashlib
 import re
+from datetime import datetime
+
+from pydantic import BaseModel, Field
 
 # The request ends where a quoted reply, a signature or a legal footer starts.
 _TAIL = re.compile(
@@ -16,6 +19,22 @@ _FORWARD_HEADER = re.compile(
     r"\A\s*-+ ?Forwarded message ?-+\s*\n(?:(?:From|Sent|Date|To|Cc|Subject): .*\n)+",
     re.IGNORECASE,
 )
+
+
+class Email(BaseModel):
+    """One email as the mailbox gives it. The thread headers let a reply find its booking."""
+
+    sender: str = Field(min_length=1, max_length=320)
+    # HTML mail runs long; clean() strips it before any model sees the text.
+    body: str = Field(min_length=1, max_length=200_000)
+    # A bare date such as "2026-12-11" is read as midnight, so the take-home's callers still work.
+    received: datetime
+    subject: str = Field(default="", max_length=998)
+    message_id: str | None = Field(default=None, max_length=998)
+    thread_id: str | None = Field(default=None, max_length=998)
+    in_reply_to: str | None = Field(default=None, max_length=998)
+
+
 _TAG = re.compile(r"<[^>]+>")
 _BLANK_RUN = re.compile(r"\n{3,}")
 _SPACE_RUN = re.compile(r"\s+")
@@ -40,3 +59,11 @@ def fingerprint(sender: str, body: str) -> str:
     """
     request = _SPACE_RUN.sub(" ", clean(body)).casefold()
     return hashlib.sha256(f"{sender.casefold().strip()}\n{request}".encode()).hexdigest()
+
+
+def email_key(email: Email) -> str:
+    """The duplicate key: the same request from the same sender on the same day.
+
+    A standing order sent again next week is a new request, so the day is part of the key.
+    """
+    return f"{email.received.date().isoformat()}:{fingerprint(email.sender, email.body)}"

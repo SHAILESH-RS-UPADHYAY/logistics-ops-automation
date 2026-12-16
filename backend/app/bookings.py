@@ -40,6 +40,21 @@ class TemperatureClass(StrEnum):
     FROZEN = "frozen"
 
 
+class ServiceProfile(StrEnum):
+    """What a customer buys from SLIC. A storage or cross-dock client never says so in the email."""
+
+    STANDARD = "standard"
+    STORAGE = "storage"
+    CROSS_DOCK = "cross_dock"
+
+
+class Service(StrEnum):
+    LOCAL = "local"
+    LINEHAUL = "linehaul"
+    STORAGE = "storage"
+    CROSS_DOCK = "cross_dock"
+
+
 class Kind(StrEnum):
     BOOKING = "booking"
     SEVERAL = "several bookings"
@@ -69,12 +84,33 @@ class Booking(BaseModel):
     pallets: int
     temperature_class: TemperatureClass
     reference: str | None
+    # Set once the booking is complete; the single-email reader of the take-home leaves it out.
+    service: Service | None = None
 
 
 @dataclass(frozen=True)
 class Customer:
     depot_suburb: str
     temperature_classes: frozenset[TemperatureClass]
+    service_profile: ServiceProfile = ServiceProfile.STANDARD
+
+
+@dataclass(frozen=True)
+class Place:
+    postcode: str
+    state: str
+
+
+@dataclass(frozen=True)
+class Lane:
+    """A run a customer books again and again: "from X it goes to Y by default"."""
+
+    customer: str
+    pickup_suburb: str
+    delivery_suburb: str
+    temperature_class: TemperatureClass
+    pallets: int
+    times_used: int
 
 
 @dataclass(frozen=True)
@@ -85,6 +121,8 @@ class MasterData:
     # Email domain to customer, so a known sender never depends on what the model read.
     senders: Mapping[str, str] = field(default_factory=dict)
     open_bookings: frozenset[tuple[str, str, date]] = field(default_factory=frozenset)
+    places: Mapping[str, Place] = field(default_factory=dict)
+    lanes: tuple[Lane, ...] = ()
 
 
 def resolve_day(text: str, received: date) -> date | None:
@@ -168,26 +206,26 @@ def order_number(reference: str | None) -> str:
 
 def resolve_fields(draft: Draft, received: date, master: MasterData) -> dict[str, object]:
     """Each booking field in its master-data form, or None where it is missing or fails a check."""
-    customer = _known(draft.customer, master.customers)
+    customer = known_name(draft.customer, master.customers)
     account = master.customers.get(customer or "")
     day = resolve_day(draft.delivery_day or "", received)
     return {
         "customer": customer,
         # The depot fills in only a pickup the email leaves out; a stated one must be known.
-        "pickup_suburb": _suburb(draft.pickup_suburb, master)
+        "pickup_suburb": known_suburb(draft.pickup_suburb, master)
         if draft.pickup_suburb
         else (account.depot_suburb if account else None),
-        "delivery_suburb": _suburb(draft.delivery_suburb, master),
+        "delivery_suburb": known_suburb(draft.delivery_suburb, master),
         "delivery_date": day if day and received <= day <= received + BOOKING_HORIZON else None,
         "pallets": draft.pallets
         if draft.pallets and 0 < draft.pallets <= master.largest_vehicle_pallets
         else None,
-        "temperature_class": _class_shipped(draft.temperature_class, account),
+        "temperature_class": class_shipped(draft.temperature_class, account),
         "reference": draft.reference,
     }
 
 
-def _known(
+def known_name(
     name: str | None,
     names: Mapping[str, object] | frozenset[str],
     scorer: Callable[..., float] = fuzz.token_set_ratio,
@@ -205,15 +243,15 @@ def _known(
     return str(best[0]) if best else None
 
 
-def _suburb(name: str | None, master: MasterData) -> str | None:
+def known_suburb(name: str | None, master: MasterData) -> str | None:
     """A suburb is matched on the whole name, after a trailing state is dropped.
 
     Matching on shared words, as for customers, would read "Dandenong" as "Dandenong South".
     """
-    return _known(_STATE.sub("", name.strip()) if name else None, master.suburbs, fuzz.ratio)
+    return known_name(_STATE.sub("", name.strip()) if name else None, master.suburbs, fuzz.ratio)
 
 
-def _class_shipped(
+def class_shipped(
     stated: TemperatureClass | None, account: Customer | None
 ) -> TemperatureClass | None:
     """The class to book. A customer that ships one class does not have to say it every time."""
@@ -222,3 +260,22 @@ def _class_shipped(
     if stated is None and len(account.temperature_classes) == 1:
         return next(iter(account.temperature_classes))
     return stated if stated in account.temperature_classes else None
+
+
+def service_for(
+    customer: str, pickup_suburb: str, delivery_suburb: str, master: MasterData
+) -> Service | None:
+    """Storage and cross-dock come from the customer's profile; otherwise the states decide.
+
+    None when a suburb has no postcode in master data, because guessing the state could book
+    a linehaul run as a local one.
+    """
+    profile = master.customers[customer].service_profile
+    if profile is ServiceProfile.STORAGE:
+        return Service.STORAGE
+    if profile is ServiceProfile.CROSS_DOCK:
+        return Service.CROSS_DOCK
+    pickup, delivery = master.places.get(pickup_suburb), master.places.get(delivery_suburb)
+    if pickup is None or delivery is None:
+        return None
+    return Service.LOCAL if pickup.state == delivery.state else Service.LINEHAUL

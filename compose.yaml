@@ -21,6 +21,12 @@ services:
     environment:
       OLLAMA_URL: http://ollama:11434
       BOOKING_MODEL: qwen3:4b
+      # Bookings, emails and the audit log survive a restart on this volume.
+      DB_PATH: /srv/db/ops.db
+      # "Today" is the desk's day in Sydney, not the container's UTC day.
+      TZ: Australia/Sydney
+    volumes:
+      - ops-db:/srv/db
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -29,3 +35,4 @@ services:
 
 volumes:
   ollama:
+  ops-db:

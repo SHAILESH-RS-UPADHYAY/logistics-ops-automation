@@ -129,6 +129,6 @@ def test_a_model_server_error_status_is_named_for_the_person() -> None:
     assert reading["failed_checks"] == ["the model server answered with status 503"]
 
 
-@pytest.mark.parametrize("body", ["", "x" * 20_001])
+@pytest.mark.parametrize("body", ["", "x" * 200_001])
 def test_an_empty_or_oversized_body_is_refused(body: str) -> None:
     assert client().post("/bookings/read", json=EMAIL | {"body": body}).status_code == 422

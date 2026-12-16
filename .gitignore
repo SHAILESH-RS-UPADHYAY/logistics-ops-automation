@@ -13,3 +13,7 @@ __pycache__/
 
 # Secrets
 .env
+
+# The demo database is built from poc/master.py on first start
+backend/data/*.db
+backend/data/*.db-*

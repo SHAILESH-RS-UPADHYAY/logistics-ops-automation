@@ -11,7 +11,7 @@ from datetime import date
 from enum import StrEnum
 
 import httpx2 as httpx
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from app.bookings import Booking, Draft, Kind, MasterData, to_booking
 from app.intake import clean
@@ -36,9 +36,9 @@ reference: the customer's order or PO number.
 Use null for anything the email does not state."""
 
 # A model asked for the delivery day in "Date TBC, will confirm Monday" answers "Monday".
-_UNCONFIRMED = re.compile(
-    r"\b(tbc|tba|to be confirmed|to be advised|will confirm)\b", re.IGNORECASE
-)
+NO_FIT = "the model's answer did not fit the schema"
+UNCONFIRMED_REASON = "the email says a detail is still to be confirmed"
+UNCONFIRMED = re.compile(r"\b(tbc|tba|to be confirmed|to be advised|will confirm)\b", re.IGNORECASE)
 
 _ORDER_FORM = {
     "customer": r"customer",
@@ -102,16 +102,16 @@ def parse_order_form(text: str) -> Draft | None:
         return None
 
 
-def ask_ollama(  # noqa: PLR0913 - the PoC compares two wordings of the instructions
+def ask_model[Answer: BaseModel](  # noqa: PLR0913 - the schema and the CPU switch vary per caller
     client: httpx.Client,
     model: str,
-    sender: str,
-    email: str,
+    instructions: str,
+    message: str,
+    schema: type[Answer],
     *,
     on_cpu: bool = False,
-    instructions: str = INSTRUCTIONS,
-) -> tuple[Draft | None, Usage]:
-    """One call to a model served by Ollama, with the answer held to the Draft schema."""
+) -> tuple[Answer | None, Usage]:
+    """One call to a model served by Ollama, with the answer held to the given schema."""
     # num_gpu is the number of layers Ollama puts on the GPU, so 0 keeps the model on the CPU.
     options = {"temperature": 0, "num_predict": OUTPUT_CAP} | ({"num_gpu": 0} if on_cpu else {})
     response = client.post(
@@ -120,9 +120,9 @@ def ask_ollama(  # noqa: PLR0913 - the PoC compares two wordings of the instruct
             "model": model,
             "messages": [
                 {"role": "system", "content": instructions},
-                {"role": "user", "content": f"From: {sender}\n\n{email}"},
+                {"role": "user", "content": message},
             ],
-            "format": Draft.model_json_schema(),
+            "format": schema.model_json_schema(),
             "think": False,
             "stream": False,
             "options": options,
@@ -137,9 +137,24 @@ def ask_ollama(  # noqa: PLR0913 - the PoC compares two wordings of the instruct
         seconds=reply["total_duration"] / NANOSECONDS,
     )
     try:
-        return Draft.model_validate_json(reply["message"]["content"]), usage
+        return schema.model_validate_json(reply["message"]["content"]), usage
     except ValidationError:
         return None, usage
+
+
+def ask_ollama(  # noqa: PLR0913 - the PoC compares two wordings of the instructions
+    client: httpx.Client,
+    model: str,
+    sender: str,
+    email: str,
+    *,
+    on_cpu: bool = False,
+    instructions: str = INSTRUCTIONS,
+) -> tuple[Draft | None, Usage]:
+    """The booking fields of one email, as the model copies them."""
+    return ask_model(
+        client, model, instructions, f"From: {sender}\n\n{email}", Draft, on_cpu=on_cpu
+    )
 
 
 def read_booking(  # noqa: PLR0913 - the two readers are passed in so tests and the PoC choose them
@@ -151,8 +166,8 @@ def read_booking(  # noqa: PLR0913 - the two readers are passed in so tests and 
     large: Reader | None = None,
 ) -> Outcome:
     text = clean(body)
-    if _UNCONFIRMED.search(text):
-        return Outcome(None, Tier.PERSON, ["the email says a detail is still to be confirmed"], [])
+    if UNCONFIRMED.search(text):
+        return Outcome(None, Tier.PERSON, [UNCONFIRMED_REASON], [])
     form = parse_order_form(text)
     if form:
         booking, _ = to_booking(form, received, master)
@@ -167,16 +182,20 @@ def read_booking(  # noqa: PLR0913 - the two readers are passed in so tests and 
         draft, used = reader(sender, text)
         usage.append(used)
         if draft is None:
-            failed = ["the model's answer did not fit the schema"]
+            failed = [NO_FIT]
             continue
-        draft = _from_known_sender(draft, sender, master)
+        draft = from_known_sender(draft, sender, master)
         booking, failed = to_booking(draft, received, master)
         if booking:
             return Outcome(booking, tier, [], usage)
     return Outcome(None, Tier.PERSON, failed, usage)
 
 
-def _from_known_sender(draft: Draft, sender: str, master: MasterData) -> Draft:
+def sender_customer(sender: str, master: MasterData) -> str | None:
+    return master.senders.get(sender.rpartition("@")[2].casefold())
+
+
+def from_known_sender(draft: Draft, sender: str, master: MasterData) -> Draft:
     """The customer comes from the sender's address when master data knows the domain."""
-    customer = master.senders.get(sender.rpartition("@")[2].casefold())
+    customer = sender_customer(sender, master)
     return draft.model_copy(update={"customer": customer}) if customer else draft
