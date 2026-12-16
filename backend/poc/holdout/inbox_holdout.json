@@ -1,0 +1,1113 @@
+[
+  {
+    "message_id": "h01",
+    "thread_id": "t-h01",
+    "sender": "tom.reyes@bigskybakeries.example",
+    "received": "2026-12-14T06:42:00+11:00",
+    "subject": "Blacktown tmrw",
+    "body": "Morning,\n\n7 plts for Blacktown tomorrow pls. Same as usual, bread and rolls.\n\nTom\nBig Sky Bakeries dispatch",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Blacktown",
+        "delivery_date": "2026-12-15",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      },
+      "why": "Pickup from the Blacktown lane; Big Sky ships ambient only; tomorrow from Mon 14 Dec is 15 Dec."
+    }
+  },
+  {
+    "message_id": "h02",
+    "thread_id": "t-h02",
+    "sender": "news@coldchainweekly.example",
+    "received": "2026-12-14T06:58:00+11:00",
+    "subject": "Cold Chain Weekly | Reefer surcharges, port dwell and more",
+    "body": "COLD CHAIN WEEKLY - Issue 212\n\nIn this issue:\n- Why reefer fuel surcharges are moving again\n- Port dwell times over the holiday peak\n- Q&A: setting up pallet exchange with a new 3PL\n\nRead online: https://coldchainweekly.example/issue-212\n\nYou are receiving this because you subscribed at coldchainweekly.example. Unsubscribe | Update preferences",
+    "expect": {
+      "label": "other",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Industry newsletter from an unknown sender; nothing to act on."
+    }
+  },
+  {
+    "message_id": "h03",
+    "thread_id": "t-h03",
+    "sender": "mia.kovac@harbourfresh.example",
+    "received": "2026-12-14T07:10:00+11:00",
+    "subject": "Melbourne load Thurs PO 88140",
+    "body": "Hi SLIC,\n\nPlease book 16 plts to Laverton Nth Thurs. PO 88140.\n\nThanks\nMia Kovac\nLogistics Coordinator | Harbour Fresh Seafoods\nP: 02 5550 1184\n\nThis email and any attachments are confidential and intended only for the addressee. If you have received it in error please notify the sender and delete it.",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "linehaul",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 16,
+        "temperature_class": "frozen"
+      },
+      "why": "Laverton North lane fills Wetherill Park pickup and frozen; NSW to VIC is linehaul."
+    }
+  },
+  {
+    "message_id": "h04",
+    "thread_id": "t-h04",
+    "sender": "raj.patel@southerndairy.example",
+    "received": "2026-12-14T07:24:00+11:00",
+    "subject": "Friday chiller",
+    "body": "9 plts chiller to Laverton Nth Friday\n\nRaj",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      },
+      "why": "Pickup from the Laverton North lane; chiller means chilled; both ends in VIC."
+    }
+  },
+  {
+    "message_id": "h05",
+    "thread_id": "t-h05",
+    "sender": "inbound@polarpantry.example",
+    "received": "2026-12-14T07:37:00+11:00",
+    "subject": "Wed delivery ref PP-5521",
+    "body": "Hi team,\n\nCan you book 14 plts into Truganina for Wednesday please. Ref PP-5521. Usual product, all on hire pallets.\n\nCheers,\nAnika\nPolar Pantry Foods",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "storage",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-16",
+        "pallets": 14,
+        "temperature_class": "frozen"
+      },
+      "why": "Truganina lane gives Campbellfield pickup and frozen; Polar Pantry's profile is storage."
+    }
+  },
+  {
+    "message_id": "h06",
+    "thread_id": "t-h06",
+    "sender": "purchasing@northgatefoodmart.example",
+    "received": "2026-12-14T07:52:00+11:00",
+    "subject": "Rate request - Brendale to Lytton",
+    "body": "Hello,\n\nWe're looking at moving some chilled lines out of Brendale to a new site at Lytton from February. Roughly 4 to 6 pallets, twice a week. Could you send a per-pallet rate and let me know which days you run that way?\n\nRegards,\nSophie Lam\nPurchasing, Northgate Foodmart",
+    "expect": {
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Asks for a rate on a new lane; no booking requested."
+    }
+  },
+  {
+    "message_id": "h07",
+    "thread_id": "t-h07",
+    "sender": "greg.talbot@coastalgrocers.example",
+    "received": "2026-12-14T08:05:00+11:00",
+    "subject": "New booking - PO 40217",
+    "body": "Hi,\n\nPlease book the following:\n\nPickup: Moorebank DC\nDeliver to: Eastern Creek\nPallets: 5\nTemp: frozen (-18)\nDelivery date: Wednesday 16/12\nPO: 40217\n\nPlease confirm once booked.\n\nKind regards,\n\nGreg Talbot\nTransport Planner\nCoastal Grocers\nMoorebank DC | Ph 02 5550 3307\n\nCONFIDENTIALITY NOTICE: The information in this email is intended for the named recipient only. It may contain privileged information. If you are not the intended recipient, any use, disclosure or copying is prohibited. Coastal Grocers accepts no liability for viruses transmitted with this email.",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "frozen"
+      },
+      "why": "Every field stated (Eastern Creek is not a Coastal lane, so nothing is filled); NSW to NSW."
+    }
+  },
+  {
+    "message_id": "h08",
+    "thread_id": "t-h08",
+    "sender": "d.okafor@kestrelpharma.example",
+    "received": "2026-12-14T08:19:00+11:00",
+    "subject": "KP-7730 Brisbane",
+    "body": "Hi there, 2 plts to Hemmant Wednesday please, order KP-7730. Cold chain as usual.\n\nDaniel Okafor\nKestrel Pharma | Distribution\n\nThis message is intended for the addressee only and may contain confidential or privileged information.",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "linehaul",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-16",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      },
+      "why": "Hemmant lane fills Eastern Creek pickup and chilled; NSW to QLD is linehaul."
+    }
+  },
+  {
+    "message_id": "h09",
+    "thread_id": "t-h09",
+    "sender": "lisa.hart@bigskybakeries.example",
+    "received": "2026-12-14T08:33:00+11:00",
+    "subject": "where is the truck??",
+    "body": "Hi, the Penrith drop was due before 7 and nobody's turned up. Can you find out where the driver is? Store needs the bread for opening.\n\nLisa",
+    "expect": {
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Chases a delivery that has no booking in this file; local customer, customer service."
+    }
+  },
+  {
+    "message_id": "h10",
+    "thread_id": "t-h10",
+    "sender": "jase.m@bluegumbev.example",
+    "received": "2026-12-14T08:46:00+11:00",
+    "subject": "booking",
+    "body": "pls book 10 plts Homebush tomorrow, ta\n\nJase\nBluegum Beverages\n\nSent from my iPhone",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-15",
+        "pallets": 10,
+        "temperature_class": "ambient"
+      },
+      "why": "Homebush lane gives Smithfield pickup; Bluegum ships ambient only."
+    }
+  },
+  {
+    "message_id": "h11",
+    "thread_id": "t-h11",
+    "sender": "freight@murrayvalleyproduce.example",
+    "received": "2026-12-14T09:02:00+11:00",
+    "subject": "Two loads - Homebush and Somerton",
+    "body": "Hi SLIC,\n\nTwo for you:\n1. 20 plts chilled Griffith to Homebush, Wednesday\n2. 18 plts chilled Griffith to Somerton, Friday\n\nCitrus on both. Let me know if any issues.\n\nThanks,\nBen Haddad\nMurray Valley Produce",
+    "expect": {
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "Two bookings in one email; the desk books one per email and a person splits it."
+    }
+  },
+  {
+    "message_id": "h12",
+    "thread_id": "t-h12",
+    "sender": "inventory@ridgewaycold.example",
+    "received": "2026-12-14T09:15:00+11:00",
+    "subject": "SOH request - Truganina",
+    "body": "Hi warehouse team,\n\nCould you send through a stock on hand report for our lines at Truganina? Friday's report doesn't line up with ours, about 30 cartons out on the crumbed fish SKU.\n\nThanks\nNadia\nRidgeway Cold Stores - Inventory",
+    "expect": {
+      "label": "warehouse",
+      "team": "warehouse team",
+      "status": "filed",
+      "service": null,
+      "why": "Stock on hand question for the store; warehouse team."
+    }
+  },
+  {
+    "message_id": "h13",
+    "thread_id": "t-h13",
+    "sender": "dispatch@glacierice.example",
+    "received": "2026-12-14T09:29:00+11:00",
+    "subject": "Fri",
+    "body": "8 plts out Friday pls\n\n-- \nGlacier Ice Co\nTullamarine VIC",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 8,
+        "temperature_class": "frozen"
+      },
+      "why": "Only pallets and day stated; Glacier's one lane gives Tullamarine to Altona, frozen."
+    }
+  },
+  {
+    "message_id": "h14",
+    "thread_id": "t-h07",
+    "in_reply_to": "h07",
+    "sender": "greg.talbot@coastalgrocers.example",
+    "received": "2026-12-14T09:44:00+11:00",
+    "subject": "RE: New booking - PO 40217",
+    "body": "Hi again,\n\nThe receiver at Eastern Creek can only take us between 5 and 7am on the day. Can you lock in that window for PO 40217?\n\nGreg",
+    "expect": {
+      "label": "time_slot",
+      "team": "customer service",
+      "status": "filed",
+      "service": "local",
+      "why": "Delivery window for the h07 booking, which is local.",
+      "matches": "h07"
+    }
+  },
+  {
+    "message_id": "h15",
+    "thread_id": "t-h15",
+    "sender": "imports@tasmanfresh.example",
+    "received": "2026-12-14T10:01:00+11:00",
+    "subject": "TF-2290 container",
+    "body": "Hi,\n\nContainer TF-2290 is off the ship. Usual run to Arndell Park, needs to arrive tomorrow.\n\nThanks,\nOwen\nTasman Fresh Imports",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "cross_dock",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-15",
+        "pallets": 12,
+        "temperature_class": "chilled"
+      },
+      "why": "Pallets, pickup and class from the Botany to Arndell Park lane; Tasman's profile is cross-dock."
+    }
+  },
+  {
+    "message_id": "h16",
+    "thread_id": "t-h16",
+    "sender": "k.burns@saltbushdairy.example",
+    "received": "2026-12-14T10:18:00+11:00",
+    "subject": "January capacity into Adelaide",
+    "body": "Hi,\n\nWe're planning January and may need to double our loads into Regency Park. Do you have reefer capacity for an extra 18 pallets a run, and would the rate change? No booking yet, just working out numbers.\n\nKaren Burns\nSaltbush Dairy",
+    "expect": {
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Capacity and rate question; says outright it is not a booking yet."
+    }
+  },
+  {
+    "message_id": "h17",
+    "thread_id": "t-h17",
+    "sender": "logistics@redgumhardware.example",
+    "received": "2026-12-14T10:34:00+11:00",
+    "subject": "Booking PO RH-3318",
+    "body": "Good morning,\n\nPlease arrange:\nPickup Wetherill Park\nDelivery Erskine Park\n28 pallets, ambient\nDeliver Thursday 17/12\nPO RH-3318\n\nRegards\nPaul Szabo\nWarehouse Supervisor\nRedgum Hardware Supply\n\nRedgum Hardware Supply Pty Ltd | Please consider the environment before printing this email.",
+    "expect": {
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "28 pallets is more than the largest vehicle carries (22)."
+    }
+  },
+  {
+    "message_id": "h18",
+    "thread_id": "t-h01",
+    "in_reply_to": "h01",
+    "sender": "tom.reyes@bigskybakeries.example",
+    "received": "2026-12-14T10:50:00+11:00",
+    "subject": "Re: Blacktown tmrw",
+    "body": "Got the confirmation, thanks.\n\nTom\n\nOn Mon, 14 Dec 2026 at 06:51, SLIC Bookings <bookings@slic-desk.example> wrote:\n> Booked: 7 pallets, Wetherill Park to Blacktown, Tue 15/12.",
+    "expect": {
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "service": null,
+      "why": "Thanks on the h01 thread; nothing to change.",
+      "matches": "h01"
+    }
+  },
+  {
+    "message_id": "h19",
+    "thread_id": "t-h19",
+    "sender": "kim.archer@northgatefoodmart.example",
+    "received": "2026-12-14T11:06:00+11:00",
+    "subject": "Fwd: Rocklea order",
+    "body": "---------- Forwarded message ---------\nFrom: Dale Morrow <dale.morrow@northgatefoodmart.example>\nDate: Mon, 14 Dec 2026 at 10:58\nSubject: Rocklea order\nTo: Kim Archer <kim.archer@northgatefoodmart.example>\n\nKim, can you get SLIC to bring 5 plts chilled to Rocklea on Wed? Dairy and deli for the new store.\n\nDale",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "chilled"
+      },
+      "why": "Forwarded within Northgate; Rocklea lane gives Brendale pickup; QLD to QLD."
+    }
+  },
+  {
+    "message_id": "h20",
+    "thread_id": "t-h20",
+    "sender": "lisa.hart@bigskybakeries.example",
+    "received": "2026-12-14T11:23:00+11:00",
+    "subject": "Frozen dough - PO BS-1204",
+    "body": "Hi team,\n\nNew one for you:\nPickup: Wetherill Park\nDrop: Penrith\n8 pallets frozen dough, must stay frozen\nThursday\nPO BS-1204\n\nThanks Lisa",
+    "expect": {
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "Big Sky's account ships ambient only; frozen is a conflict for a person."
+    }
+  },
+  {
+    "message_id": "h21",
+    "thread_id": "t-h21",
+    "sender": "jase.m@bluegumbev.example",
+    "received": "2026-12-14T11:41:00+11:00",
+    "subject": "Canberra run",
+    "body": "Hey team, 20 plts for Fyshwick Thursday. Mixed soft drink and water.\n\nJase",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "linehaul",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "ambient"
+      },
+      "why": "Fyshwick lane gives Smithfield pickup; NSW to ACT is linehaul."
+    }
+  },
+  {
+    "message_id": "h22",
+    "thread_id": "t-h07",
+    "in_reply_to": "h14",
+    "sender": "greg.talbot@coastalgrocers.example",
+    "received": "2026-12-14T12:04:00+11:00",
+    "subject": "RE: New booking - PO 40217",
+    "body": "Thanks for confirming, all sorted on our end.\n\nGreg Talbot\nTransport Planner | Coastal Grocers",
+    "expect": {
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "service": null,
+      "why": "Thanks on the h07 thread; nothing to change.",
+      "matches": "h07"
+    }
+  },
+  {
+    "message_id": "h23",
+    "thread_id": "t-h23",
+    "sender": "priya@tidewaterberries.example",
+    "received": "2026-12-14T12:27:00+11:00",
+    "subject": "Do you run Griffith to Melbourne?",
+    "body": "Hello,\n\nA grower in Griffith passed on your details. We pack berries there and need chilled transport to the Melbourne markets two or three times a week through summer, around 6 pallets each time. Is that a lane you run, and could you send rates and what you'd need from us to open an account?\n\nThanks,\nPriya\nTidewater Berries",
+    "expect": {
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Unknown sender asking about a lane and an account; no booking requested."
+    }
+  },
+  {
+    "message_id": "h24",
+    "thread_id": "t-h24",
+    "sender": "inbound@polarpantry.example",
+    "received": "2026-12-14T12:52:00+11:00",
+    "subject": "Short on ASN 7781",
+    "body": "Hi,\n\nFriday's receipt into Truganina came up 2 pallets short against ASN 7781 (we sent 16, your receipt says 14). Could the warehouse recount the bay before we raise it with the supplier?\n\nAnika\nPolar Pantry Foods | Inventory Control",
+    "expect": {
+      "label": "warehouse",
+      "team": "warehouse team",
+      "status": "filed",
+      "service": null,
+      "why": "Short-received pallets at the store; warehouse recount."
+    }
+  },
+  {
+    "message_id": "h25",
+    "thread_id": "t-h25",
+    "sender": "dispatch@saltbushdairy.example",
+    "received": "2026-12-14T13:18:00+11:00",
+    "subject": "tomorrow",
+    "body": "Hi,\n12 plts to Dandenong Sth tomorrow please\n\nCheers\nMatt - Saltbush Dairy dispatch",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-15",
+        "pallets": 12,
+        "temperature_class": "chilled"
+      },
+      "why": "Dandenong South lane gives Somerton pickup; Saltbush ships chilled only."
+    }
+  },
+  {
+    "message_id": "h26",
+    "thread_id": "t-h26",
+    "sender": "orders@lakesidepharmacy.example",
+    "received": "2026-12-14T13:46:00+11:00",
+    "subject": "Two deliveries",
+    "body": "Hi SLIC,\n\nCould you book:\n- 2 plts chilled to Hemmant tomorrow\n- 3 plts ambient to Lytton on Wednesday\n\nBoth from our Acacia Ridge depot.\n\nThank you,\nHelen Cho\nLakeside Pharmacy Depot\n\nDISCLAIMER: This e-mail may contain confidential information. If you are not the intended recipient please delete it and notify the sender.",
+    "expect": {
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "Two bookings in one email; a person splits it."
+    }
+  },
+  {
+    "message_id": "h27",
+    "thread_id": "t-h27",
+    "sender": "ops@ironbarkmeats.example",
+    "received": "2026-12-14T14:12:00+11:00",
+    "subject": "PO IM-6612 Kewdale",
+    "body": "Afternoon,\n\n7 plts to Kewdale Wed, PO IM-6612.\n\nRegards,\nShane O'Brien\nOperations | Ironbark Meats\nCanning Vale WA 6155\nPh 08 5550 2291\n\nThe content of this email is confidential and may be legally privileged. Ironbark Meats does not guarantee that this email is free of viruses.",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-16",
+        "pallets": 7,
+        "temperature_class": "chilled"
+      },
+      "why": "Kewdale lane gives Canning Vale and chilled (Ironbark ships two classes, the lane decides)."
+    }
+  },
+  {
+    "message_id": "h28",
+    "thread_id": "t-h04",
+    "in_reply_to": "h04",
+    "sender": "raj.patel@southerndairy.example",
+    "received": "2026-12-14T14:49:00+11:00",
+    "subject": "Re: Friday chiller",
+    "body": "Can we bump that to 11 plts? Extra order came in.\n\nRaj",
+    "expect": {
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "service": "local",
+      "matches": "h04",
+      "changes": {
+        "pallets": 11
+      },
+      "why": "Reply on the h04 thread raising the pallet count."
+    }
+  },
+  {
+    "message_id": "h29",
+    "thread_id": "t-h29",
+    "sender": "receiving@summithospitality.example",
+    "received": "2026-12-14T15:31:00+11:00",
+    "subject": "ETA today - Wingfield",
+    "body": "Hi,\n\nChasing an ETA on today's chilled delivery into Wingfield. Receivers knock off at 4.\n\nRachel",
+    "expect": {
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "No booking for it in this file; Wingfield run is local, so customer service."
+    }
+  },
+  {
+    "message_id": "h30",
+    "thread_id": "t-h13",
+    "in_reply_to": "h13",
+    "sender": "dispatch@glacierice.example",
+    "received": "2026-12-14T16:22:00+11:00",
+    "subject": "Re: Fri",
+    "body": "Hi, customer has pulled the order. Please cancel Friday's 8 plts.\n\n-- \nGlacier Ice Co\nTullamarine VIC",
+    "expect": {
+      "label": "cancellation",
+      "team": "booking team",
+      "status": "cancelled",
+      "service": "local",
+      "matches": "h13",
+      "why": "Reply on the h13 thread cancelling the whole load."
+    }
+  },
+  {
+    "message_id": "h31",
+    "thread_id": "t-h31",
+    "sender": "imports@tasmanfresh.example",
+    "received": "2026-12-15T06:34:00+11:00",
+    "subject": "Cancel TF-2290",
+    "body": "Morning,\n\nCustoms have put a hold on TF-2290 and it can't be released today. Please cancel the booking and we'll send a new one once it clears.\n\nOwen\nTasman Fresh Imports",
+    "expect": {
+      "label": "cancellation",
+      "team": "booking team",
+      "status": "cancelled",
+      "service": "cross_dock",
+      "matches": "h15",
+      "why": "No thread; matched to h15 by reference TF-2290."
+    }
+  },
+  {
+    "message_id": "h32",
+    "thread_id": "t-h25",
+    "in_reply_to": "h25",
+    "sender": "dispatch@saltbushdairy.example",
+    "received": "2026-12-15T06:51:00+11:00",
+    "subject": "Re: tomorrow",
+    "body": "Morning, any ETA on the truck for Dandenong Sth? Dock's asking.\n\nMatt",
+    "expect": {
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "service": "local",
+      "why": "ETA on the h25 thread; that booking is local.",
+      "matches": "h25"
+    }
+  },
+  {
+    "message_id": "h33",
+    "thread_id": "t-h33",
+    "sender": "carla.nguyen@southerndairy.example",
+    "received": "2026-12-15T07:05:00+11:00",
+    "subject": "Sydney load PO SD-40981",
+    "body": "Hi, usual Botany load for Thursday please. PO SD-40981.\n\nThanks\nCarla Nguyen\nSouthern Dairy Co-op\nDandenong South VIC 3175",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "linehaul",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Botany",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "chilled"
+      },
+      "why": "Pallets, pickup and class from the Botany lane; VIC to NSW is linehaul."
+    }
+  },
+  {
+    "message_id": "h34",
+    "thread_id": "t-h34",
+    "sender": "ops@ironbarkmeats.example",
+    "received": "2026-12-15T07:18:00+11:00",
+    "subject": "Amend PO IM-6612",
+    "body": "Hi, please change PO IM-6612 to 9 pallets. Everything else stays.\n\nShane",
+    "expect": {
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "service": "local",
+      "matches": "h27",
+      "changes": {
+        "pallets": 9
+      },
+      "why": "No thread; matched to h27 by PO IM-6612."
+    }
+  },
+  {
+    "message_id": "h35",
+    "thread_id": "t-h35",
+    "sender": "d.okafor@kestrelpharma.example",
+    "received": "2026-12-15T07:33:00+11:00",
+    "subject": "KP-7730 status",
+    "body": "Hi, can you confirm KP-7730 left Eastern Creek last night and is on track for Hemmant tomorrow? Our QA team needs the ETA.\n\nDaniel",
+    "expect": {
+      "label": "tracking_eta",
+      "team": "linehaul team",
+      "status": "filed",
+      "service": "linehaul",
+      "why": "Chaser for h08 by its order number; h08 is linehaul.",
+      "matches": "h08"
+    }
+  },
+  {
+    "message_id": "h36",
+    "thread_id": "t-h03",
+    "in_reply_to": "h03",
+    "sender": "mia.kovac@harbourfresh.example",
+    "received": "2026-12-15T07:47:00+11:00",
+    "subject": "RE: Melbourne load Thurs PO 88140",
+    "body": "Hi,\n\nLaverton North DC has pushed our receiving back. Can this go Friday instead?\n\nMia Kovac\nLogistics Coordinator | Harbour Fresh Seafoods\nP: 02 5550 1184\n\nThis email and any attachments are confidential and intended only for the addressee.",
+    "expect": {
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "service": "linehaul",
+      "matches": "h03",
+      "changes": {
+        "delivery_date": "2026-12-18"
+      },
+      "why": "Reply on the h03 thread moving delivery to Fri 18 Dec."
+    }
+  },
+  {
+    "message_id": "h37",
+    "thread_id": "t-h37",
+    "sender": "dispatch@harvestlane.example",
+    "received": "2026-12-15T08:02:00+11:00",
+    "subject": "Lytton Thursday",
+    "body": "Hi SLIC team, 8 plts to Lytton Thursday. Leafy greens.\n\nCheers,\nTess",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "cross_dock",
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-17",
+        "pallets": 8,
+        "temperature_class": "chilled"
+      },
+      "why": "Lytton lane gives Yatala pickup; chilled only; Harvest Lane's profile is cross-dock."
+    }
+  },
+  {
+    "message_id": "h38",
+    "thread_id": "t-h10",
+    "in_reply_to": "h10",
+    "sender": "jase.m@bluegumbev.example",
+    "received": "2026-12-15T08:16:00+11:00",
+    "subject": "Re: booking",
+    "body": "all good, got it. ta",
+    "expect": {
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "service": null,
+      "why": "Acknowledgement on the h10 thread.",
+      "matches": "h10"
+    }
+  },
+  {
+    "message_id": "h39",
+    "thread_id": "t-h39",
+    "sender": "orders@harbourfresh.example",
+    "received": "2026-12-15T08:31:00+11:00",
+    "subject": "EC tomorrow",
+    "body": "12 plts to Eastern Ck tomorrow pls\n\nHarbour Fresh Seafoods - Orders",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-16",
+        "pallets": 12,
+        "temperature_class": "frozen"
+      },
+      "why": "Eastern Ck is Eastern Creek; that lane gives Wetherill Park and frozen; NSW to NSW."
+    }
+  },
+  {
+    "message_id": "h40",
+    "thread_id": "t-h40",
+    "sender": "jase.m@bluegumbev.example",
+    "received": "2026-12-15T08:49:00+11:00",
+    "subject": "Fyshwick",
+    "body": "Hi, the Fyshwick load for Thursday, can you make it 22 plts instead of 20? Extra water for the holidays.\n\nJase",
+    "expect": {
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "service": "linehaul",
+      "matches": "h21",
+      "changes": {
+        "pallets": 22
+      },
+      "why": "No thread or PO; matched on Bluegum, Smithfield to Fyshwick, 17 Dec."
+    }
+  },
+  {
+    "message_id": "h41",
+    "thread_id": "t-h41",
+    "sender": "sales@glacierice.example",
+    "received": "2026-12-15T09:04:00+11:00",
+    "subject": "Saturday deliveries?",
+    "body": "Hi,\n\nDo you run deliveries on Saturdays? We expect extra demand around Christmas and New Year and may need a Saturday frozen run to Altona. What would the rate be compared with a weekday?\n\nThanks\nGlacier Ice Co",
+    "expect": {
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Question about Saturday service and rates; no booking."
+    }
+  },
+  {
+    "message_id": "h42",
+    "thread_id": "t-h42",
+    "sender": "inbound@polarpantry.example",
+    "received": "2026-12-15T09:20:00+11:00",
+    "subject": "PP-5521 pallet count",
+    "body": "Hi,\n\nRe PP-5521 for Wednesday: the pallet count is TBC. Supplier is still packing and it could be anywhere from 14 to 18. I'll confirm first thing tomorrow.\n\nAnika",
+    "expect": {
+      "label": "booking_change",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "Change to h05 (by ref PP-5521) with the new pallet count TBC.",
+      "matches": "h05"
+    }
+  },
+  {
+    "message_id": "h43",
+    "thread_id": "t-h43",
+    "sender": "warehouse@kestrelpharma.example",
+    "received": "2026-12-15T09:38:00+11:00",
+    "subject": "Minto",
+    "body": "Hi team,\n\n4 plts to Minto Thursday, ambient this time (no cold chain needed).\n\nKestrel Pharma Warehouse",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "ambient"
+      },
+      "why": "Stated ambient wins over the lane's chilled and Kestrel ships ambient; pickup from the Minto lane."
+    }
+  },
+  {
+    "message_id": "h44",
+    "thread_id": "t-h44",
+    "sender": "mia.kovac@harbourfresh.example",
+    "received": "2026-12-15T09:55:00+11:00",
+    "subject": "Slot for PO 88140",
+    "body": "Hi,\n\nLaverton North DC has given us a 4am slot on Friday for PO 88140. Please make sure the driver is there on time, they turn trucks away after 4:30.\n\nMia",
+    "expect": {
+      "label": "time_slot",
+      "team": "linehaul team",
+      "status": "filed",
+      "service": "linehaul",
+      "why": "Slot for h03 by PO; h03 is a linehaul booking.",
+      "matches": "h03"
+    }
+  },
+  {
+    "message_id": "h45",
+    "thread_id": "t-h45",
+    "sender": "events@reeferexpo.example",
+    "received": "2026-12-15T10:12:00+11:00",
+    "subject": "Early-bird closes Friday: Refrigerated Logistics Expo 2027",
+    "body": "Register before Friday to save on passes for the Refrigerated Logistics Expo 2027.\n\nTwo days of talks on cold chain compliance, telematics and pallet tracking, plus the exhibitor hall.\n\nRegister: https://reeferexpo.example/register\n\nYou are receiving this email because you attended a previous event. Unsubscribe.",
+    "expect": {
+      "label": "other",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Event marketing from an unknown sender; noise."
+    }
+  },
+  {
+    "message_id": "h46",
+    "thread_id": "t-h46",
+    "sender": "freight@murrayvalleyproduce.example",
+    "received": "2026-12-15T10:30:00+11:00",
+    "subject": "Fwd: Homebush delivery change",
+    "body": "Can you sort this one please?\n\n---------- Forwarded message ---------\nFrom: Liam Grant <liam.grant@murrayvalleyproduce.example>\nDate: Tue, 15 Dec 2026 at 10:12\nSubject: Homebush delivery change\nTo: Freight <freight@murrayvalleyproduce.example>\n\nThe market has asked us to move PO MV-11873 for Homebush to Friday. Please let SLIC know.\n\nLiam Grant\nSales | Murray Valley Produce",
+    "expect": {
+      "label": "booking_change",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "No booking matches: no MV-11873 and no Murray Valley booking (h11 went to review)."
+    }
+  },
+  {
+    "message_id": "h47",
+    "thread_id": "t-h47",
+    "sender": "a.romano@coastalgrocers.example",
+    "received": "2026-12-15T10:47:00+11:00",
+    "subject": "Penrith Fri",
+    "body": "9 plts chiller Penrith Friday\n\nAlessia Romano\nCoastal Grocers | Replenishment\nMoorebank DC\n\nCONFIDENTIALITY NOTICE: This email is for the named recipient only.",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      },
+      "why": "Penrith lane gives Moorebank pickup; chiller is chilled; NSW to NSW."
+    }
+  },
+  {
+    "message_id": "h48",
+    "thread_id": "t-h21",
+    "in_reply_to": "h21",
+    "sender": "jase.m@bluegumbev.example",
+    "received": "2026-12-15T11:05:00+11:00",
+    "subject": "Re: Canberra run",
+    "body": "Hi, what time should Fyshwick expect the truck on Thursday? They want to roster a forklift driver.\n\nJase",
+    "expect": {
+      "label": "tracking_eta",
+      "team": "linehaul team",
+      "status": "filed",
+      "service": "linehaul",
+      "why": "ETA on the h21 thread; h21 is linehaul.",
+      "matches": "h21"
+    }
+  },
+  {
+    "message_id": "h49",
+    "thread_id": "t-h49",
+    "sender": "stock@tasmanfresh.example",
+    "received": "2026-12-15T11:24:00+11:00",
+    "subject": "Inbound count TF-2275",
+    "body": "Hi dock team,\n\nOur system shows 12 pallets received off TF-2275 at Arndell Park last Thursday, but the carrier docket says 13. Can someone check the inbound count and let me know?\n\nThanks\nOwen",
+    "expect": {
+      "label": "warehouse",
+      "team": "warehouse team",
+      "status": "filed",
+      "service": null,
+      "why": "Inbound count query at the dock; warehouse team."
+    }
+  },
+  {
+    "message_id": "h50",
+    "thread_id": "t-h19",
+    "in_reply_to": "h19",
+    "sender": "kim.archer@northgatefoodmart.example",
+    "received": "2026-12-15T11:46:00+11:00",
+    "subject": "Re: Fwd: Rocklea order",
+    "body": "Hi, store opening has slipped, can the Rocklea delivery move to Thursday?\n\nKim Archer\nNorthgate Foodmart",
+    "expect": {
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "service": "local",
+      "matches": "h19",
+      "changes": {
+        "delivery_date": "2026-12-17"
+      },
+      "why": "Reply on the h19 thread moving delivery to Thu 17 Dec."
+    }
+  },
+  {
+    "message_id": "h51",
+    "thread_id": "t-h04",
+    "in_reply_to": "h04",
+    "sender": "raj.patel@southerndairy.example",
+    "received": "2026-12-15T12:09:00+11:00",
+    "subject": "Re: Friday chiller",
+    "body": "Hi again, please cancel 2 of the 11 plts on Friday's load. Customer cut their order back.\n\nRaj",
+    "expect": {
+      "label": "cancellation",
+      "team": "manual review",
+      "status": "review",
+      "service": null,
+      "why": "Partial cancellation of h04 (2 of 11 pallets) goes to a person.",
+      "matches": "h04"
+    }
+  },
+  {
+    "message_id": "h52",
+    "thread_id": "t-h52",
+    "sender": "orders@lakesidepharmacy.example",
+    "received": "2026-12-15T12:33:00+11:00",
+    "subject": "Hemmant tomorrow",
+    "body": "Hi, 3 plts to Hemmant tomorrow please.\n\nHelen Cho\nLakeside Pharmacy Depot\n\nDISCLAIMER: This e-mail may contain confidential information.",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-16",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      },
+      "why": "Hemmant lane gives Acacia Ridge and chilled; QLD to QLD."
+    }
+  },
+  {
+    "message_id": "h53",
+    "thread_id": "t-h53",
+    "sender": "accounts@harvestlane.example",
+    "received": "2026-12-15T12:58:00+11:00",
+    "subject": "Quote Yatala to Rocklea",
+    "body": "Hello,\n\nFrom February we'd like to send some lines to Rocklea as well as Lytton. Could you quote per pallet, chilled, Yatala to Rocklea, about 6 pallets a run? Also, is there a minimum charge?\n\nKind regards\nHarvest Lane Organics",
+    "expect": {
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Quote for a new lane; no booking."
+    }
+  },
+  {
+    "message_id": "h54",
+    "thread_id": "t-h54",
+    "sender": "rachel.y@summithospitality.example",
+    "received": "2026-12-15T13:24:00+11:00",
+    "subject": "Booking PO SH-2207",
+    "body": "Hi SLIC,\n\nPlease book:\nFrom: Gepps Cross\nTo: Regency Park\nPallets: 6\nTemperature: frozen\nDelivery: Friday 18/12\nPO SH-2207\n\nThanks,\nRachel Young\nSupply Coordinator\nSummit Hospitality Supply\nGepps Cross SA 5094 | 08 5550 4410",
+    "expect": {
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "service": "local",
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "frozen"
+      },
+      "why": "Every field stated; Summit ships frozen; SA to SA."
+    }
+  },
+  {
+    "message_id": "h55",
+    "thread_id": "t-h55",
+    "sender": "ops@ironbarkmeats.example",
+    "received": "2026-12-15T13:51:00+11:00",
+    "subject": "Kewdale booking slot IM-6612",
+    "body": "Hi, the Kewdale receiver wants a 10:30am slot tomorrow for PO IM-6612. Can you book that in with them?\n\nShane",
+    "expect": {
+      "label": "time_slot",
+      "team": "customer service",
+      "status": "filed",
+      "service": "local",
+      "why": "Slot for h27 by PO; h27 is local.",
+      "matches": "h27"
+    }
+  },
+  {
+    "message_id": "h56",
+    "thread_id": "t-h07",
+    "in_reply_to": "h07",
+    "sender": "greg.talbot@coastalgrocers.example",
+    "received": "2026-12-15T14:18:00+11:00",
+    "subject": "RE: New booking - PO 40217",
+    "body": "Hi,\n\nEastern Creek has asked us to move PO 40217 to Thursday 17/12. Same 5-7am window please.\n\nGreg Talbot\nTransport Planner\nCoastal Grocers",
+    "expect": {
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "service": "local",
+      "matches": "h07",
+      "changes": {
+        "delivery_date": "2026-12-17"
+      },
+      "why": "Reply on the h07 thread moving delivery to Thu 17 Dec."
+    }
+  },
+  {
+    "message_id": "h57",
+    "thread_id": "t-h57",
+    "sender": "logistics@redgumhardware.example",
+    "received": "2026-12-15T14:45:00+11:00",
+    "subject": "PO RH-3290 not delivered",
+    "body": "Hi,\n\nPO RH-3290 was due at Erskine Park yesterday and the site says nothing arrived. Can you check where it is and give us an ETA?\n\nPaul Szabo\nRedgum Hardware Supply",
+    "expect": {
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Chaser quoting a PO with no booking in this file; local lane, customer service."
+    }
+  },
+  {
+    "message_id": "h58",
+    "thread_id": "t-old-87702",
+    "sender": "mia.kovac@harbourfresh.example",
+    "received": "2026-12-15T15:16:00+11:00",
+    "subject": "RE: Booking confirmed - PO 87702",
+    "body": "Thanks, POD received for this one. All good.\n\nMia\n\n> Booked: PO 87702, 14 pallets frozen, Wetherill Park to Eastern Creek, Thu 10/12.",
+    "expect": {
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "service": null,
+      "why": "Reply on an old thread from before this file; nothing to act on."
+    }
+  },
+  {
+    "message_id": "h59",
+    "thread_id": "t-h52",
+    "in_reply_to": "h52",
+    "sender": "orders@lakesidepharmacy.example",
+    "received": "2026-12-15T15:52:00+11:00",
+    "subject": "Re: Hemmant tomorrow",
+    "body": "Hi, sorry, please cancel this one. The store has enough stock until Friday.\n\nHelen",
+    "expect": {
+      "label": "cancellation",
+      "team": "booking team",
+      "status": "cancelled",
+      "service": "local",
+      "matches": "h52",
+      "why": "Reply on the h52 thread cancelling it."
+    }
+  },
+  {
+    "message_id": "h60",
+    "thread_id": "t-h60",
+    "sender": "qa@kestrelpharma.example",
+    "received": "2026-12-15T16:40:00+11:00",
+    "subject": "Temperature logs for Hemmant runs",
+    "body": "Hello,\n\nFor our audit: do the reefers on your Hemmant runs carry temperature loggers, and can the download be sent with each POD? If so, what format do the files come in?\n\nRegards\nQuality Assurance\nKestrel Pharma",
+    "expect": {
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "service": null,
+      "why": "Question about temperature loggers; no booking."
+    }
+  }
+]

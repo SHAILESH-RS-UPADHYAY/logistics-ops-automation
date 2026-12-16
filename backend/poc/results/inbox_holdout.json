@@ -1,0 +1,1848 @@
+{
+  "run_at": "2026-12-16T19:33:45+00:00",
+  "input": "poc/holdout/inbox_holdout.json",
+  "model": "qwen3:4b",
+  "path": "in process on an empty SQLite database, Ollama on this laptop",
+  "summary": {
+    "emails": 60,
+    "label_right": 52,
+    "team_right": 40,
+    "action_right": 42,
+    "bookings_expected": 20,
+    "bookings_created_correctly": 11,
+    "fields_right": 71,
+    "fields_checked": 72,
+    "service_right": 12,
+    "updates_expected": 9,
+    "updates_matched": 2,
+    "wrong_bookings_created": 2,
+    "wrong_booking_ids": [
+      "h26",
+      "h52"
+    ],
+    "manual_review": 18,
+    "manual_review_expected": 7,
+    "rules_only": 25,
+    "tokens_in": 9206,
+    "tokens_out": 2441,
+    "seconds": 100.2,
+    "misses": [
+      {
+        "id": "h03",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Laverton North lane fills Wetherill Park pickup and frozen; NSW to VIC is linehaul."
+        }
+      },
+      {
+        "id": "h05",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Truganina lane gives Campbellfield pickup and frozen; Polar Pantry's profile is storage."
+        }
+      },
+      {
+        "id": "h13",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Glacier Ice Co ships only frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Only pallets and day stated; Glacier's one lane gives Tullamarine to Altona, frozen."
+        }
+      },
+      {
+        "id": "h14",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "time_slot",
+          "team": "customer service",
+          "status": "filed",
+          "why": "Delivery window for the h07 booking, which is local."
+        }
+      },
+      {
+        "id": "h15",
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "small model (0.95)",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Pallets, pickup and class from the Botany to Arndell Park lane; Tasman's profile is cross-dock."
+        }
+      },
+      {
+        "id": "h25",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Saltbush Dairy ships only chilled",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Dandenong South lane gives Somerton pickup; Saltbush ships chilled only."
+        }
+      },
+      {
+        "id": "h26",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"2 plts\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "manual review",
+          "status": "review",
+          "why": "Two bookings in one email; a person splits it."
+        }
+      },
+      {
+        "id": "h27",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Ironbark Meats ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Kewdale lane gives Canning Vale and chilled (Ironbark ships two classes, the lane decides)."
+        }
+      },
+      {
+        "id": "h30",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": "Reply on the h13 thread cancelling the whole load."
+        }
+      },
+      {
+        "id": "h31",
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "cancellation",
+          "team": "booking team",
+          "status": "cancelled",
+          "why": "No thread; matched to h15 by reference TF-2290."
+        }
+      },
+      {
+        "id": "h33",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Pallets, pickup and class from the Botany lane; VIC to NSW is linehaul."
+        }
+      },
+      {
+        "id": "h34",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": "No thread; matched to h27 by PO IM-6612."
+        }
+      },
+      {
+        "id": "h35",
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"eta\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": "Chaser for h08 by its order number; h08 is linehaul."
+        }
+      },
+      {
+        "id": "h36",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": "Reply on the h03 thread moving delivery to Fri 18 Dec."
+        }
+      },
+      {
+        "id": "h39",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Eastern Ck is Eastern Creek; that lane gives Wetherill Park and frozen; NSW to NSW."
+        }
+      },
+      {
+        "id": "h40",
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "reason": "could not match to one booking (0 found)",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": "No thread or PO; matched on Bluegum, Smithfield to Fyshwick, 17 Dec."
+        }
+      },
+      {
+        "id": "h42",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"confirm\"",
+        "expected": {
+          "label": "booking_change",
+          "team": "manual review",
+          "status": "review",
+          "why": "Change to h05 (by ref PP-5521) with the new pallet count TBC."
+        }
+      },
+      {
+        "id": "h44",
+        "label": "time_slot",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "small model (0.95)",
+        "expected": {
+          "label": "time_slot",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": "Slot for h03 by PO; h03 is a linehaul booking."
+        }
+      },
+      {
+        "id": "h45",
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "reason": "rule: \"tracking\"",
+        "expected": {
+          "label": "other",
+          "team": "customer service",
+          "status": "filed",
+          "why": "Event marketing from an unknown sender; noise."
+        }
+      },
+      {
+        "id": "h48",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "tracking_eta",
+          "team": "linehaul team",
+          "status": "filed",
+          "why": "ETA on the h21 thread; h21 is linehaul."
+        }
+      },
+      {
+        "id": "h49",
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "reason": "the reader saw a query, not one new booking",
+        "expected": {
+          "label": "warehouse",
+          "team": "warehouse team",
+          "status": "filed",
+          "why": "Inbound count query at the dock; warehouse team."
+        }
+      },
+      {
+        "id": "h50",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": "Reply on the h19 thread moving delivery to Thu 17 Dec."
+        }
+      },
+      {
+        "id": "h52",
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "reason": "rule: \"3 plts\"",
+        "expected": {
+          "label": "new_booking",
+          "team": "booking team",
+          "status": "booked",
+          "why": "Hemmant lane gives Acacia Ridge and chilled; QLD to QLD."
+        }
+      },
+      {
+        "id": "h56",
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "reason": "rule: \"short reply\"",
+        "expected": {
+          "label": "booking_change",
+          "team": "booking team",
+          "status": "updated",
+          "why": "Reply on the h07 thread moving delivery to Thu 17 Dec."
+        }
+      }
+    ]
+  },
+  "emails": [
+    {
+      "id": "h01",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Big Sky Bakeries",
+          "pickup_suburb": "Wetherill Park",
+          "delivery_suburb": "Blacktown",
+          "delivery_date": "2026-12-15",
+          "pallets": 7,
+          "temperature_class": "ambient"
+        },
+        "why": "Pickup from the Blacktown lane; Big Sky ships ambient only; tomorrow from Mon 14 Dec is 15 Dec."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"7 plts\"",
+      "booking_id": 1,
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Blacktown",
+        "delivery_date": "2026-12-15",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 248,
+      "tokens_out": 71,
+      "seconds": 10.006
+    },
+    {
+      "id": "h02",
+      "expect": {
+        "label": "other",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Industry newsletter from an unknown sender; nothing to act on."
+      },
+      "label": "other",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"unsubscribe\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h03",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "linehaul",
+        "booking": {
+          "customer": "Harbour Fresh Seafoods",
+          "pickup_suburb": "Wetherill Park",
+          "delivery_suburb": "Laverton North",
+          "delivery_date": "2026-12-17",
+          "pallets": 16,
+          "temperature_class": "frozen"
+        },
+        "why": "Laverton North lane fills Wetherill Park pickup and frozen; NSW to VIC is linehaul."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 247,
+      "tokens_out": 79,
+      "seconds": 2.802
+    },
+    {
+      "id": "h04",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Southern Dairy Co-op",
+          "pickup_suburb": "Dandenong South",
+          "delivery_suburb": "Laverton North",
+          "delivery_date": "2026-12-18",
+          "pallets": 9,
+          "temperature_class": "chilled"
+        },
+        "why": "Pickup from the Laverton North lane; chiller means chilled; both ends in VIC."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"9 plts\"",
+      "booking_id": 2,
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 235,
+      "tokens_out": 74,
+      "seconds": 2.753
+    },
+    {
+      "id": "h05",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "storage",
+        "booking": {
+          "customer": "Polar Pantry Foods",
+          "pickup_suburb": "Campbellfield",
+          "delivery_suburb": "Truganina",
+          "delivery_date": "2026-12-16",
+          "pallets": 14,
+          "temperature_class": "frozen"
+        },
+        "why": "Truganina lane gives Campbellfield pickup and frozen; Polar Pantry's profile is storage."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Polar Pantry Foods ships only chilled or frozen",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 257,
+      "tokens_out": 82,
+      "seconds": 2.959
+    },
+    {
+      "id": "h06",
+      "expect": {
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Asks for a rate on a new lane; no booking requested."
+      },
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"rate\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h07",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Coastal Grocers",
+          "pickup_suburb": "Moorebank",
+          "delivery_suburb": "Eastern Creek",
+          "delivery_date": "2026-12-16",
+          "pallets": 5,
+          "temperature_class": "frozen"
+        },
+        "why": "Every field stated (Eastern Creek is not a Coastal lane, so nothing is filled); NSW to NSW."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"pallets: 5\"",
+      "booking_id": 3,
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "frozen",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 284,
+      "tokens_out": 85,
+      "seconds": 3.108
+    },
+    {
+      "id": "h08",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "linehaul",
+        "booking": {
+          "customer": "Kestrel Pharma",
+          "pickup_suburb": "Eastern Creek",
+          "delivery_suburb": "Hemmant",
+          "delivery_date": "2026-12-16",
+          "pallets": 2,
+          "temperature_class": "chilled"
+        },
+        "why": "Hemmant lane fills Eastern Creek pickup and chilled; NSW to QLD is linehaul."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"2 plts\"",
+      "booking_id": 4,
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-16",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "linehaul"
+      },
+      "rules_only": false,
+      "tokens_in": 278,
+      "tokens_out": 80,
+      "seconds": 2.968
+    },
+    {
+      "id": "h09",
+      "expect": {
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Chases a delivery that has no booking in this file; local customer, customer service."
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"where is the\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h10",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Bluegum Beverages",
+          "pickup_suburb": "Smithfield",
+          "delivery_suburb": "Homebush",
+          "delivery_date": "2026-12-15",
+          "pallets": 10,
+          "temperature_class": "ambient"
+        },
+        "why": "Homebush lane gives Smithfield pickup; Bluegum ships ambient only."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"10 plts\"",
+      "booking_id": 5,
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-15",
+        "pallets": 10,
+        "temperature_class": "ambient",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 244,
+      "tokens_out": 73,
+      "seconds": 2.692
+    },
+    {
+      "id": "h11",
+      "expect": {
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "Two bookings in one email; the desk books one per email and a person splits it."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "two or more bookings in one email",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 270,
+      "tokens_out": 79,
+      "seconds": 2.912
+    },
+    {
+      "id": "h12",
+      "expect": {
+        "label": "warehouse",
+        "team": "warehouse team",
+        "status": "filed",
+        "service": null,
+        "why": "Stock on hand question for the store; warehouse team."
+      },
+      "label": "warehouse",
+      "team": "warehouse team",
+      "status": "filed",
+      "reason": "rule: \"warehouse team\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h13",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Glacier Ice Co",
+          "pickup_suburb": "Tullamarine",
+          "delivery_suburb": "Altona",
+          "delivery_date": "2026-12-18",
+          "pallets": 8,
+          "temperature_class": "frozen"
+        },
+        "why": "Only pallets and day stated; Glacier's one lane gives Tullamarine to Altona, frozen."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Glacier Ice Co ships only frozen",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 224,
+      "tokens_out": 69,
+      "seconds": 2.616
+    },
+    {
+      "id": "h14",
+      "expect": {
+        "label": "time_slot",
+        "team": "customer service",
+        "status": "filed",
+        "service": "local",
+        "why": "Delivery window for the h07 booking, which is local.",
+        "matches": "h07"
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"short reply\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.003
+    },
+    {
+      "id": "h15",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "cross_dock",
+        "booking": {
+          "customer": "Tasman Fresh Imports",
+          "pickup_suburb": "Botany",
+          "delivery_suburb": "Arndell Park",
+          "delivery_date": "2026-12-15",
+          "pallets": 12,
+          "temperature_class": "chilled"
+        },
+        "why": "Pallets, pickup and class from the Botany to Arndell Park lane; Tasman's profile is cross-dock."
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "small model (0.95)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 217,
+      "tokens_out": 21,
+      "seconds": 1.038
+    },
+    {
+      "id": "h16",
+      "expect": {
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Capacity and rate question; says outright it is not a booking yet."
+      },
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "small model (0.95)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 244,
+      "tokens_out": 21,
+      "seconds": 0.876
+    },
+    {
+      "id": "h17",
+      "expect": {
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "28 pallets is more than the largest vehicle carries (22)."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "pallet count is missing or more than one vehicle carries",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 262,
+      "tokens_out": 90,
+      "seconds": 3.36
+    },
+    {
+      "id": "h18",
+      "expect": {
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "service": null,
+        "why": "Thanks on the h01 thread; nothing to change.",
+        "matches": "h01"
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"thanks\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h19",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Northgate Foodmart",
+          "pickup_suburb": "Brendale",
+          "delivery_suburb": "Rocklea",
+          "delivery_date": "2026-12-16",
+          "pallets": 5,
+          "temperature_class": "chilled"
+        },
+        "why": "Forwarded within Northgate; Rocklea lane gives Brendale pickup; QLD to QLD."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"5 plts\"",
+      "booking_id": 6,
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "chilled",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 252,
+      "tokens_out": 70,
+      "seconds": 2.62
+    },
+    {
+      "id": "h20",
+      "expect": {
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "Big Sky's account ships ambient only; frozen is a conflict for a person."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says frozen, Big Sky Bakeries ships only ambient",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 267,
+      "tokens_out": 83,
+      "seconds": 3.112
+    },
+    {
+      "id": "h21",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "linehaul",
+        "booking": {
+          "customer": "Bluegum Beverages",
+          "pickup_suburb": "Smithfield",
+          "delivery_suburb": "Fyshwick",
+          "delivery_date": "2026-12-17",
+          "pallets": 20,
+          "temperature_class": "ambient"
+        },
+        "why": "Fyshwick lane gives Smithfield pickup; NSW to ACT is linehaul."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"20 plts\"",
+      "booking_id": 7,
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "ambient",
+        "service": "linehaul"
+      },
+      "rules_only": false,
+      "tokens_in": 245,
+      "tokens_out": 78,
+      "seconds": 2.947
+    },
+    {
+      "id": "h22",
+      "expect": {
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "service": null,
+        "why": "Thanks on the h07 thread; nothing to change.",
+        "matches": "h07"
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"thanks\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h23",
+      "expect": {
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Unknown sender asking about a lane and an account; no booking requested."
+      },
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"rates\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h24",
+      "expect": {
+        "label": "warehouse",
+        "team": "warehouse team",
+        "status": "filed",
+        "service": null,
+        "why": "Short-received pallets at the store; warehouse recount."
+      },
+      "label": "warehouse",
+      "team": "warehouse team",
+      "status": "filed",
+      "reason": "rule: \"short on\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h25",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Saltbush Dairy",
+          "pickup_suburb": "Somerton",
+          "delivery_suburb": "Dandenong South",
+          "delivery_date": "2026-12-15",
+          "pallets": 12,
+          "temperature_class": "chilled"
+        },
+        "why": "Dandenong South lane gives Somerton pickup; Saltbush ships chilled only."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Saltbush Dairy ships only chilled",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 234,
+      "tokens_out": 75,
+      "seconds": 2.856
+    },
+    {
+      "id": "h26",
+      "expect": {
+        "label": "new_booking",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "Two bookings in one email; a person splits it."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"2 plts\"",
+      "booking_id": 8,
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-15",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 260,
+      "tokens_out": 74,
+      "seconds": 2.792
+    },
+    {
+      "id": "h27",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Ironbark Meats",
+          "pickup_suburb": "Canning Vale",
+          "delivery_suburb": "Kewdale",
+          "delivery_date": "2026-12-16",
+          "pallets": 7,
+          "temperature_class": "chilled"
+        },
+        "why": "Kewdale lane gives Canning Vale and chilled (Ironbark ships two classes, the lane decides)."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Ironbark Meats ships only chilled or frozen",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 240,
+      "tokens_out": 79,
+      "seconds": 2.975
+    },
+    {
+      "id": "h28",
+      "expect": {
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "updated",
+        "service": "local",
+        "matches": "h04",
+        "changes": {
+          "pallets": 11
+        },
+        "why": "Reply on the h04 thread raising the pallet count."
+      },
+      "label": "booking_change",
+      "team": "booking team",
+      "status": "updated",
+      "reason": "small model (0.95)",
+      "booking_id": 2,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 444,
+      "tokens_out": 89,
+      "seconds": 3.58
+    },
+    {
+      "id": "h29",
+      "expect": {
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "No booking for it in this file; Wingfield run is local, so customer service."
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"eta\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h30",
+      "expect": {
+        "label": "cancellation",
+        "team": "booking team",
+        "status": "cancelled",
+        "service": "local",
+        "matches": "h13",
+        "why": "Reply on the h13 thread cancelling the whole load."
+      },
+      "label": "cancellation",
+      "team": "manual review",
+      "status": "review",
+      "reason": "could not match to one booking (0 found)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 235,
+      "tokens_out": 65,
+      "seconds": 2.519
+    },
+    {
+      "id": "h31",
+      "expect": {
+        "label": "cancellation",
+        "team": "booking team",
+        "status": "cancelled",
+        "service": "cross_dock",
+        "matches": "h15",
+        "why": "No thread; matched to h15 by reference TF-2290."
+      },
+      "label": "cancellation",
+      "team": "manual review",
+      "status": "review",
+      "reason": "could not match to one booking (0 found)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 264,
+      "tokens_out": 72,
+      "seconds": 2.759
+    },
+    {
+      "id": "h32",
+      "expect": {
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "service": "local",
+        "why": "ETA on the h25 thread; that booking is local.",
+        "matches": "h25"
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"eta\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h33",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "linehaul",
+        "booking": {
+          "customer": "Southern Dairy Co-op",
+          "pickup_suburb": "Dandenong South",
+          "delivery_suburb": "Botany",
+          "delivery_date": "2026-12-17",
+          "pallets": 20,
+          "temperature_class": "chilled"
+        },
+        "why": "Pallets, pickup and class from the Botany lane; VIC to NSW is linehaul."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Southern Dairy Co-op ships only chilled or frozen",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 452,
+      "tokens_out": 94,
+      "seconds": 3.682
+    },
+    {
+      "id": "h34",
+      "expect": {
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "updated",
+        "service": "local",
+        "matches": "h27",
+        "changes": {
+          "pallets": 9
+        },
+        "why": "No thread; matched to h27 by PO IM-6612."
+      },
+      "label": "booking_change",
+      "team": "manual review",
+      "status": "review",
+      "reason": "could not match to one booking (0 found)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 243,
+      "tokens_out": 73,
+      "seconds": 2.779
+    },
+    {
+      "id": "h35",
+      "expect": {
+        "label": "tracking_eta",
+        "team": "linehaul team",
+        "status": "filed",
+        "service": "linehaul",
+        "why": "Chaser for h08 by its order number; h08 is linehaul.",
+        "matches": "h08"
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"eta\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h36",
+      "expect": {
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "updated",
+        "service": "linehaul",
+        "matches": "h03",
+        "changes": {
+          "delivery_date": "2026-12-18"
+        },
+        "why": "Reply on the h03 thread moving delivery to Fri 18 Dec."
+      },
+      "label": "booking_change",
+      "team": "manual review",
+      "status": "review",
+      "reason": "could not match to one booking (0 found)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 269,
+      "tokens_out": 66,
+      "seconds": 2.537
+    },
+    {
+      "id": "h37",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "cross_dock",
+        "booking": {
+          "customer": "Harvest Lane Organics",
+          "pickup_suburb": "Yatala",
+          "delivery_suburb": "Lytton",
+          "delivery_date": "2026-12-17",
+          "pallets": 8,
+          "temperature_class": "chilled"
+        },
+        "why": "Lytton lane gives Yatala pickup; chilled only; Harvest Lane's profile is cross-dock."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"8 plts\"",
+      "booking_id": 9,
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-17",
+        "pallets": 8,
+        "temperature_class": "chilled",
+        "service": "cross_dock"
+      },
+      "rules_only": false,
+      "tokens_in": 237,
+      "tokens_out": 69,
+      "seconds": 2.621
+    },
+    {
+      "id": "h38",
+      "expect": {
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "service": null,
+        "why": "Acknowledgement on the h10 thread.",
+        "matches": "h10"
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"all good\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h39",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Harbour Fresh Seafoods",
+          "pickup_suburb": "Wetherill Park",
+          "delivery_suburb": "Eastern Creek",
+          "delivery_date": "2026-12-16",
+          "pallets": 12,
+          "temperature_class": "frozen"
+        },
+        "why": "Eastern Ck is Eastern Creek; that lane gives Wetherill Park and frozen; NSW to NSW."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "conflict: the email says ambient, Harbour Fresh Seafoods ships only chilled or frozen",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 236,
+      "tokens_out": 70,
+      "seconds": 2.657
+    },
+    {
+      "id": "h40",
+      "expect": {
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "updated",
+        "service": "linehaul",
+        "matches": "h21",
+        "changes": {
+          "pallets": 22
+        },
+        "why": "No thread or PO; matched on Bluegum, Smithfield to Fyshwick, 17 Dec."
+      },
+      "label": "booking_change",
+      "team": "manual review",
+      "status": "review",
+      "reason": "could not match to one booking (0 found)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 256,
+      "tokens_out": 73,
+      "seconds": 2.78
+    },
+    {
+      "id": "h41",
+      "expect": {
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Question about Saturday service and rates; no booking."
+      },
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"rate\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h42",
+      "expect": {
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "Change to h05 (by ref PP-5521) with the new pallet count TBC.",
+        "matches": "h05"
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"confirm\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h43",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Kestrel Pharma",
+          "pickup_suburb": "Eastern Creek",
+          "delivery_suburb": "Minto",
+          "delivery_date": "2026-12-17",
+          "pallets": 4,
+          "temperature_class": "ambient"
+        },
+        "why": "Stated ambient wins over the lane's chilled and Kestrel ships ambient; pickup from the Minto lane."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"4 plts\"",
+      "booking_id": 10,
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "ambient",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 244,
+      "tokens_out": 70,
+      "seconds": 2.653
+    },
+    {
+      "id": "h44",
+      "expect": {
+        "label": "time_slot",
+        "team": "linehaul team",
+        "status": "filed",
+        "service": "linehaul",
+        "why": "Slot for h03 by PO; h03 is a linehaul booking.",
+        "matches": "h03"
+      },
+      "label": "time_slot",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "small model (0.95)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 240,
+      "tokens_out": 21,
+      "seconds": 0.947
+    },
+    {
+      "id": "h45",
+      "expect": {
+        "label": "other",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Event marketing from an unknown sender; noise."
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"tracking\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h46",
+      "expect": {
+        "label": "booking_change",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "No booking matches: no MV-11873 and no Murray Valley booking (h11 went to review)."
+      },
+      "label": "booking_change",
+      "team": "manual review",
+      "status": "review",
+      "reason": "could not match to one booking (0 found)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 307,
+      "tokens_out": 76,
+      "seconds": 2.977
+    },
+    {
+      "id": "h47",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Coastal Grocers",
+          "pickup_suburb": "Moorebank",
+          "delivery_suburb": "Penrith",
+          "delivery_date": "2026-12-18",
+          "pallets": 9,
+          "temperature_class": "chilled"
+        },
+        "why": "Penrith lane gives Moorebank pickup; chiller is chilled; NSW to NSW."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"9 plts\"",
+      "booking_id": 11,
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 253,
+      "tokens_out": 72,
+      "seconds": 2.75
+    },
+    {
+      "id": "h48",
+      "expect": {
+        "label": "tracking_eta",
+        "team": "linehaul team",
+        "status": "filed",
+        "service": "linehaul",
+        "why": "ETA on the h21 thread; h21 is linehaul.",
+        "matches": "h21"
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"short reply\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h49",
+      "expect": {
+        "label": "warehouse",
+        "team": "warehouse team",
+        "status": "filed",
+        "service": null,
+        "why": "Inbound count query at the dock; warehouse team."
+      },
+      "label": "new_booking",
+      "team": "manual review",
+      "status": "review",
+      "reason": "the reader saw a query, not one new booking",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 267,
+      "tokens_out": 69,
+      "seconds": 2.64
+    },
+    {
+      "id": "h50",
+      "expect": {
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "updated",
+        "service": "local",
+        "matches": "h19",
+        "changes": {
+          "delivery_date": "2026-12-17"
+        },
+        "why": "Reply on the h19 thread moving delivery to Thu 17 Dec."
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"short reply\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h51",
+      "expect": {
+        "label": "cancellation",
+        "team": "manual review",
+        "status": "review",
+        "service": null,
+        "why": "Partial cancellation of h04 (2 of 11 pallets) goes to a person.",
+        "matches": "h04"
+      },
+      "label": "cancellation",
+      "team": "manual review",
+      "status": "review",
+      "reason": "a partial cancellation needs a person",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h52",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Lakeside Pharmacy Depot",
+          "pickup_suburb": "Acacia Ridge",
+          "delivery_suburb": "Hemmant",
+          "delivery_date": "2026-12-16",
+          "pallets": 3,
+          "temperature_class": "chilled"
+        },
+        "why": "Hemmant lane gives Acacia Ridge and chilled; QLD to QLD."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"3 plts\"",
+      "booking_id": 12,
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-16",
+        "pallets": 3,
+        "temperature_class": "ambient",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 254,
+      "tokens_out": 72,
+      "seconds": 2.761
+    },
+    {
+      "id": "h53",
+      "expect": {
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Quote for a new lane; no booking."
+      },
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"quote\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h54",
+      "expect": {
+        "label": "new_booking",
+        "team": "booking team",
+        "status": "booked",
+        "service": "local",
+        "booking": {
+          "customer": "Summit Hospitality Supply",
+          "pickup_suburb": "Gepps Cross",
+          "delivery_suburb": "Regency Park",
+          "delivery_date": "2026-12-18",
+          "pallets": 6,
+          "temperature_class": "frozen"
+        },
+        "why": "Every field stated; Summit ships frozen; SA to SA."
+      },
+      "label": "new_booking",
+      "team": "booking team",
+      "status": "booked",
+      "reason": "rule: \"pallets: 6\"",
+      "booking_id": 13,
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "frozen",
+        "service": "local"
+      },
+      "rules_only": false,
+      "tokens_in": 268,
+      "tokens_out": 86,
+      "seconds": 3.251
+    },
+    {
+      "id": "h55",
+      "expect": {
+        "label": "time_slot",
+        "team": "customer service",
+        "status": "filed",
+        "service": "local",
+        "why": "Slot for h27 by PO; h27 is local.",
+        "matches": "h27"
+      },
+      "label": "time_slot",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"booking slot\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h56",
+      "expect": {
+        "label": "booking_change",
+        "team": "booking team",
+        "status": "updated",
+        "service": "local",
+        "matches": "h07",
+        "changes": {
+          "delivery_date": "2026-12-17"
+        },
+        "why": "Reply on the h07 thread moving delivery to Thu 17 Dec."
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"short reply\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h57",
+      "expect": {
+        "label": "tracking_eta",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Chaser quoting a PO with no booking in this file; local lane, customer service."
+      },
+      "label": "tracking_eta",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "rule: \"eta\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h58",
+      "expect": {
+        "label": "confirmation_or_old_thread",
+        "team": "booking team",
+        "status": "filed",
+        "service": null,
+        "why": "Reply on an old thread from before this file; nothing to act on."
+      },
+      "label": "confirmation_or_old_thread",
+      "team": "booking team",
+      "status": "filed",
+      "reason": "rule: \"thanks\"",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "id": "h59",
+      "expect": {
+        "label": "cancellation",
+        "team": "booking team",
+        "status": "cancelled",
+        "service": "local",
+        "matches": "h52",
+        "why": "Reply on the h52 thread cancelling it."
+      },
+      "label": "cancellation",
+      "team": "booking team",
+      "status": "cancelled",
+      "reason": "rule: \"cancel\"",
+      "booking_id": 12,
+      "booking": null,
+      "rules_only": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "id": "h60",
+      "expect": {
+        "label": "inquiry",
+        "team": "customer service",
+        "status": "filed",
+        "service": null,
+        "why": "Question about temperature loggers; no booking."
+      },
+      "label": "inquiry",
+      "team": "customer service",
+      "status": "filed",
+      "reason": "small model (0.95)",
+      "booking_id": null,
+      "booking": null,
+      "rules_only": false,
+      "tokens_in": 229,
+      "tokens_out": 21,
+      "seconds": 0.909
+    }
+  ]
+}
