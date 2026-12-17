@@ -40,7 +40,7 @@ and posted to the TMS as pending. A change or cancellation finds its booking by 
 and date, and changes exactly that one. Everything else goes on a team's list. Anything the desk is not sure of goes
 to manual review with the reason. Every change writes old and new values to `audit_log`.
 
-## Darpan's 11 points, mapped
+## The 11 points from the interview, mapped
 
 | # | What was asked | Where it is |
 | --- | --- | --- |

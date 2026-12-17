@@ -12,6 +12,9 @@ customer's usual lanes, and puts them in the TMS (a SQLite table here) for the m
 emails change the booking they are about. The short report is `deliverables/Booking-Desk-Demo-v2_Report.pdf`, and the
 plan for what is not built is in `docs/roadmap.md`.
 
+The take-home demo read one clean email at a time. It did not label emails, complete short ones, set a service type,
+post to a TMS for approval or run a whole day, so this version adds those (points 1 to 8 below).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/desk-review-dark.png">
@@ -339,7 +342,7 @@ The deadline was the end of 11 Dec 2026. The version on GitHub at that point is 
 
 ## Changes after the interview
 
-The interview with Darpan Jain was on 16 Dec 2026. Everything below was added on 17 Dec 2026.
+The interview was on 16 Dec 2026. Everything below was added on 17 Dec 2026.
 
 - The booking desk: email labels and teams, booking completion from lanes and profiles, service type from postcodes
   or the profile, a TMS table with approve and reject, changes and cancellations matched to their booking, and a

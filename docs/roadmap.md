@@ -1,12 +1,12 @@
 # Roadmap for points 9, 10 and 11
 
-Written 17 Dec 2026, after the interview with Darpan Jain on 16 Dec. Points 1 to 8 are built and measured in
+Written 17 Dec 2026, after the interview on 16 Dec. Points 1 to 8 are built and measured in
 `docs/demo-v2-report.md`. Point 9 is the production form of parts the demo has; point 10 has no planning code (only the take-home's cold-chain checks), point 11 has none, and
 nothing in the code learns.
 
 ## 9. The program level
 
-Darpan asked for the whole system, beyond a spreadsheet. The demo has each part, with two stand-ins:
+The process explained in the interview needs the whole system, beyond a spreadsheet. The demo has each part, with two stand-ins:
 
 | Part | Owns | In the demo | In production |
 | --- | --- | --- | --- |
