@@ -1,8 +1,8 @@
 """Runs a scored inbox through the desk on an empty database and compares every email with its key.
 
 Run from backend/ with Ollama up:  uv run python -m poc.inbox_eval
-The default input is the held-out set (poc/holdout/inbox_holdout.json), which was written by a
-separate agent that never saw the rules, the completion code or the tuning emails. The code is
+The default input is the held-out set (poc/holdout/inbox_holdout.json), 60 new emails that
+were not used while building the rules or the completion code. The code is
 not changed after a score; what this run gets wrong is listed in the README as found by it.
 """
 

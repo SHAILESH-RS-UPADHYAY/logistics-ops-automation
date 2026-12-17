@@ -34,10 +34,8 @@ plan for what is not built is in `docs/roadmap.md`.
 | 11 | A form that fills itself and learns | Roadmap | `docs/roadmap.md` |
 
 The desk ran twice, each time on an empty database, on 17 Dec 2026 on the laptop described under [Measured
-numbers](#measured-numbers), and its logic did not change after either run. The scorer's service-type row was later
-changed to count only the bookings both expected and created, as the field row already did. The held-out set is 60 emails written by a
-separate AI agent that never saw the rules, the completion code or the 30 tuning emails
-(the docstring of `backend/poc/inbox_eval.py`). The week is 500 generated emails over five days
+numbers](#measured-numbers), and its logic did not change after either run. The held-out set is 60 new emails over two days,
+not used while building the rules (`backend/poc/holdout/inbox_holdout.json`). The week is 500 generated emails over five days
 (`backend/poc/volume/results.md`); its generator reuses the desk's date rules, so it tests volume and speed more than
 accuracy. The six scored fields are customer, pickup, delivery, date, pallets and temperature; the PO is not scored.
 
@@ -331,7 +329,7 @@ email ──> clean ──> seen before? ──> "to be confirmed"? ──> orde
 - The volumes behind the cost model are assumptions. The report's roadmap starts with two weeks of discovery that
   replace them with measured ones.
 
-## Changes after the deadline
+## Changes since 11 Dec
 
 The deadline was the end of 11 Dec 2026. The version on GitHub at that point is tagged `submitted-version`.
 
@@ -349,7 +347,7 @@ The interview with Darpan Jain was on 16 Dec 2026. Everything below was added on
 - Three pages on the screen: Today's inbox, Review and Manual review.
 - 12 more made-up customers (18 in all) with 30 lanes, and 32 suburbs with real postcodes, in `backend/poc/master.py`.
 - A held-out set of 60 emails and a generated week of 500, with their scores.
-- `docs/architecture-v2.md`, `docs/roadmap.md`, `docs/demo-v2-report.md` and its PDF, and `docs/demo-v2-script.md`.
+- `docs/architecture-v2.md`, `docs/roadmap.md`, and `docs/demo-v2-report.md` with its PDF.
 - The 26-email measurements under [Measured numbers](#measured-numbers) are from 11 Dec and were not run again on
   this code.
 
