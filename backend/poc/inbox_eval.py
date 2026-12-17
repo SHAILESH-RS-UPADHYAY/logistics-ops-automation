@@ -98,6 +98,7 @@ def score(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "action_right": sum(row["status"] == row["expect"]["status"] for row in rows),
         "bookings_expected": len(expected_booked),
         "bookings_created_correctly": sum(not _wrong_booking(row) for row in booked_both),
+        "bookings_checked": len(booked_both),
         "fields_right": sum(field_hits),
         "fields_checked": len(field_hits),
         "service_right": sum(
@@ -153,8 +154,11 @@ def table(summary: dict[str, Any]) -> str:
             share("action_right", "emails"),
         ),
         ("Bookings created correctly", share("bookings_created_correctly", "bookings_expected")),
-        ("Fields right on those bookings", share("fields_right", "fields_checked")),
-        ("Service type right", share("service_right", "bookings_expected")),
+        (
+            "Fields right, on bookings both expected and created",
+            share("fields_right", "fields_checked"),
+        ),
+        ("Service type right, same bookings", share("service_right", "bookings_checked")),
         ("Changes and cancellations matched", share("updates_matched", "updates_expected")),
         ("Wrong bookings put in the TMS", str(summary["wrong_bookings_created"])),
         (

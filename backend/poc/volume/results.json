@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-16T20:10:53+00:00",
+  "run_at": "2026-12-16T21:33:41+00:00",
   "days": [
     {
       "day": "2026-12-11",
@@ -195,6 +195,7 @@
     "action_right": 400,
     "bookings_expected": 204,
     "bookings_created_correctly": 116,
+    "bookings_checked": 140,
     "fields_right": 815,
     "fields_checked": 840,
     "service_right": 139,
@@ -2201,5 +2202,4347 @@
       "duplicate": 1,
       "cancelled": 2
     }
-  }
+  },
+  "booked": [
+    {
+      "id": "v1211-001",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "POL-410:101"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1211-011",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "poMUR-413:4"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 11,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-014",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-15",
+        "pallets": 3,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "NOR-4138"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-15",
+        "pallets": 3,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-017",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-15",
+        "pallets": 5,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "poMUR-4141"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-15",
+        "pallets": 5,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-019",
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-17",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BIG-4148"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-17",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-021",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-15",
+        "pallets": 4,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "RED-4151"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-15",
+        "pallets": 4,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-022",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-15",
+        "pallets": 8,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-415:6"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-15",
+        "pallets": 8,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-024",
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BIG-4164"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-027",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-14",
+        "pallets": 10,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "RED-4169"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-14",
+        "pallets": 10,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-031",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-4180"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1211-035",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-15",
+        "pallets": 19,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "BLU-4188"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-15",
+        "pallets": 19,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-037",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-15",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-4193"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-15",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-045",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-17",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "NOR-4198"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-17",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-051",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-14",
+        "pallets": 9,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "poCOA-4207"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-14",
+        "pallets": 9,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-052",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-14",
+        "pallets": 6,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "PO LAK-421:6"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-14",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-054",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "HAR-4221"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1211-061",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-16",
+        "pallets": 2,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "POL-4232"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-16",
+        "pallets": 2,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1211-067",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-14",
+        "pallets": 18,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "poHAR-4239"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-14",
+        "pallets": 18,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1211-068",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "NOR-4248"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-075",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Somerton",
+        "delivery_date": "2026-12-14",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "poMUR-4267"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Somerton",
+        "delivery_date": "2026-12-14",
+        "pallets": 12,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-076",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-427:0"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-084",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "NOR-4290"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-087",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-15",
+        "pallets": 1,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-4299"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-15",
+        "pallets": 1,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1211-089",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-14",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "NOR-4311"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-14",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-096",
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Blacktown",
+        "delivery_date": "2026-12-16",
+        "pallets": 10,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poBIG-4329"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Blacktown",
+        "delivery_date": "2026-12-16",
+        "pallets": 10,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1211-097",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "KES-4330"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1211-098",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-15",
+        "pallets": 8,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "poKES-4335"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-15",
+        "pallets": 8,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-003",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "poGLA-4338"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1214-004",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-16",
+        "pallets": 6,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poCOA-4339"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-16",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-005",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 20,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "poPOL-4343"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 20,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1214-017",
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-18",
+        "pallets": 14,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "HAR-4362"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-18",
+        "pallets": 14,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-018",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Botany",
+        "delivery_date": "2026-12-18",
+        "pallets": 13,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "SOU-4371"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Botany",
+        "delivery_date": "2026-12-18",
+        "pallets": 13,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-027",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 16,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "MUR-4394"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 16,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-028",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SOU-4395"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-033",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "POL-4403"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1214-044",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-16",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "KES-4439"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-16",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-045",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-17",
+        "pallets": 11,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SAL-4440"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-17",
+        "pallets": 11,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-047",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-15",
+        "pallets": 2,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "NOR-4444"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-15",
+        "pallets": 2,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1214-062",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-4453"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-069",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-15",
+        "pallets": 21,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-4465"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-15",
+        "pallets": 21,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1214-071",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 3,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "pONOR-4469"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-16",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-076",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 6,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SOU-4474"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-083",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Erskine Park",
+        "delivery_date": "2026-12-15",
+        "pallets": 9,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poRED-4483"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Erskine Park",
+        "delivery_date": "2026-12-15",
+        "pallets": 9,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1214-086",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "frozen",
+        "service": "linehaul",
+        "reference": "poHAR-4486"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1214-089",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-16",
+        "pallets": 8,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "poRED-4495"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-16",
+        "pallets": 8,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1214-095",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-17",
+        "pallets": 6,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-4512"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-17",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-099",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-15",
+        "pallets": 18,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": null
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "lane",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "profile",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-16",
+        "pallets": 18,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1214-100",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-4531"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-004",
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SUM-4534"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-007",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-16",
+        "pallets": 19,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-4543"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-16",
+        "pallets": 19,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-009",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-4550"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 9,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-014",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "poBLU-4559"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-17",
+        "pallets": 20,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-015",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-21",
+        "pallets": 1,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "poGLA-4561"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-21",
+        "pallets": 1,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-016",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-21",
+        "pallets": 14,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "POL-4569"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-21",
+        "pallets": 14,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-017",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "BLU-4576"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-021",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-21",
+        "pallets": 2,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-4583"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-21",
+        "pallets": 2,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-023",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poMUR-4589"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-025",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "COA-4596"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-027",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-4599"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-037",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-17",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "NOR-4609"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-17",
+        "pallets": 12,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-040",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-21",
+        "pallets": 13,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poBLU-461:2"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-21",
+        "pallets": 13,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-043",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "NOR-4616"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-045",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "poPOL-4617"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-051",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-4626"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-056",
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-21",
+        "pallets": 11,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "HAR-4635"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-21",
+        "pallets": 11,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-058",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "HAR-4643"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-063",
+      "booking": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Botany",
+        "delivery_date": "2026-12-16",
+        "pallets": 21,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "PO SOU-4644"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Southern Dairy Co-op",
+        "pickup_suburb": "Dandenong South",
+        "delivery_suburb": "Botany",
+        "delivery_date": "2026-12-21",
+        "pallets": 21,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-064",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-21",
+        "pallets": 13,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "COA-4648"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-21",
+        "pallets": 13,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-070",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "POL-4661"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-071",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-17",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "BLU-466:4"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-17",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-073",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-16",
+        "pallets": 14,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": null
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "lane",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "profile",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-16",
+        "pallets": 21,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-075",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-21",
+        "pallets": 1,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "NOR-4673"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-21",
+        "pallets": 1,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-079",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-18",
+        "pallets": 4,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-468:4680"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-18",
+        "pallets": 4,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-080",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-16",
+        "pallets": 5,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": null
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "lane",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "profile",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-16",
+        "pallets": 4,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1215-087",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-17",
+        "pallets": 1,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "COA-4686"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-17",
+        "pallets": 1,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1215-091",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-4697"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-17",
+        "pallets": 4,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-099",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-16",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-4712"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-16",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1215-100",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-16",
+        "pallets": 17,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "poMUR-471:17"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-16",
+        "pallets": 17,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-001",
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-22",
+        "pallets": 11,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "HAR-472:0"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-22",
+        "pallets": 11,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-004",
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Blacktown",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BIG-4726"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Blacktown",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-007",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-22",
+        "pallets": 4,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "KES-4728"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-22",
+        "pallets": 4,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-009",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-22",
+        "pallets": 21,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "COA-4730"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-22",
+        "pallets": 21,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-016",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-22",
+        "pallets": 10,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "poBLU-4737"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-22",
+        "pallets": 10,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-018",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Somerton",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "MUR-4739"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Somerton",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-020",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "KES-474:42"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-024",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-4744"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 3,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1216-026",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poNOR-4749"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Yatala",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-027",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-22",
+        "pallets": 11,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "BLU-475:5"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-22",
+        "pallets": 11,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-028",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-18",
+        "pallets": 14,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SAL-476:4"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-18",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-029",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-17",
+        "pallets": 8,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-4772"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "lane",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-030",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-22",
+        "pallets": 1,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-477:4"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-22",
+        "pallets": 1,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-031",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-4783"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-036",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-21",
+        "pallets": 7,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "poKES-4793"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Minto",
+        "delivery_date": "2026-12-21",
+        "pallets": 7,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-041",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "POKES-480:1"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-042",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 14,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-4802"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 14,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-045",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Erskine Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 10,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "RED-4809"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Erskine Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 10,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-048",
+      "booking": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "poNOR-481:19"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Northgate Foodmart",
+        "pickup_suburb": "Brendale",
+        "delivery_suburb": "Rocklea",
+        "delivery_date": "2026-12-17",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-057",
+      "booking": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-22",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "KES-4825"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Kestrel Pharma",
+        "pickup_suburb": "Eastern Creek",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-22",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-058",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-22",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "MUR-4833"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-22",
+        "pallets": 12,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-063",
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-21",
+        "pallets": 7,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SUM-483:6"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-21",
+        "pallets": 7,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-064",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 8,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-4837"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 8,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1216-065",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-21",
+        "pallets": 5,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "HAR-4846"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-21",
+        "pallets": 5,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1216-069",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 21,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "MUR-4851"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 21,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-070",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-22",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-4857"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "lane",
+        "pallets": "lane",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-22",
+        "pallets": 21,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-075",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-17",
+        "pallets": 5,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-485:9"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-17",
+        "pallets": 5,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-079",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-17",
+        "pallets": 11,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "HAR-4866"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-17",
+        "pallets": 11,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1216-084",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 19,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "MUR-4882"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 19,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-085",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-4886"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-18",
+        "pallets": 6,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1216-088",
+      "booking": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 17,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "MUR-4887"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Murray Valley Produce",
+        "pickup_suburb": "Griffith",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-17",
+        "pallets": 17,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-090",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 10,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-4891"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 10,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-091",
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "HAR-4893"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1216-099",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-18",
+        "pallets": 1,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-490:07"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-18",
+        "pallets": 1,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-002",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Erskine Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "RED-4915"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Erskine Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 12,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1217-010",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-23",
+        "pallets": 9,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "COA-493:4938"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Acacia Ridge",
+        "delivery_date": "2026-12-23",
+        "pallets": 9,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1217-015",
+      "booking": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-23",
+        "pallets": 5,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "LAK-4946"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Lakeside Pharmacy Depot",
+        "pickup_suburb": "Acacia Ridge",
+        "delivery_suburb": "Hemmant",
+        "delivery_date": "2026-12-23",
+        "pallets": 5,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-021",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-18",
+        "pallets": 14,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BLU-4962"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Homebush",
+        "delivery_date": "2026-12-18",
+        "pallets": 14,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1217-022",
+      "booking": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-21",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "HAR-4970"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Harvest Lane Organics",
+        "pickup_suburb": "Yatala",
+        "delivery_suburb": "Lytton",
+        "delivery_date": "2026-12-21",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-030",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-23",
+        "pallets": 6,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "COA-4974"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-23",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-041",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-22",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-4999"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-22",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-042",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-18",
+        "pallets": 18,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SAL-5000"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-18",
+        "pallets": 18,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-044",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-18",
+        "pallets": 8,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "poHAR-5003"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-18",
+        "pallets": 8,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1217-051",
+      "booking": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "frozen",
+        "service": "storage",
+        "reference": "POL-5019"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Polar Pantry Foods",
+        "pickup_suburb": "Campbellfield",
+        "delivery_suburb": "Truganina",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1217-057",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-22",
+        "pallets": 4,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-5020"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-22",
+        "pallets": 4,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1217-058",
+      "booking": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-18",
+        "pallets": 12,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "IRO-5026"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Ironbark Meats",
+        "pickup_suburb": "Canning Vale",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-18",
+        "pallets": 12,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-059",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SAL-5028"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-064",
+      "booking": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "poRED-5035"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Redgum Hardware Supply",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1217-067",
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-21",
+        "pallets": 7,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SUM-5043"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-21",
+        "pallets": 7,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-068",
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SUM-5050"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Wingfield",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-069",
+      "booking": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-21",
+        "pallets": 12,
+        "temperature_class": "ambient",
+        "service": "linehaul",
+        "reference": "BLU-5056"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Bluegum Beverages",
+        "pickup_suburb": "Smithfield",
+        "delivery_suburb": "Fyshwick",
+        "delivery_date": "2026-12-21",
+        "pallets": 12,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1217-070",
+      "booking": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "GLA-5064"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Glacier Ice Co",
+        "pickup_suburb": "Tullamarine",
+        "delivery_suburb": "Altona",
+        "delivery_date": "2026-12-18",
+        "pallets": 7,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1217-072",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "SAL-5075"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Dandenong South",
+        "delivery_date": "2026-12-21",
+        "pallets": 9,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-073",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-18",
+        "pallets": 22,
+        "temperature_class": "frozen",
+        "service": "linehaul",
+        "reference": "HAR-5079"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Laverton North",
+        "delivery_date": "2026-12-18",
+        "pallets": 22,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1217-077",
+      "booking": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 1,
+        "temperature_class": "chilled",
+        "service": "linehaul",
+        "reference": "SAL-5088"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Saltbush Dairy",
+        "pickup_suburb": "Somerton",
+        "delivery_suburb": "Regency Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 1,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-081",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 3,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-5098"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "lane",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 3,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-087",
+      "booking": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-22",
+        "pallets": 6,
+        "temperature_class": "frozen",
+        "service": "linehaul",
+        "reference": "SUM-5109"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Summit Hospitality Supply",
+        "pickup_suburb": "Gepps Cross",
+        "delivery_suburb": "Kewdale",
+        "delivery_date": "2026-12-22",
+        "pallets": 6,
+        "temperature_class": "frozen"
+      }
+    },
+    {
+      "id": "v1217-088",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 1,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-5114"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-18",
+        "pallets": 1,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-089",
+      "booking": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 6,
+        "temperature_class": "chilled",
+        "service": "cross_dock",
+        "reference": "TAS-5120"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "profile"
+      },
+      "expected": {
+        "customer": "Tasman Fresh Imports",
+        "pickup_suburb": "Botany",
+        "delivery_suburb": "Arndell Park",
+        "delivery_date": "2026-12-22",
+        "pallets": 6,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-091",
+      "booking": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-18",
+        "pallets": 2,
+        "temperature_class": "chilled",
+        "service": "local",
+        "reference": "COA-5125"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Coastal Grocers",
+        "pickup_suburb": "Moorebank",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-18",
+        "pallets": 2,
+        "temperature_class": "chilled"
+      }
+    },
+    {
+      "id": "v1217-097",
+      "booking": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-18",
+        "pallets": 11,
+        "temperature_class": "ambient",
+        "service": "local",
+        "reference": "BIG-5131"
+      },
+      "sources": {
+        "pickup_suburb": "lane",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Big Sky Bakeries",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Penrith",
+        "delivery_date": "2026-12-18",
+        "pallets": 11,
+        "temperature_class": "ambient"
+      }
+    },
+    {
+      "id": "v1217-098",
+      "booking": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "frozen",
+        "service": "local",
+        "reference": "HAR-5135"
+      },
+      "sources": {
+        "pickup_suburb": "email",
+        "delivery_suburb": "email",
+        "temperature_class": "email",
+        "pallets": "email",
+        "customer": "email",
+        "delivery_day": "email",
+        "reference": "email",
+        "service": "postcodes"
+      },
+      "expected": {
+        "customer": "Harbour Fresh Seafoods",
+        "pickup_suburb": "Wetherill Park",
+        "delivery_suburb": "Eastern Creek",
+        "delivery_date": "2026-12-18",
+        "pallets": 5,
+        "temperature_class": "frozen"
+      }
+    }
+  ]
 }

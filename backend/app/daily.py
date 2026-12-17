@@ -1,7 +1,7 @@
 """The morning run from the command line: `uv run python -m app.daily --date 2026-12-17`.
 
-A scheduler (cron, Windows Task Scheduler) calls this once a day; the screen's "Run today's
-emails" button does the same through POST /inbox/run.
+In production a scheduler (cron, Windows Task Scheduler) would call this each morning; in the demo a
+person runs it, or presses "Run today's emails" on the screen, which calls POST /inbox/run.
 """
 
 import argparse

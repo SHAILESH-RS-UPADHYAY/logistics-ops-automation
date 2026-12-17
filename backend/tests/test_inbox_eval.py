@@ -55,3 +55,18 @@ def test_a_booking_that_should_have_gone_to_review_counts_as_wrong() -> None:
     assert (summary["bookings_created_correctly"], summary["updates_matched"]) == (1, 1)
     assert (summary["fields_right"], summary["fields_checked"]) == (6, 6)
     assert "| Wrong bookings put in the TMS | 1 |" in table(summary)
+
+
+def test_fields_and_service_are_scored_on_bookings_both_expected_and_created() -> None:
+    expected = {"status": "booked", "booking": BOOKING, "service": "local"}
+    rows = [
+        row("a", "booked", expected, booking=BOOKING | {"service": "local"}, booking_id=1),
+        row("b", "review", expected),
+        row("c", "booked", {"status": "review"}, booking=BOOKING | {"service": "local"}),
+    ]
+
+    summary = score(rows)
+
+    assert summary["bookings_checked"] == 1
+    assert (summary["fields_right"], summary["fields_checked"]) == (6, 6)
+    assert "| Service type right, same bookings | 1 of 1 (100%) |" in table(summary)

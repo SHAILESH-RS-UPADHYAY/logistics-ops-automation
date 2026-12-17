@@ -1,6 +1,8 @@
 # The booking service and the open model it calls, on the CPU: `docker compose up -d`, then pull
 # the model once: `docker compose exec ollama ollama pull qwen3:4b`. On a machine with an NVIDIA GPU,
 # add the override: `docker compose -f compose.yaml -f compose.gpu.yaml up -d`.
+# A fixed project name keeps the volume names (slic_ops-db, slic_ollama) the same in any clone.
+name: slic
 services:
   ollama:
     image: ollama/ollama:0.40.21

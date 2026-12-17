@@ -69,7 +69,7 @@ def rows_from(conn: sqlite3.Connection, key: dict[str, Any]) -> list[dict[str, A
         booking = None
         if email is not None and status == "booked":
             first = created[email["booking_id"]]
-            booking = {name: first[name] for name in FIELDS} | {"service": first["service"]}
+            booking = {name: first[name] for name in (*FIELDS, "service", "reference")}
         label = email["label"] if email else ""
         rows.append(
             {
@@ -98,6 +98,10 @@ def report(db: Path) -> None:
     with sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True) as conn:
         conn.row_factory = sqlite3.Row
         rows = rows_from(conn, key)
+        sources = {
+            row["id"]: json.loads(row["field_sources"])
+            for row in conn.execute("select id, field_sources from bookings")
+        }
     summary = score(rows) | {
         "rules_only": sum(day["rules_only"] for day in runs),
         "tokens_in": sum(day["tokens_in"] for day in runs),
@@ -112,6 +116,17 @@ def report(db: Path) -> None:
         "days": runs,
         "summary": summary,
         "statuses_per_day": per_day,
+        # Each booking as it went into the TMS; the sources are as they stood at the end of the run.
+        "booked": [
+            {
+                "id": row["id"],
+                "booking": row["booking"],
+                "sources": sources[row["booking_id"]],
+                "expected": row["expect"].get("booking"),
+            }
+            for row in rows
+            if row["status"] == "booked"
+        ],
     }
     (HERE / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     (HERE / "results.md").write_text(write_up(runs, summary), encoding="utf-8")
@@ -165,14 +180,16 @@ def write_up(runs: list[dict[str, Any]], summary: dict[str, Any]) -> str:
         "a minute on this laptop's CPU (i7-12700H) in Docker.",
         f"- {rules} of {emails} emails ({rules / emails:.0%}) were settled by the rules with no "
         f"model call; {calls} model calls took the rest of the time, {per_call}.",
-        "- The slowest step is the model call. An email the rules settle takes about 3.6 ms "
-        "(poc/results/deployed.json).",
+        "- The slowest step is the model call. On 11 Dec the single-email route "
+        "settled a rules-only email in about 3.6 ms (poc/results/deployed.json).",
         f"- Ten times this volume, about {10 * emails // len(runs)} emails a day, is about "
         f"{10 * calls // len(runs)} model calls a day: {10 * seconds / len(runs) / 3600:.1f} hours "
         "at this CPU rate, or about "
         f"{10 * calls / len(runs) * GPU_MEDIAN_SECONDS / 3600:.1f} hours at the "
-        f"{GPU_MEDIAN_SECONDS} s median measured on the laptop GPU (poc/results/deployed.json). "
-        "The rules and the database need no change for that.",
+        f"{GPU_MEDIAN_SECONDS} s median measured on the laptop GPU (poc/results/deployed.json).",
+        "",
+        "[misses.md](misses.md) lists where the misses come from, counted from the run's "
+        "database and the bookings in `results.json`.",
         "",
     ]
     return "\n".join(out)

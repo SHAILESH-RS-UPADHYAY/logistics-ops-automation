@@ -5,8 +5,9 @@ Then run from backend/:  uv run python -m poc.deployed_eval cpu
 With the GPU override (compose.gpu.yaml) in use, pass gpu instead.
 
 This measures the deployed path end to end: HTTP into the app container, the rules, the call to
-the model in the Ollama container, and the answer back. The service remembers emails it has
-seen, so restart it (`docker compose restart app`) before a second run.
+the model in the Ollama container, and the answer back. The service keeps the emails it
+has seen in SQLite on the slic_ops-db volume, so before a second run remove the app container and
+that volume (`docker compose rm -sf app`, `docker volume rm slic_ops-db`) and start the stack again.
 """
 
 import json

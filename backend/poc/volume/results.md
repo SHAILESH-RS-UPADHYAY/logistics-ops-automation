@@ -48,8 +48,8 @@
 | Team right | 386 of 500 (77%) |
 | Action right (booked, updated, cancelled, filed, review) | 400 of 500 (80%) |
 | Bookings created correctly | 116 of 204 (57%) |
-| Fields right on those bookings | 815 of 840 (97%) |
-| Service type right | 139 of 204 (68%) |
+| Fields right, on bookings both expected and created | 815 of 840 (97%) |
+| Service type right, same bookings | 139 of 140 (99%) |
 | Changes and cancellations matched | 58 of 94 (62%) |
 | Wrong bookings put in the TMS | 24 |
 | Sent to manual review | 107 (the key expects 13) |
@@ -61,18 +61,7 @@
 
 - 500 emails in 28.2 minutes of run time: 17.8 emails a minute on this laptop's CPU (i7-12700H) in Docker.
 - 182 of 500 emails (36%) were settled by the rules with no model call; 339 model calls took the rest of the time, about 5.0 s a call on average.
-- The slowest step is the model call. An email the rules settle takes about 3.6 ms (poc/results/deployed.json).
-- Ten times this volume, about 1000 emails a day, is about 678 model calls a day: 0.9 hours at this CPU rate, or about 0.6 hours at the 3.45 s median measured on the laptop GPU (poc/results/deployed.json). The rules and the database need no change for that.
-## Where the misses come from
+- The slowest step is the model call. On 11 Dec the single-email route settled a rules-only email in about 3.6 ms (poc/results/deployed.json).
+- Ten times this volume, about 1000 emails a day, is about 678 model calls a day: 0.9 hours at this CPU rate, or about 0.6 hours at the 3.45 s median measured on the laptop GPU (poc/results/deployed.json).
 
-Counted by hand from the run's database on 17 Dec 2026; nothing was changed after the run.
-
-- 50 bookings went to manual review as a temperature conflict, and 15 of the 24 wrong bookings have the wrong
-  temperature. The emails named no temperature; the model filled one in ("ambient") and completion treated it as
-  stated. The held-out set found the same problem.
-- 28 changes, cancellations and chasers found no booking, mostly because the booking they point at was one of the
-  above and never reached the TMS.
-- 11 forwarded bookings went to review with no delivery date: the text cleaner drops what sits below the
-  "Forwarded message" line, which is where the order is.
-- 6 bookings have the wrong pallet count. "11 pals" was not read as a pallet count, and the customer's usual lane
-  filled in its own number.
+[misses.md](misses.md) lists where the misses come from, counted from the run's database and the bookings in `results.json`.
