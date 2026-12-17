@@ -16,7 +16,7 @@ The process explained in the interview needs the whole system, beyond a spreadsh
 | Booking form completion | The values an email leaves out, and where each came from | `app/completion.py` with the `lanes` and `customers` tables | Unchanged; the tables are filled from SLIC's past bookings |
 | TMS | The booking as the TMS holds it | The `tms_bookings` table behind `FakeTms` (`app/tms.py`) | A client for SLIC's TMS that implements the same four calls: post, update, set status, delete |
 | Manager | Whether a booking stays in the TMS | The Review page: approve or reject | Unchanged, behind a login |
-| Manual review | Emails the desk could not settle, with the reason | The Manual review page | The same page, with a filter for each team |
+| Manual review | Emails the desk could not settle, with the reason | The Manual review page | The same page, with a filter for each team (not built yet) |
 | Record | Who changed what, and the old and new values | The `audit_log` table | Unchanged; kept for the retention period SLIC sets |
 | Store | Customers, places, lanes, emails, bookings and the record | SQLite on a Docker volume | PostgreSQL, with the same tables |
 
@@ -28,6 +28,14 @@ fills the manual review list. The manager then works through the Review page.
 What a person still does: approves or rejects every booking the desk puts in the TMS, works the manual review list, and
 answers the inquiries, ETA chasers, time slot and warehouse emails the desk has filed for each team. The desk drafts no
 replies to customers.
+
+At higher volume: each new email goes on a queue and several workers read it in parallel; the unique fingerprint
+on each email in the database catches a repeat, and the email row still has to be saved before the TMS post (to build)
+so two workers never post the same email. Rules stay first, and the model moves to a GPU or a hosted model. The TMS
+client still needs retries, passing the desk's booking id as the TMS reference, so a retry never makes a second booking. Three numbers are watched each day: wrong bookings found by the manager, the share sent to manual
+review, and misses by cause (the week's starting point: 24 wrong bookings in 500 emails, 21% to manual review).
+Estimate, not measured: at about 1,000 emails a day the week's share of model calls gives about 678 calls a day,
+about 0.9 hours of model time on the laptop CPU or 0.6 hours at the GPU median (`backend/poc/volume/results.md`).
 
 What SLIC would share to go live: read access to the bookings mailbox, the TMS's API documentation and a test account,
 three months of past bookings (to fill the lanes table with real counts), the customer list with each customer's service
@@ -59,7 +67,7 @@ what the planners did.
 
 ## 11. A booking form that learns
 
-Each step goes live only after it books no more wrong bookings than before on a held-out set that nobody
+Each step goes live only after it makes no more wrong bookings than before on a held-out set that nobody
 tuned on.
 
 1. Learn from the manager's corrections. In demo v2 `audit_log` keeps the old and new values of every change made by

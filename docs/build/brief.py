@@ -1,7 +1,7 @@
 """Builds docs/demo-v2-report.md into a PDF in deliverables/, on the full report's type.
 
 Run: `uv run python brief.py`. Same fonts, stylesheet and Edge print as the full report, with a
-title block in place of the cover page, since this report is two to three pages long.
+title block in place of the cover page, since this report is about five pages long.
 """
 
 from __future__ import annotations
@@ -22,8 +22,8 @@ EXTRA: Final = """
   @bottom-right { content: counter(page); } }
 .title h1 { font: 600 20pt 'IBM Plex Sans', sans-serif; margin: 0 0 4pt; }
 .title p { font: 11pt 'IBM Plex Sans', sans-serif; color: #566170; margin: 0 0 14pt; }
-body { font-size: 9.2pt; }
-h2 { font-size: 13.5pt; margin: 11pt 0 5pt; }
+body { font-size: 9.8pt; }
+h2 { font-size: 13.5pt; margin: 14pt 0 6pt; }
 h2:first-of-type { margin-top: 8pt; }
 h3 { font-size: 10.5pt; margin: 7pt 0 3pt; }
 p { margin: 0 0 5pt; widows: 2; orphans: 2; }

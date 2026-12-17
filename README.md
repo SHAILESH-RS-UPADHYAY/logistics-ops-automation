@@ -14,6 +14,7 @@ plan for what is not built is in `docs/roadmap.md`.
 
 The take-home demo read one clean email at a time. It did not label emails, complete short ones, set a service type,
 post to a TMS for approval or run a whole day, so this version adds those (points 1 to 8 below).
+The report also covers how the desk runs at higher volume and how points 9 to 11 would be built.
 
 <p align="center">
   <picture>

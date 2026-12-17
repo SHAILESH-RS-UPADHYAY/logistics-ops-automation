@@ -40,6 +40,16 @@ and posted to the TMS as pending. A change or cancellation finds its booking by 
 and date, and changes exactly that one. Everything else goes on a team's list. Anything the desk is not sure of goes
 to manual review with the reason. Every change writes old and new values to `audit_log`.
 
+## At scale
+
+At higher volume: each new email goes on a queue and several workers read it in parallel; the unique fingerprint
+on each email in the database catches a repeat, and the email row still has to be saved before the TMS post (to build)
+so two workers never post the same email. Rules stay first, and the model moves to a GPU or a hosted model. The TMS
+client still needs retries, passing the desk's booking id as the TMS reference, so a retry never makes a second booking. Three numbers are watched each day: wrong bookings found by the manager, the share sent to manual
+review, and misses by cause (the week's starting point: 24 wrong bookings in 500 emails, 21% to manual review).
+Estimate, not measured: at about 1,000 emails a day the week's share of model calls gives about 678 calls a day,
+about 0.9 hours of model time on the laptop CPU or 0.6 hours at the GPU median (`backend/poc/volume/results.md`).
+
 ## The 11 points from the interview, mapped
 
 | # | What was asked | Where it is |
